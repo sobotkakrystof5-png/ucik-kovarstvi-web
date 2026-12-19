@@ -11,7 +11,7 @@ Projekt pracuje s lokálními skills v `.claude/skills/`. Který skill patří k
 Tohle je nejdůležitější pokyn celého zadání a řídí se jím každé rozhodnutí níže. Většina webů vytvořených AI vypadá stejně: poznatelně, uniformně, bez duše. Tento web musí být opak. Má působit, jako by ho pro pana Učíka navrhl a ručně doladil zkušený designér, který zná jeho řemeslo.
 
 **Vyhni se těmto typickým vzorům „AI webu“:**
-- Obecný hero „velký nadpis uprostřed + podnadpis + dvě tlačítka vedle sebe + ilustrace nebo gradient vpravo“. Hero tady stojí na tmavé fotce výhně, nadpis je vlevo dole, kompozice je asymetrická.
+- Obecný hero „velký nadpis uprostřed + podnadpis + dvě tlačítka vedle sebe + ilustrace nebo gradient vpravo“. Hero tady stojí na fotce pana Učíka při práci, nadpis je vlevo, kompozice je asymetrická.
 - Přehnaná symetrie a vystředění všeho. Pracuj s asymetrickou mřížkou, nech prvky přesahovat, vytvářej napětí.
 - Mřížky „feature karet“ se stejnou ikonou nahoře, nadpisem a textem opakované 3–4krát. Každá sekce má vlastní kompozici.
 - Fialovomodré a duhové gradienty, glassmorphism bez účelu, generické 3D ilustrace, neupravené sady ikon.
@@ -21,12 +21,11 @@ Tohle je nejdůležitější pokyn celého zadání a řídí se jím každé ro
 - Dvojice písem, která vypadá jako výchozí Tailwind/shadcn. Tracking, výška řádku a kontrast velikostí musí být záměrné.
 
 **Místo toho:**
-- Vlastní vizuální motivy z kovářského řemesla, používané jako podpis, ne jako dekorace na každém rohu:
-  1. **Kovaná voluta** (spirála z loga): oddělovač sekcí, ikonka při najetí na fotku, vodoznak, zakončení linky v sekci „Jak pracuji“. Na konci voluty drobný žhavý bod, jako by kov právě vyšel z výhně.
-  2. **Barvy žáru oceli**: kovář pozná teplotu železa podle barvy, od tmavě třešňové přes oranžovou po žlutobílou. Tuto skutečnou stupnici používej jako škálu akcentů (viz sekce 2).
-  3. **Ruční nákresy pana Učíka**: tenké perokresby v pozadí sekcí a u kroků „Jak pracuji“. Nákres vedle hotového výrobku je osobní příběh, který nemá žádná šablona.
+- Vlastní motiv z kovářského řemesla, používaný jako podpis, ne jako dekorace na každém rohu: **jemný vzor podkov** na jedné ploše (přání zadavatele 2026-12-19) a **škála žáru oceli** jako jediný gradient. Pan Učík koně nepodkovává, podkova je jen motiv řemesla, ne nabízená služba.
+- **Ruční nákresy pana Učíka** u kroků „Jak pracuji“: nákres vedle hotového výrobku je osobní příběh, který nemá žádná šablona.
+- Původní motivy „Světla výhně“ (voluta, barvy žáru, jiskry, chladnoucí přechody) jsou od redesignu 2026-12-19 **zrušené** (rozhodnutí zadavatele „úplně od nuly“).
 - Každá stránka a sekce má vlastní kompoziční logiku: jiný poměr textu a obrazu, jiné zarovnání, jiný rytmus. Procházení webu má připomínat listování pečlivě sestaveným portfoliem.
-- Mikrointerakce šité na obsah: „rozžhavení“ prvků při najetí myší (z uhlové do žhavé oranžové s jemnou září), ne obecné `scale-105`.
+- Tiché mikrointerakce: tlačítko se při najetí zvedne o 1 px a při stisku zmáčkne, odkaz dotáhne linku, fotka v odkazu se přiblíží o 2 %. Žádné obecné `scale-105`, žádná záře.
 - CSS a komponenty piš, jako by je člověk ladil pixel po pixelu: konzistentně, ale ne strojově uniformně.
 
 Když si nejsi jistý, jestli prvek nepůsobí šablonovitě, zeptej se nebo navrhni originálnější variantu, než sáhneš po nejběžnějším řešení.
@@ -77,48 +76,50 @@ Web je jednoduchý, lidský a klidný jako dobře udělaná dílna. Oheň se obj
 ### Logo
 - Koncept: znak ve tvaru písmene U z jedné kované linky, nahoře stočené do dvou symetrických volut, uvnitř kovadlina a nad ní plamen. Nápis „UČÍK“ velkým kapitálkovým patkovým písmem (Cinzel), nad ním menší „JIŘÍ“, pod tenkou čarou „UMĚLECKÉ KOVÁŘSTVÍ“.
 - Varianty: vodorovné logo, samotný znak (favicon, vodoznak), světlé na tmavém, jednobarevné.
-- **Finální SVG logo dodáme zvlášť.** Do té doby použij v hlavičce dočasný textový wordmark v Cinzel a jasně označený slot `public/brand/logo.svg`. Logo sám nekresli ani negeneruj.
+- **Finální SVG logo dodáme zvlášť.** Do té doby použij v hlavičce dočasný textový wordmark v písmu webu (Albert Sans) a jasně označený slot `public/brand/logo.svg`. Logo sám nekresli ani negeneruj.
 
-### Barvy (design tokeny)
+> **Redesign 2026-12-19:** design systém „Světlo výhně“ (papír, uhel, měď, Fraunces, Source Sans 3, voluta) byl zrušen 2026-12-12. Paletu „Cobalt on sand“ zadavatel 2026-12-19 zamítl („modrá je příšerná“), tmavou „Výheň“ téhož dne taky („chci světlé, minimalistické pozadí“). Platí „Výheň na světle“ níže: světlý základ, žár jen jako akcent, tma jen v sekcích, kde dává smysl. Od „Světla výhně“ se liší tím, že plocha je neutrální šedobílá (ne krémová papír) a gradient je škála žáru oceli, ne ozdoba. Tokeny jsou v `src/styles/tokens.css`.
+
+### Barvy (design tokeny), paleta „Výheň na světle“
 | Token | Hex | Použití |
 |---|---|---|
-| `--paper` | #F4EFE6 | Hlavní pozadí (krémový papír) |
-| `--coal` | #221F1C | Text, tmavé sekce (nikdy čistá černá) |
-| `--iron` | #5B5853 | Doplňkový text, popisky |
-| `--copper` | #B5532B | Akce, odkazy, akcenty |
-| `--ember` | #E08A52 | Najetí myší, akcenty na tmavých plochách |
+| `--bg` | #EFEEEB | Vápno: hlavní plocha (neutrální, záměrně ne krémová) |
+| `--surface` | #E4E1DC | Popel: výplň fotek a placeholderů, plocha se vzorem podkov |
+| `--ink` | #1B1613 | Saze: text, linky |
+| `--muted` | #5D554E | Štítky, data, doplňky |
+| `--accent` | #E8662A | Oranžový žár: hlavní tlačítko (tmavé písmo), focus |
+| `--accent-hot` | #F08A3E | Hlavní tlačítko při najetí |
+| `--accent-text` | #B8411A | Žár jako barva textu na světlé ploše |
 
-Škála žáru oceli pro akcenty, záři a přechody:
-| Token | Hex | Žár |
-|---|---|---|
-| `--heat-1` | #7A1E12 | tmavě třešňová |
-| `--heat-2` | #A8321C | třešňová |
-| `--heat-3` | #D9622B | oranžová |
-| `--heat-4` | #EE8E3C | světle oranžová |
-| `--heat-5` | #F6C35A | žlutá |
-| `--heat-6` | #FBEBC0 | žlutobílá |
+**Tmavé sekce** (třída `.tma`, stejné hodnoty má `.surface-inv`): saze #15110E, okuj #211A15, text popel #E8E4DF. Použití: „Jak pracuji“ na Úvodu, závěr „Ozvěte se“ na každé stránce, patička, mobilní menu, lightbox.
 
-- Poměr zhruba 85 % neutrální (papír, uhel), zbytek akcenty. Žár nikdy jako velká plochá výplň.
-- **Ověř kontrast WCAG AA** u každé kombinace. Měď na papíře použij na tlačítka a velký text; pokud malý text na papíře nesplní AA, ztmav odstín a zapiš rozhodnutí do `memory/memory.md`.
+**Škála žáru oceli** (`--zar-*`, gradient `--zar`): temně červená #5C1A0E → třešňová #A3251A → oranžová #E05A1F → žlutá #F5A43A → bílý žár #FFE2B0. Kovář podle barvy žhavení odhaduje teplotu, proto je to jediný gradient webu.
+
+- Gradient jen takto: **žárová linka** (pod H1 se po načtení rozžhaví, dělí sekce, horní hrana patičky, `.zar-linka`), **lišta průběhu** v „Jak pracuji“, **světlo výhně** jen v tmavých sekcích (`.vyhen`) a slabá záře u dna placeholderů v tmavých sekcích. Žádný gradient v textu, žádná záře při najetí, žádný mesh/blob. Výjimka z pravidla 03 `anti-ai-slop-web` na výslovné přání zadavatele, v kódu `slop-exception: 03`.
+- Přes celou stránku jemné zrno (tmavý šum 4,5 %).
+- Kontrast WCAG (změřeno 2026-12-19): světlé ink/bg 15,46:1 · ink/surface 13,75:1 · muted/bg 6,30:1 · tlačítko 5,44:1 · accent-text/bg 4,75:1; tmavé ink/bg 14,84:1 · muted/bg 6,86:1 · žlutá/bg 9,17:1. Třešňová na tmě jen 2,54:1, nikdy na text.
 
 ### Typografie
-- Logo: **Cinzel** (jen logo a případně dočasný wordmark).
-- Nadpisy: **Fraunces** (výrazné patkové písmo s charakterem), záměrně laděný tracking a velikostní kontrast.
-- Text: **Source Sans 3**, základ 18 px, výška řádku kolem 1,6.
-- Fonty načítej přes `next/font` (self-hosting při buildu). **Žádné načítání z Google CDN** za běhu (GDPR, CSP).
+- Jedno písmo na celý web: **Albert Sans** (OFL, ověřeno), řezy 400 (nadpisy i text) a 500 (tlačítka, štítky). Hierarchie kontrastem velikostí, ne tučností.
+- Nadpisy: H1 40 → 72 px, H2 30 → 48 px, H3 24 → 28 px, prostrkání −0,025 em (H1 −0,035 em).
+- Text: základ 18 px (17 px na mobilu), výška řádku 1,6, max. 62 znaků na řádek. Nic menšího než 14 px.
+- Fonty přes `next/font` (self-hosting při buildu). **Žádné načítání z Google CDN** za běhu (GDPR, CSP).
 
 ### Vizuální jazyk
-- Fotky jsou hlavní hrdina, v jednotném teplém ladění: výrobky za denního světla, dílna ve světle výhně.
-- Sotva viditelný šum papíru na krémových plochách, stopy po kladivu na tmavých. Obojí jako lehké SVG nebo CSS, žádné těžké bitmapy.
-- Jediný ornament je voluta. Žádné další dekorace.
+- Fotky jsou hlavní hrdina. Rámečky fotek se zaobleným rohem 20 px a vlasovým rámečkem.
+- 12sloupcová mřížka (mezera 24 px), obsah max. 1280 px, okraje 80 / 48 / 24 px. Levá linka = sloupec 1, dělicí linka = sloupec 7.
+- Rytmus Úvodu: světlé sekce, jedna tmavá „u výhně“ (postup) uprostřed a tmavý konec (závěr + patička).
+- Ornamenty: škála žáru a velmi tlumený vzor podkov (4 % sazí) na ploše sekce „Kovář“. Ostatní linky jen vlasové (1 px).
 
-### Prvky ohně (přesně tyto, nic navíc)
-1. **Úvodní scéna:** tmavá fotka výhně s pomalu stoupajícími jiskrami (lehký `<canvas>` nebo CSS, max. desítky částic, pauza mimo viewport). Jediné místo s výrazným pohybem.
-2. **Rozžhavení při najetí myší:** tlačítka a odkazy přejdou z uhlové do žhavé oranžové s jemnou září (`box-shadow`/`text-shadow` z tokenů žáru).
-3. **Chladnoucí přechody:** mezi tmavou a světlou sekcí barva plynule „vychladne“ z oranžové do uhlové (gradient na hraně sekce, ne přes celou plochu).
-4. **Žhavý bod** na konci voluty.
+### Pohyb (přesně tyto, nic navíc)
+1. **Vstup hera:** nadpis se zvedne, žárová linka pod ním se rozžhaví zleva doprava, po ní text, tlačítka a fakta, fotka se usadí z 1,05 na 1. Jednou po načtení.
+2. **Průchod postupem** (`PrubehPostupu`, Úvod): vlevo se drží fotka aktivního kroku a lišta průběhu, která se plní škálou žáru; vpravo kroky, aktivní svítí, ostatní ztlumené. Na konci výzva k zavolání. Na mobilu a při omezeném pohybu jsou kroky pod sebou, každý se svou fotkou, nic se neztlumuje.
+3. **Při scrollu (čisté CSS, `animation-timeline: view()`):** žárové linky se rozžhaví, nadpisy, dlaždice a reference se zvednou o 20 px a rozsvítí. Prohlížeč bez podpory ukáže vše hned.
+4. **Doutnání:** jádro záře v tmavých sekcích pomalu dýchá (7 s).
+5. **Zvýraznění slova** v sekci „Kovář“: věta se dopisuje slovo po slovu, „vydržet“ má podtržení v žáru.
+6. **Mikrointerakce:** tlačítko se při najetí „rozžhaví“ o stupeň a posune o 1 px, stisk 1 px dolů a scale 0,985; odkaz dotáhne linku; fotka v odkazu zoom 1,02; mega menu se otevře se 150ms záměrem.
 
-Při `prefers-reduced-motion: reduce` se jiskry nezobrazují a přechody jsou okamžité.
+Při `prefers-reduced-motion: reduce` je všechno statické a přechody okamžité.
 
 ---
 
@@ -141,69 +142,45 @@ Při `prefers-reduced-motion: reduce` se jiskry nezobrazují a přechody jsou ok
 **Mapa rout:**
 ```
 /                                   Úvod
-/vyrobky                            Přehled všech skupin
-/vyrobky/brany-a-ploty              Skupina = zároveň kategorie
-/vyrobky/mrize-dvere-kovani
-    /mrize
-    /dvere-dvirka-okna
-    /kliky-madla-klepadla-panty
-/vyrobky/zabradli-a-balkony         Skupina = zároveň kategorie
-/vyrobky/krby
-    /dymniky-a-rosty
-    /krbove-naradi
-/vyrobky/nabytek-a-interier
-    /zidle-stoly-postele
-    /regaly-police-drzaky
-    /svicny
-    /zrcadla-a-ramy
-    /lampicky-plastiky-stojany-na-vino
-/vyrobky/zakazky-na-prani
-    /vyvesni-stity-krize-mece
-    /zahrada
-    /ostatni
-    /nakresy-a-vzorky
+/vyrobky                            Všechny výrobky na jedné stránce: 6 sekcí (kotvy
+                                    #brany-a-ploty, #mrize-dvere-kovani, #zabradli-a-balkony,
+                                    #krby, #nabytek-a-interier, #zakazky-na-prani), 16 boxů
 /realizace                          Galerie, všechny části
 /realizace/[cast]                   brany-a-ploty, mrize-dvere-kovani, zabradli-a-balkony,
                                     krby, nabytek-a-interier, zakazky-na-prani, z-dilny
-/jak-pracuji
 /o-mne
 /kontakt
 ```
+(Samostatná stránka `/jak-pracuji` zrušena 2026-12-19, postup je jen na Úvodu, rozhodl uživatel.)
+(Samostatné stránky 6 skupin a 16 kategorií zrušeny 2026-12-19, výrobky jsou jedna stránka s mřížkou boxů, rozhodl uživatel. Cena: slabší pozice na konkrétní dotazy typu „kované zábradlí“. Pokud keyword research ukáže silnou poptávku, dá se jednotlivá skupina znovu vyčlenit.)
 Celkem 16 kategorií jako na původním webu, seskupených do 6 skupin.
 
-**Slugy jsou pracovní.** Struktura (6 skupin, 16 kategorií, ostatní stránky) je závazná, ale názvy slugů a nadpisů se před založením rout ověří keyword researchem ve fázi 0 (sekce 12). Po spuštění se slugy nemění, každá změna by znamenala další přesměrování.
+**Slugy jsou pracovní.** Struktura (6 skupin a 16 kategorií jako sekce a boxy na `/vyrobky`, ostatní stránky) je závazná, ale názvy slugů a nadpisů se před založením rout ověří keyword researchem ve fázi 0 (sekce 12). Po spuštění se slugy nemění, každá změna by znamenala další přesměrování.
 
-**Hlavní menu:** Výrobky (rozbalovací se 6 skupinami) · Realizace · Jak pracuji · O mně · Kontakt · a vpravo zvýrazněné tlačítko **Zavolat** (`tel:+420603582254`).
+**Hlavní menu:** Výrobky (bez rozbalování, od 2026-12-19) · Realizace · O mně · Kontakt · a vpravo zvýrazněné tlačítko **Zavolat** (`tel:+420603582254`).
 
 ---
 
 ## 4. OBSAH STRÁNEK (V POŘADÍ)
 
-Skill `craftsman-site-layout` slouží jen jako kontrolní seznam struktury podstránek: hlavička stránky (krátký štítek nad H1), patička, závěrečný pás s výzvou k zavolání. Kompozice jednotlivých sekcí se řídí touto sekcí a sekcí 0. Ze skillu se **nepřebírá**: kontaktní formulář, formulář pro reference, ceník, pás se statistikami a počítadly (čísla nemáme a nevymýšlíme), menu bez rozbalování, opakované stejné mřížky karet.
+Skill `craftsman-site-layout` slouží jen jako kontrolní seznam struktury podstránek: hlavička stránky (krátký štítek nad H1), patička, závěrečný pás s výzvou k zavolání. Kompozice jednotlivých sekcí se řídí touto sekcí a sekcí 0. Ze skillu se **nepřebírá**: kontaktní formulář, formulář pro reference, ceník, pás se statistikami a počítadly (čísla nemáme a nevymýšlíme), opakované stejné mřížky karet.
 
 ### Úvod `/`
-1. **Úvodní scéna:** tmavá fotka výhně nebo rozžhaveného železa přes celou šířku, stoupající jiskry, nadpis H1 vlevo dole (konkrétní, v hlasu kováře, bez roku do ověření). Pod ním „Jiří Učík, umělecký kovář, Žitenice“ a dvě akce: velké **Zavolat 603 582 254** a menší **Prohlédnout realizace** (`/realizace`).
-2. **Co vykovu:** tři velké fotodlaždice různých velikostí (Brány a ploty, Mříže a zábradlí, Nábytek a interiér) s odkazy na skupiny. Pod nimi krátký textový výpis ostatních skupin. Žádná řada stejných karet s ikonkami.
-3. **Vybrané realizace:** vodorovný pás 6 fotek s popisem vzoru a místa (např. „brána Fort, Litoměřicko“), odkaz na `/realizace`.
-4. **Jak pracuji:** pět kroků (nápad, návrh a nákres, kování, povrchová úprava, doprava a montáž) propojených jednou kovanou linkou, která se na konci stočí do voluty se žhavým bodem.
-5. **O kováři:** portrét u výhně, krátký osobní text v první osobě a podpis (dočasně textový, později sken podpisu). Odkaz na `/o-mne`.
-6. **Kde pracuji:** SVG mapa ČR po krajích (ne fotka). Zvýrazněné kraje, kam patří města ze sekce 1, tečky měst, dílna v Žitenicích. Vedle mapy rozbalovací seznam krajů s městy; rozbalený kraj se na mapě rozsvítí mědí. (Změna 2026-10-13 na pokyn uživatele, dřív mapka regionu s řekami.)
-7. **Ozvěte se:** velké telefonní číslo a e-mail, věta „Pošlete mi fotku místa nebo nákres a domluvíme se“. Žádný formulář.
+Pořadí upraveno 2026-12-19 na pokyn zadavatele: realizace a reference hned nahoře, postup jako průchod.
+1. **Úvodní scéna:** nadpis H1 vlevo (konkrétní, v hlasu kováře, bez roku do ověření), pod ním žárová linka, podnadpis s oborem a místem, dvě akce: **Zavolat 603 582 254** a **Prohlédnout realizace**, a tři fakta (dílna v Žitenicích, návrh až montáž, kraje). Vpravo fotka pana Učíka při práci (u výhně nebo kovadliny, tvář vidět); v podnadpisu se představí jménem. (Změna 2026-12-19: web se staví na osobě kováře, ne na řemesle obecně.)
+2. **Vybrané realizace:** 6 fotek s názvem a částí galerie, odkaz na `/realizace`.
+3. **Co říkají zákazníci:** tři reference. **Jen skutečné**, se souhlasem zákazníka (slova, jméno nebo iniciály, obec, zakázka). Do dodání viditelné `[DOPLNÍ KLIENT]`, data v `src/content/reference.ts`. Bez hvězdiček.
+4. **Co vykovu:** tři fotodlaždice (Brány a ploty, Mříže a zábradlí, Nábytek a interiér) s odkazy na skupiny, ostatní skupiny jako odkazy v úvodu sekce.
+5. **Jak pracuji:** tmavá sekce, průchod pěti kroky (nápad, návrh a nákres, kování, povrchová úprava, doprava a montáž) s fotkou ke každému kroku a výzvou k zavolání na konci.
+6. **O kováři:** portrét u výhně, krátký osobní text v první osobě a podpis. Odkaz na `/o-mne`.
+7. **Kde pracuji:** SVG mapa ČR po krajích, dílna v Žitenicích, rozbalovací seznam krajů s městy; rozbalený kraj se na mapě rozsvítí. (Změna 2026-10-13.)
+8. **Ozvěte se:** tmavý pás, velké telefonní číslo a e-mail, věta „Pošlete mi fotku místa nebo nákres a domluvíme se“. Žádný formulář.
 
-### Přehled výrobků `/vyrobky`
-Šest skupin, každá s fotkou, krátkým textem a výpisem kategorií. Každá skupina má jinou velikost dlaždice podle významu (brány a ploty největší).
-
-### Stránka skupiny `/vyrobky/[skupina]`
-Úvodní fotka (21:9), krátký text, rozcestník na kategorie (pokud jich má víc), výběr 6 realizací, výzva k zavolání.
-
-### Stránka kategorie `/vyrobky/[skupina]/[kategorie]`
-Úvodní fotka, text o kategorii (jen fakta ze sekce 1), pojmenované vzory (např. u bran Civitas, Fort, Decent, Villa, Ornament, Stébla, Renesance, Luční zvonce, Ancient; u branek Bodce, Český lev), galerie kategorie, výzva k zavolání. U skupin s jedinou kategorií je tohle obsah stránky skupiny.
+### Výrobky `/vyrobky` (jedna stránka, od 2026-12-19)
+Hlavička, řádek odkazů na 6 skupin (kotvy), pak 6 sekcí. Sekce = skupina: nadpis H2 a úvodní text vlevo, vpravo boxy kategorií po dvou. Skupina bez kategorií (Brány a ploty, Zábradlí a balkony) je sama jedním širokým boxem. Box = fotka, název, jedna věta. Klik na box otevře lightbox s fotkami výrobku (první je fotka boxu, pak realizace té kategorie; u bran i pojmenované vzory Civitas, Fort, Decent, Villa, Ornament, Stébla, Renesance, Luční zvonce, Ancient, Bodce, Český lev) s tlačítkem „Chci podobné“ a telefonem. Na konci výzva k zavolání.
 
 ### Realizace `/realizace` a `/realizace/[cast]`
 Galerie rozdělená podle činností. Detail v sekci 5.
-
-### Jak pracuji `/jak-pracuji`
-Pět kroků, u každého ruční nákres a fotka z dílny vedle sebe. Text o tom, že vyrábí podle návrhu zákazníka i vlastního, a o dopravě a montáži.
 
 ### O mně `/o-mne`
 Příběh pana Učíka, dílna v Žitenicích. **Životopisné údaje zatím nemáme**, použij jasně označený textový placeholder `[DOPLNÍ KLIENT: ...]`, nic nevymýšlej.
@@ -262,7 +239,7 @@ type Realizace = {
 
 Fotky klient ještě nedodal. **Každé místo pro fotku je prázdný placeholder. Žádné fotobanky, žádné obrázky generované AI, žádné výplně z externích zdrojů.**
 
-- Jedna komponenta `PhotoSlot`: rámeček v barvě papíru s jemným tenkým obrysem, malá voluta uprostřed, krátký popisek, co tam patří (např. „FOTO: brána Fort za denního světla“).
+- Jedna komponenta `PhotoSlot`: rámeček na ploše `--surface` se zaobleným rohem, krátký popisek, co tam patří (např. „FOTO: brána Fort za denního světla“).
 - Pevně nastavený `aspect-ratio` podle finálního layoutu, aby se po doplnění fotek nic neposunulo.
 - Každý slot má ID podle vzoru `stranka-sekce-01` (např. `uvod-hero-01`) a popisný `alt` připravený pro finální fotku.
 - Výměna fotky = doplnění `src` v `src/content/`, žádný zásah do komponent.
@@ -279,7 +256,6 @@ Počty a umístění:
 | Stránka skupiny (6×) | 1 + 6 | Úvodní fotka; výběr realizací | 21:9; 3:2 |
 | Stránka kategorie (16×) | 1 + 4 + 6 | Úvodní fotka; pojmenované vzory; galerie | 21:9; 4:5; 3:2 |
 | Realizace, každá část | min. 9 | Realizace dané činnosti | mix 3:2, 4:5, 1:1 |
-| Jak pracuji | 10 | Ke každému z 5 kroků nákres a fotka z dílny | 1:1 |
 | O mně | 5 | Portrét, dílna zvenku, tři detaily z práce | 4:5, 3:2 |
 | Kontakt | 1 | Dílna v Žitenicích zvenku | 3:2 |
 
@@ -407,7 +383,7 @@ upgrade-insecure-requests;
 Po každém kroku: zápis do `memory/memory.md` (formát v `memory/pravidla.md`).
 
 **Fáze 0: klíčová slova a slugy (před kódem)**
-1. `seo-collabim-keyword-loop`: stránku po stránce Claude navrhne 3 až 6 kandidátů, uživatel ověří hledanost a obtížnost v Collabimu, Claude vybere hlavní a vedlejší slova. Pořadí: Úvod, 6 skupin, 16 kategorií, Realizace, Jak pracuji, O mně, Kontakt.
+1. `seo-collabim-keyword-loop`: stránku po stránce Claude navrhne 3 až 6 kandidátů, uživatel ověří hledanost a obtížnost v Collabimu, Claude vybere hlavní a vedlejší slova. Pořadí: Úvod, 6 skupin, 16 kategorií, Realizace, O mně, Kontakt.
 2. `seo-keyword-cluster-architect`: ze schválené tabulky přiřazení slov k routám, title, H1 a meta pro každou stránku, kontrola kanibalizace. Mapa rout ze sekce 3 zůstává, mění se nanejvýš slugy a nadpisy.
 3. Schválení finálních slugů uživatelem, zápis do `memory/keywords.md` a do sekce 3.
 
@@ -416,12 +392,12 @@ Po každém kroku: zápis do `memory/memory.md` (formát v `memory/pravidla.md`)
 2. `web-security-setup` + `web-security-memory`: hlavičky, CSP s nonce, `.gitignore`, `security.txt`, CI workflow, `.claude/security/` (sekce 7).
 3. Design tokeny (barvy, škála žáru, písma přes `next/font`, rozestupy).
 4. Layout: hlavička s menu a rozbalovacími Výrobky, mobilní panel, spodní lišta Zavolat | Napsat, patička. Kontrolní seznam struktury: `craftsman-site-layout` v mezích sekce 4.
-5. Komponenty: `PhotoSlot`, voluta (SVG), tlačítko s „rozžhavením“, chladnoucí přechod sekcí.
+5. Komponenty: `PhotoSlot`, tlačítka `Akce`, `Zvyrazneni` (pohyb slova), závěr `ZavolejteMi`. (Voluta a chladnoucí přechod zrušeny redesignem 2026-12-19.)
 6. Obsahová data v `src/content/` (skupiny, kategorie, vzory, realizace s `src: null`, SEO údaje ze schválené tabulky klíčových slov).
 7. Úvodní stránka včetně jisker.
 8. Výrobky: přehled, skupiny, kategorie.
 9. Realizace: filtr, mřížka, lightbox, „Chci podobné“.
-10. Jak pracuji, O mně, Kontakt (s mapou, `web-security-review` kvůli iframe a CSP).
+10. O mně, Kontakt (s mapou, `web-security-review` kvůli iframe a CSP).
 11. SEO: metadata, JSON-LD, sitemap, robots, přesměrování (`seo-complete-optimization`, `seo-quality-principles`).
 12. Texty: `humanize-text-cs` na každou stránku, alt texty a meta description.
 13. Kontrola každé stránky přes `seo-ai-risk-guard` (Definition of Done).

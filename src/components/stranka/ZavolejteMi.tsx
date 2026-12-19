@@ -1,8 +1,8 @@
 /**
- * Závěrečný pás s výzvou k zavolání (konec každé stránky).
- * Velké telefonní číslo, e-mail, jedna věta. Žádný formulář (rozhodnutí klienta).
+ * Závěr každé stránky „close-type“ (vylosováno, design-taste-frontend sections.md):
+ * nadpis a jedna věta vlevo, telefon velkým písmem vpravo, pod ním e-mail.
+ * Bez formuláře (rozhodnutí klienta). Plochu osvětluje zespodu žár (globals .vyhen), jádro pod telefonem.
  */
-import { VolutaOddelovac } from '@/components/voluta/Voluta';
 import { kontakt, mailtoHref } from '@/content/kontakt';
 import styles from './ZavolejteMi.module.css';
 
@@ -20,10 +20,9 @@ export function ZavolejteMi({
 }: Props) {
   const H = uroven;
   return (
-    <section className={`wrap ${styles.band}`} aria-labelledby="zavolejte-nadpis">
-      <VolutaOddelovac className={styles.divider} />
-      <div className={styles.grid}>
-        <div>
+    <section className={`tma vyhen ${styles.band}`} aria-labelledby="zavolejte-nadpis">
+      <div className={`wrap ${styles.grid}`}>
+        <div className={styles.text}>
           <H id="zavolejte-nadpis" className={styles.title}>
             {nadpis}
           </H>
@@ -33,7 +32,7 @@ export function ZavolejteMi({
           <a href={kontakt.telefon.href} className={styles.phone}>
             {kontakt.telefon.zobrazeni}
           </a>
-          <a href={mailtoHref} className={styles.mail}>
+          <a href={mailtoHref} className={`link ${styles.mail}`}>
             {kontakt.email}
           </a>
         </div>

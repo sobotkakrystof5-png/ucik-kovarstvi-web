@@ -1,7 +1,8 @@
 /**
- * Hlavička podstránky: drobečky, krátký štítek nad H1, H1 a úvodní věta
- * (kontrolní seznam `craftsman-site-layout`). Asymetrie: nadpis vlevo,
- * úvod odsazený doprava na úroveň spodní hrany nadpisu.
+ * Hlavička podstránky: drobečky, H1 na levé lince a úvodní věta na dělicí lince
+ * (sloupec 7, stejná jako u hera). Štítek nad H1 se od redesignu 2026-12-19 nezobrazuje
+ * (typografie-bez-ai-slopu §4, design-taste-frontend: jediná tišší úroveň textu);
+ * prop `stitek` zůstává kvůli volajícím a slouží jako název sekce v drobečcích.
  */
 import type { Drobek } from '@/lib/seo';
 import { Drobecky } from './Drobecky';
@@ -17,13 +18,12 @@ type Props = {
   children?: React.ReactNode;
 };
 
-export function HlavickaStranky({ stitek, nadpis, uvod, drobky, rozvrzeni = 'vedle', children }: Props) {
+export function HlavickaStranky({ nadpis, uvod, drobky, rozvrzeni = 'vedle', children }: Props) {
   return (
     <header className={`wrap ${styles.head} ${rozvrzeni === 'pod' ? styles.pod : ''}`}>
       {drobky && <Drobecky drobky={drobky} />}
       <div className={styles.grid}>
         <div className={styles.title}>
-          <span className="eyebrow">{stitek}</span>
           <h1>{nadpis}</h1>
         </div>
         {uvod && <div className={`lead ${styles.lead}`}>{uvod}</div>}

@@ -63,14 +63,14 @@ export default function OMnePage() {
       </section>
 
       <ul className={`wrap ${styles.details}`} aria-label="Detaily z práce">
-        {fotky.detaily.map((d, i) => (
+        {fotky.detaily.map((d) => (
           <li key={d.id}>
             <PhotoSlot
               id={d.id}
               popis={d.popis}
               alt={d.alt}
               src={d.src}
-              pomer={i === 1 ? '4:5' : '3:2'}
+              pomer="4:3"
               sizes="(min-width: 64rem) 30vw, 100vw"
             />
           </li>

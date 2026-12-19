@@ -7,7 +7,8 @@ Co se skutečně stalo, kde projekt je a proč. Pravidla formátu: `memory/pravi
 - **Projekt:** web pro Kovářství Jiří Učík (zakázkové a umělecké kovářství, Žitenice u Litoměřic), doména kovarstviucik.cz.
 - **Fáze:** fáze 1 (kroky 1–13) hotová s pracovními slugy (2026-10-05). Všechny stránky z brief §3 existují, build 40 stránek. Probíhá fáze 2 (2026-10-06): krok 14, pak 15. Krok 16 (produkce) čeká na fázi 0.
 - **Stack:** Next.js 16.3 (App Router, Turbopack) + React 19.3 + TypeScript 5.9, CSS Modules + tokeny v `src/styles/tokens.css`, Vercel (projekt `kovarstvi-ucik`, zatím jen preview). Bez backendu, databáze, API klíčů a formuláře.
-- **Skilly:** 14 lokálních v `.claude/skills/`, přehled v `AGENTS.md` §6.
+- **Skilly:** 16 lokálních v `.claude/skills/`, přehled v `AGENTS.md` §6.
+- **Redesign:** styl „Výheň na světle“ hotový v kódu na větvi `redesign` (2026-12-19), necommitnutý a nenasazený. Předchozí kobaltová verze je v `git stash` jako „zaloha: kobalt na pisku pred ohnivym redesignem 2026-12-19“. Čeká na posouzení uživatelem.
 - **Další krok:** kroky 14–15 hotové (2026-10-06). Fáze 3 je připravená předem (2026-10-06), checklist je v `memory/faze-3.md`. Ostře se spustí až po fázi 0 (keyword research) a kroku 16 (přesměrování, doména, produkce).
 
 ## Klíčová rozhodnutí
@@ -20,8 +21,8 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 - **2026-10-05** — Bez poptávkového formuláře (rozhodnutí klienta). Kontakt jen `tel:` a `mailto:`, „Chci podobné“ otevírá předvyplněný e-mail. CSP `form-action 'none'`.
 - **2026-10-05** — Bez analytiky a cookies, proto bez cookie lišty a bez zásad ochrany osobních údajů.
 - **2026-10-05** — Fonty přes `next/font` (self-hosted), žádné Google CDN za běhu.
-- **2026-10-05** — Design „Světlo výhně“: tokeny a typografie podle brief §2, oheň jen ve čtyřech prvcích, jediný ornament je voluta.
-- **2026-10-05** — Logo: dočasný textový wordmark v Cinzel, dokud uživatel nedodá SVG. Logo Claude nekreslí.
+- **2026-10-05** — ~~Design „Světlo výhně“~~ (zrušeno 2026-12-12/19, viz níže).
+- **2026-10-05** — Logo: dočasný textový wordmark (od 2026-12-19 v Albert Sans), dokud uživatel nedodá SVG. Logo Claude nekreslí.
 - **2026-10-05** — Fotky: jen `PhotoSlot` placeholdery, nikdy fotobanky ani AI obrázky. Data v `src/content/`.
 - **2026-10-05** — Mapa na Kontaktu jako iframe Mapy.cz, mapka regionu na úvodu jako SVG ilustrace.
 - **2026-10-05** — Bezpečnost: enforcing CSP od prvního dne (nový projekt), `style-src 'unsafe-inline'` jako vědomý kompromis kvůli Next.js, HSTS bez `preload`.
@@ -32,19 +33,34 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 - **2026-10-05** — Měď `--copper` (#B5532B) má na papíře jen 4,33:1, pro malý text a text tlačítek neprojde AA. Přidán odvozený `--copper-ink` #AF502A (4,58:1), měď ztmavená o 2 % světlosti. `--copper` zůstává pro velký text, linky a plochy. `--iron` na uhlu má 2,32:1, na tmavých plochách se místo něj používá `--paper-dim` (papír 68 % + uhel, ~7:1). Brief §2 to výslovně povoluje.
 - **2026-10-05** — Next.js 16: `middleware.ts` se jmenuje `proxy.ts` (funkce `proxy`). CSP s nonce je v `src/proxy.ts`, ostatní hlavičky v `next.config.ts`, obojí ze `src/lib/security.ts`. Nonce vynucuje dynamické renderování všech stránek (`connection()` v root layoutu), kompromis v `.claude/security/DECISIONS.md` 005.
 - **2026-10-05** — Paměť: pět dokumentů (`CLAUDE.md`, `AGENTS.md`, `memory/index.md`, `memory/pravidla.md`, `memory/memory.md`) + `memory/activity.log` plněný hookem. Průběžný stav se vede jen tady, ne v `CLAUDE.md`. Důvod: na pokyn uživatele, skill `project-memory-system`.
+- **2026-12-12** — **Redesign od nuly.** Design „Světlo výhně“ (brief §2) se celý nahrazuje, včetně motivů (voluta, barvy žáru, jiskry, krémový papír, chladnoucí přechody). Řídí se skilly `anti-ai-slop-web` a `typografie-bez-ai-slopu`. Písma jen zdarma (SIL OFL), hostovaná lokálně, CSP beze změny. Charakter: řemeslně a pevně, s historií, technicky, typografie jako hlavní vizuál. Fraunces, Source Sans 3 a Cinzel jsou podle skillů zakázané. Vědomě přepisuje rozhodnutí „Design Světlo výhně“ z 2026-10-05. Rozhodl uživatel. Brief §2, `AGENTS.md` a `CLAUDE.md` §4 přepsány 2026-12-19.
+- **2026-12-19** — **Nový design systém** podle `design-taste-frontend` (rozhodnutí uživatele „aplikuj a podle pravidel uprav celý projekt“): paleta „Cobalt on sand“ a písmo Albert Sans vylosované skriptem skillu, 12sloupcová mřížka, dělicí linka sloupec 7, jedna sekce na obrazovku na úvodu, vzor podkov jako jediný ornament, pohyb jen vstup hera + zvýraznění slova + tiché mikrointerakce. Detail v brief §2. Kde skill koliduje se zadáním, platí zadání: žádné náhradní fotky z fotobank, žádný formulář, žádný statický export ani `system.js` kitu (rozbily by CSP s nonce), text 18 px místo 16 px, logo-znak „stack“ nepoužit (logo nekreslíme). Zvedání karet o 2 px vynecháno (pravidlo 09 `anti-ai-slop-web`).
+
+- **2026-12-19** — **Styl „Výheň“** místo „Cobalt on sand“: tmavý web (saze #15110E, okuj, text popel), jediný gradient je škála žáru oceli (záře výhně zespodu, žárová linka, záře v placeholderech), zrno, odhalení při scrollu v čistém CSS, doutnání záře. Písmo Albert Sans, mřížka a struktura beze změny. Gradienty jsou výjimka z pravidla 03 `anti-ai-slop-web` (`slop-exception: 03`), pravidla 01 a 09 dál platí. Vědomě přepisuje rozhodnutí o paletě „Cobalt on sand“ z 2026-12-19. Rozhodl uživatel („modrá je příšerná, pozadí je AI slop, chci styl ohně a gradienty, minimalisticky“).
+- **2026-12-19** — **Krémová plocha** místo neutrálního vápna: `--bg` #f3eee5 (nebělené plátno), `--surface` #e8e1d4, ve tmě text barvy kosti #ede5d6. Sytost záměrně nízká, žádná zlatá ani patkové písmo, aby nevznikla krémovo-zlatá paleta (pravidlo 06 `anti-ai-slop-web`). Vědomě částečně přepisuje rozhodnutí z 2026-12-12 o vyřazení krémového papíru. Rozhodl uživatel („do pozadí krémovost, špetky kvality a vkusu“). Pozn.: základ webu je od 2026-12-19 světlý („Výheň na světle“, tma jen v sekcích `.tma`), dřívější zápis o tmavém webu tím neplatí.
+- **2026-12-19** — **„Výheň na světle“**: světlý neutrální základ (vápno #EFEEEB, záměrně ne krémová), žár jen jako akcent, tma (`.tma`) jen v sekci „Jak pracuji“, v závěru a patičce. Úvod v novém pořadí: hero → realizace → reference → co vykovu → průchod postupem → kovář → kde pracuji → závěr. Reference jen skutečné od klienta, do té doby `[DOPLNÍ KLIENT]`. Vědomě přepisuje celotmavou „Výheň“ z téhož dne. Rozhodl uživatel („chci světlé, minimalistické pozadí, realizace a reference hned na úvodu, provést zákazníka celým procesem“).
+
+- **2026-12-19** — **Výrobky na jedné stránce.** Zrušeno 22 podstránek (6 skupin + 16 kategorií) i rozbalovací menu Výrobky. `/vyrobky` má 6 sekcí s kotvami a 16 boxů; klik na box otevře lightbox s fotkami (fotka boxu, realizace kategorie, u bran vzory) a „Chci podobné“. Realizace zůstávají beze změny. Vědomě přepisuje závazné rozhodnutí z 2026-10-05 o samostatných routách skupin a kategorií. Cena: slabší SEO na konkrétní dotazy (kované zábradlí, brány…); po keyword researchu lze skupinu s velkou hledaností znovu vyčlenit. Web neběží na produkci, přesměrování netřeba. Rozhodl uživatel („jedna podstránka, ne mraky dropdownů, boxy v gridu, kam doplníme fotky“).
+- **2026-12-19** — **Zrušena podstránka `/jak-pracuji`.** Postup v pěti krocích je jen jako sekce na Úvodu (plné texty i fotky z dílny tam už jsou). Mění mapu rout v brief §3 i hlavní menu. Web ještě neběží na produkci, takže bez přesměrování. Rozhodl uživatel („je zbytečná, je již na homepage“).
+- **2026-12-19** — **Web se staví na osobě pana Učíka**, ne na řemesle obecně: jeho tvář a jméno na první obrazovce, jeho příběh, hlas v první osobě, on „provází“ zákazníka webem. Struktura rout, stack ani design systém se nemění. Příběh a fotky jen od klienta, nic se nedomýšlí. Rozhodl uživatel.
 
 ## Otevřené otázky
 
 Čeká na uživatele nebo klienta. Po zodpovězení smazat a odpověď přesunout do Rozhodnutí/changelogu.
 
+- **Ruční nákresy u kroků postupu:** byly jen na zrušené stránce `/jak-pracuji`, teď se nikde nezobrazují (data `nakres` v `src/content/postup.ts` zůstala). Brief §0 je vede jako hlavní prvek originality. Přesunout je do sekce Jak pracuji na Úvodu, nebo vypustit?
+- **Reference zákazníků:** pan Učík dodá 3–5 skutečných referencí (slova zákazníka se souhlasem, jméno nebo iniciály, obec, zakázka). Bez nich sekce na Úvodu nemůže jít ven, ukazuje `[DOPLNÍ KLIENT]`.
+- **Schválí uživatel vzhled „Výheň na světle“** (větev `redesign`, 2026-12-19)? Před commitem a nasazením na preview. Kobaltová verze leží v `git stash`, po schválení ji jde zahodit.
+- Vzniká logo s písmem Cinzel, jak počítá brief §2? Uživatel zjistí.
 - Výkon Úvodu na mobilu (Lighthouse 62, LCP v simulaci až 7,5 s): ponechat CSP s nonce a dynamické renderování (DECISIONS 005), nebo přejít na statické renderování s CSP bez nonce (hashe / `strict-dynamic` jinak)? Bezpečnostní změna, rozhoduje uživatel.
-- Rok začátku podnikání (1993?) a příběh pana Učíka pro stránku O mně.
+- Rok začátku podnikání (1993?) a příběh pana Učíka pro stránku O mně. **Od 2026-12-19 hlavní podklad celého webu** (osobní směr): potřeba rozhovor s panem Učíkem a focení (on při práci, portrét, ruce, dílna, kroky postupu).
+- **Osobní směr, rozsah:** čeká na schválení uživatelem návrh dalších kroků (Úvod: sekce Kovář výš?; O mně jako příběh po kapitolách; krátké „slovo kováře“ na stránkách skupin; jeho malý portrét v závěru `ZavolejteMi`; věta od kováře u realizací; návrat ručních nákresů).
 - Fotky ve vysoké kvalitě a ruční nákresy.
 - Finální SVG logo.
 - Úplný seznam starých URL pro přesměrování (zbylé kategorie fotogalerie, stránka „Naše služby“).
 - Kdo spravuje doménu a DNS, posílá se z domény nějaký e-mail?
 - Kontakt do `security.txt`.
-- Nabízet i zámečnictví a kovovýrobu, jak je uvedeno v registrech? Rozhoduje i o klíčových slovech („zámečnictví Litoměřice“ jen se skutečnou službou).
+- Nabízet i zámečnictví a kovovýrobu, jak je uvedeno v registrech? Rozhoduje i o klíčových slovech („zámečnictví Litoměřice“ jen se skutečnou službou). **Ověřeno v RŽP přes ARES 2026-12-13:** jediná živnost je „Kovářství, podkovářství“ (řemeslná, platná). Zámečnictví ani jiná živnost v RŽP není, takže zámečnictví se na webu nabízet nemůže, dokud si ho klient nenahlásí.
 - Má klient Google Business Profile nebo záznam na Firmy.cz? Kdo k nim má přístup?
 - Má stávající web na kovarstviucik.cz zpětné odkazy a návštěvnost (Search Console, Collabim)? Rozhoduje o ambicích klíčových slov a prioritě přesměrování.
 - Hlavní konkurenti v regionu, pokud je uživatel zná (pro obtížnost ve fázi 0).
@@ -57,15 +73,17 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 - **Fotky jsou placeholdery**, protože klient je ještě nedodal.
 - **Logo je dočasný wordmark**, protože finální SVG ještě nebylo dodáno.
+- **Reference na Úvodu jsou `[DOPLNÍ KLIENT]`** (`src/content/reference.ts`), protože klient žádné nedodal. Nevymýšlet.
 - **Texty O mně jsou `[DOPLNÍ KLIENT]`**, protože chybí životopisné údaje.
 - **Rok 1993 se na webu nepoužívá**, dokud ho klient nepotvrdí.
 - **HSTS bez `preload`.** Přidá se po měsíci bezproblémového provozu.
 - **Slugy a názvy v `src/content/vyrobky.ts` jsou pracovní** (brief §3). Přepíšou se po fázi 0, struktura zůstane.
 - **Mapa na Kontaktu je placeholder s odkazem na Mapy.com a `frame-src` je `'none'`.** Iframe se zapne vyplněním `mapa.embedSrc` v `src/content/kontakt.ts` (kód „Vložit mapu do stránek“ vygeneruje uživatel). Tím se CSP sama otevře pro `https://frame.mapy.cz https://mapy.com` (ověřeno 2026-10-05, frame.mapy.cz přesměrovává na mapy.com) a je to změna CSP → zápis do CSP-LOG.
 - **`security.txt` nemá `Contact`**, tedy není platný. Kontakt dodá uživatel.
-- **Favicona `src/app/icon.svg` a OG obrázek `public/og/og-vychozi.png` jsou dočasné** (voluta + wordmark, ne logo). Nahradí se po dodání loga a fotek.
+- **Favicona `src/app/icon.svg` a OG obrázek `public/og/og-vychozi.png` jsou dočasné** (od 2026-12-19 oranžová podkova na sazích a textový wordmark na světlé ploše se žárovou linkou, ne logo). Nahradí se po dodání loga a fotek.
 - **Přesměrování 301 v `next.config.ts` jsou jen pro 5 známých starých URL a míří na pracovní slugy.** Po fázi 0 zkontrolovat cíle, zbylé staré URL dodá uživatel.
-- **`/vzornik`** je vývojová stránka (v produkci 404, noindex). Před spuštěním ji lze smazat, nic na ní nezávisí.
+- **Úvod ukazuje jen 4 ze 6 vybraných realizací a jen jednu fotku postupu a jeden portrét** (redesign 2026-12-19, jedna sekce na obrazovku). Sloty `uvod-kovar-02` a `uvod-postup-01/02/04/05` na úvodu nejsou, data v `src/content/` zůstávají.
+- **Druhý „moment“ ze skillu (`picture-develops`) není použit**, potřebuje skutečné fotky. Doplní se po dodání fotek.
 - **Title, H1 a meta description jsou pracovní** (z brief §3). Přepíšou se po fázi 0 v `src/content/`.
 - **`LocalBusiness` nemá `sameAs` ani `AggregateRating`.** V `src/lib/seo.ts` jsou na místě TODO. `sameAs` až po vzniku GBP a Firmy.cz, hodnocení jen s reálnými recenzemi.
 - **Fáze 3 se ostře nespouští** (Search Console, Bing, GBP, Firmy.cz, HSTS preload), dokud web neběží na doméně s finálními slugy. Podklady jsou v `memory/faze-3.md`.
@@ -75,6 +93,69 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 Nejnovější nahoře.
 
+### 2026-12-19 — Výrobky na jedné stránce s mřížkou boxů
+- **Co:** `/vyrobky` přepsána na 6 sekcí (H2 + úvod vlevo, boxy vpravo po dvou, kotvy `#slug`) s 16 boxy a rozcestníkem nahoře. Klik na box otevře sdílený lightbox (nová `Lightbox.tsx` vytažená z `Galerie.tsx`, Galerie ji používá také). Smazány routy `/vyrobky/[skupina]` a `/vyrobky/[skupina]/[kategorie]` a komponenty `ObsahStranky`, `Rozcestnik`, `Vzory`. Menu bez rozbalování (Výrobky jsou běžná položka `hlavniMenu`), z mobilního menu zmizel seznam skupin. Z `vyrobky.ts` odstraněny SEO údaje skupin a kategorií, `dlazdice`, texty kategorií a fotky skupin s kategoriemi; přibyly `skupinaKotva()` a `sekceVyrobku()`. Odkazy na Úvodu a v Realizacích vedou na kotvy. Sitemap bez skupin a kategorií. Brief §3 a §4 a AGENTS.md upraveny.
+- **Proč:** na pokyn uživatele, jednodušší web bez spousty podstránek a rozbalovacích menu.
+- **Dopad:** build 17 stránek místo 40. Ověřeno: lint, build, desktop v prohlížeči, lightbox (šipky, Esc, návrat focusu), konzole bez chyb. Mobil jsem vizuálně neověřil (okno nešlo zúžit). Necommitnuté redesignové verze smazaných souborů zálohované mimo repo (scratchpad session).
+- **Soubory:** `src/app/vyrobky/*`, `src/components/vyrobky/NabidkaVyrobku.*`, `src/components/galerie/{Galerie,Lightbox}.tsx`, `src/components/layout/{HlavniNavigace,MobilniMenu,Footer}*`, `src/content/{vyrobky,navigace,realizace}.ts`, `src/app/{page,sitemap}.ts(x)`, `src/components/realizace/StrankaRealizaci.tsx`, `web-project-brief.md`, `AGENTS.md`
+
+### 2026-12-19 — Osobní směr: pan Učík v heru Úvodu
+- **Co:** Hero slot `uvod-hero-01` přepsán z výhně na pana Učíka při práci (popis i alt), podnadpis hera ho představí jménem. Z prvního odstavce sekce Kovář vypuštěno opakované „Jsem Jiří Učík…“. Brief §0 a §4 upraveny.
+- **Proč:** na pokyn uživatele, web má stát na jednom člověku a budit důvěru jeho tváří a příběhem.
+- **Dopad:** jen Úvod. Fotka zůstává placeholderem do dodání; do seznamu focení přibývá „Učík při práci, tvář vidět“. Layout beze změny.
+- **Soubory:** `src/content/uvod.ts`, `web-project-brief.md`
+
+### 2026-12-19 — Zrušena podstránka Jak pracuji
+- **Co:** Smazána routa `src/app/jak-pracuji/` (stránka + CSS modul). Odebrána z hlavního menu (`navigace.ts`, propisuje se do hlavičky, mobilního menu i patičky), ze `sitemap.ts` a z odkazu „Jak pracuji podrobně“ v sekci postupu na Úvodu. Komentáře v `postup.ts` upraveny. Brief §3 (mapa rout, menu), §4, tabulka fotek a §12 aktualizovány.
+- **Ověřeno:** typecheck, lint, build (37 stránek, routa `/jak-pracuji` v buildu není).
+- **Neověřeno:** vizuálně v prohlížeči (menu se 4 položkami na desktopu i mobilu).
+- **Proč:** pokyn uživatele, obsah je duplicitní se sekcí na Úvodu.
+- **Dopad:** o jednu stránku méně, menu má 4 položky + Zavolat. Ruční nákresy kroků se nezobrazují nikde (otevřená otázka). Bez přesměrování, web není na produkci.
+- **Soubory:** `src/app/jak-pracuji/*` (smazáno), `src/content/navigace.ts`, `src/content/postup.ts`, `src/app/page.tsx`, `src/app/sitemap.ts`, `web-project-brief.md`
+
+### 2026-12-19 — Krémová plocha
+- **Co:** `tokens.css`: `--bg` #efeeeb → #f3eee5, `--surface` #e4e1dc → #e8e1d4, tmavé sekce a `.surface-inv` `--ink` #e8e4df → #ede5d6, `--muted` #a39b93 → #a99f91 (i `--inv-*` a linky ve tmě). `globals.css`: barva hřebíků ve vzoru podkov sladěna s novou `--surface`. Hlavička komentáře v tokenech přepsána.
+- **Ověřeno:** kontrasty WCAG (ink/bg 15,52:1, muted/bg 6,32:1, muted/surface 5,62:1, accent-text/bg 4,77:1, tlačítko 5,44:1; tma ink 15,00:1, muted 7,20:1); snímek úvodu na 1440 px.
+- **Neověřeno:** mobil v prohlížeči (headless Chrome neumí 390 px okno), podstránky vizuálně, `themeColor` (#15110e) nechán beze změny.
+- **Proč:** pokyn uživatele, chce do pozadí jemnou krémovost.
+- **Dopad:** jen barvy. Struktura, texty, SEO a CSP beze změny.
+- **Soubory:** `src/styles/tokens.css`, `src/app/globals.css`
+
+### 2026-12-19 — „Výheň na světle“, nový Úvod s realizacemi, referencemi a průchodem postupem
+- **Co:** Tokeny přepnuty na světlý základ (vápno, popel, saze, `--accent-text`) a třídu `.tma`, která lokálně přepíše tokeny na tmavé (sdílí hodnoty se `.surface-inv`). Úvod přestavěn: hero s žárovou linkou, která se po načtení rozžhaví, a třemi fakty; 6 realizací hned pod herem (s názvem části galerie); nová sekce referencí (`src/content/reference.ts`, prázdná místa); „Jak pracuji“ jako tmavá sekce s novou komponentou `PrubehPostupu` (lepicí fotka kroku, lišta průběhu ve škále žáru, ztlumení neaktivních kroků, výzva k zavolání). Závěr `ZavolejteMi` tmavý se září na všech stránkách. Placeholdery mají záři jen v tmavých sekcích, hlavičky podstránek zase bez záře. `.vyhen` používá `overflow: clip` (s `hidden` nefungoval `position: sticky`). OG obrázek a `themeColor` světlé. Brief §2 a §4, `CLAUDE.md` §4, `AGENTS.md` aktualizovány.
+- **Ověřeno:** typecheck, lint, build; Playwright 1440 px (úvod po obrazovkách včetně průchodu postupem, kontakt) a 390 px (úvod): bez přetékání, v konzoli jen známé `browsing-topics`.
+- **Neověřeno:** lightbox a mobilní menu vizuálně, Safari a Firefox, Lighthouse, klávesnice.
+- **Zkusilo se a nefungovalo:** `prettier` bez konfigurace přepsal uvozovky a zalomení (projekt nemá `.prettierrc`); vráceno, na tento projekt prettier bez parametrů nespouštět.
+- **Proč:** pokyn uživatele: světlé minimalistické pozadí, realizace a reference hned na úvodu, příjemné animace postupu.
+- **Dopad:** Úvod a závěry všech stránek. Routy, SEO a CSP beze změny (`PrubehPostupu` je běžná klientská komponenta v bundlu, nonce/strict-dynamic ji pustí).
+- **Soubory:** `src/styles/tokens.css`, `src/app/globals.css`, `src/app/page.tsx`, `src/app/uvod.module.css`, `src/app/layout.tsx`, `src/content/{uvod,reference}.ts`, `src/components/pohyb/PrubehPostupu.tsx`, `src/components/photo-slot/PhotoSlot.module.css`, `src/components/stranka/{ZavolejteMi.tsx,HlavickaStranky.*}`, `src/components/uvod/MapaOblasti.module.css`, `src/components/layout/Header.module.css`, `public/og/og-vychozi.png`, `web-project-brief.md`, `CLAUDE.md`, `AGENTS.md`
+
+### 2026-12-19 — Styl „Výheň“ místo kobaltu na písku
+- **Co:** Nová paleta v `tokens.css` (saze, okuj, popel, oranžový žár, škála žáru `--zar-*`). V `globals.css` přibyly `.vyhen` (záře zespodu, jádro doutná), `.vyhen-tlumena` (hlavičky podstránek, rozplyne se před spodní hranou), `.zar-linka` (rozžhaví se při scrollu), `.odhal` (odhalení při scrollu), `.zar-cislo`, zrno přes stránku, `color-scheme: dark`. Úvod: záře v heru, žárové linky mezi sekcemi, odhalování, čísla kroků ve škále žáru. Tlačítka v žáru (vedlejší jako vlasový rámeček), placeholdery se září u dna, poloprůhledná hlavička s rozmazáním, závěr se září, patička se žárovou hranou, mapa krajů v temně červené, aktivní filtr realizací v žáru. Slovo „vydržet“ zůstává v barvě textu, žár nese jen podtržení (pravidlo 01). Favicona, `themeColor` a OG obrázek přebarveny. Brief §2, `CLAUDE.md` §4 a `AGENTS.md` aktualizovány.
+- **Ověřeno:** typecheck, lint, build bez chyb; Playwright 1440 px (úvod, výrobky, skupina, realizace) a 390 px (úvod): bez vodorovného přetékání, v konzoli jen známé varování `browsing-topics`. Kontrasty viz brief §2.
+- **Neověřeno:** lightbox a mobilní menu vizuálně, Safari a Firefox (Firefox nemá `animation-timeline`, ukáže obsah bez odhalování), Lighthouse (zrno a `backdrop-filter` mohou na slabém mobilu stát výkon), ruční test klávesnice, skener `slop_scan.py` (v pluginu chybí).
+- **Proč:** pokyn uživatele: modrá a pozadí působily jako AI slop, chce styl ohně s gradienty, minimalisticky.
+- **Dopad:** jen vzhled. Struktura, routy, texty, SEO a CSP beze změny (zrno je SVG v data URI, `img-src data:` už povolené).
+- **Soubory:** `src/styles/tokens.css`, `src/app/globals.css`, `src/app/page.tsx`, `src/app/uvod.module.css`, `src/app/layout.tsx`, `src/app/icon.svg`, `public/og/og-vychozi.png`, `src/components/{akce,photo-slot,pohyb,uvod,realizace,galerie}/*`, `src/components/layout/{Header.module.css,Footer.tsx,Footer.module.css,MobilniMenu.module.css}`, `src/components/stranka/{ZavolejteMi,HlavickaStranky}.*`, `web-project-brief.md`, `CLAUDE.md`, `AGENTS.md`
+
+### 2026-12-19 — Redesign celého webu podle design-taste-frontend
+- **Co:** Přepsán celý vzhled na větvi `redesign`. Nové `tokens.css`, `globals.css` (mřížka `.wrap`/`.grid`, `.screen`, `.surface-inv`, `.vzor-podkovy`, vstup hera), `fonts.ts` (jen Albert Sans). Přestylovány všechny komponenty a stránky: hlavička, mega menu, mobilní menu a lišta, patička (kobaltová), tlačítka (tónová), PhotoSlot, hlavička stránky, drobečky, závěr `ZavolejteMi` (velký telefon), úvod (7 sekcí), výrobky, skupiny a kategorie, rozcestník, vzory, realizace s filtrem, galerie a lightbox, Jak pracuji, O mně, Kontakt, 404, mapa oblastí. Nová komponenta `pohyb/Zvyrazneni`. Smazány `vzornik/`, `voluta/`, `prechod/`, `uvod/Jiskry`. Favicon a OG obrázek předělány (podkova + text). Brief §2, `CLAUDE.md` §4 a `AGENTS.md` aktualizovány.
+- **Ověřeno:** typecheck, lint a build bez chyb; Playwright na 1440 / 820 / 390 px na 8 stránkách: žádné chyby konzole ani porušení CSP, žádné vodorovné přetékání, načítají se jen 2 soubory Albert Sans. Kontrasty viz brief §2. Grep zakázaných písem a Google CDN prázdný.
+- **Neověřeno:** skripty skillu (`check.mjs`, gate), Lighthouse, ruční test klávesnice a lightboxu, Safari. Konzole hlásí `Permissions-Policy: browsing-topics` jako neznámou funkci (stávající hlavička, beze změny).
+- **Proč:** pokyn uživatele „aplikuj a podle pravidel uprav celý projekt“.
+- **Soubory:** `src/styles/tokens.css`, `src/app/**`, `src/components/**`, `public/og/og-vychozi.png`, `web-project-brief.md`, `CLAUDE.md`, `AGENTS.md`, `memory/memory.md`
+
+### 2026-12-19 — Skilly taste a Emil v projektu, podkovy jako vzor
+- **Co:** Do `.claude/skills/` zkopírovány `design-taste-frontend` (bez `assets/photos`, fotky z fotobank jsou v projektu zakázané) a `emil-design-eng`. `AGENTS.md` §6 doplněn o oba skilly a jejich omezení. Zkušební `start.mjs deal --page service` vytvořil `.taste-skill/` a vylosoval paletu „Cobalt on sand“ (#e6dbc7 / #062b8a) a písma Albert Sans, Instrument Serif/Sans, Manrope (poslední dvě zakazuje `typografie-bez-ai-slopu`). Nic z toho zatím není použito.
+- **Rozhodnutí uživatele:** směry A–C z 2026-12-12 zamítnuty. Světlá plocha s **jemným opakovaným vzorem podkov na pozadí**. Pan Učík **koně nepodkovává**, podkova je jen výtvarný motiv řemesla, ne nabízená služba (živnost „Kovářství, podkovářství“ v RŽP přesto má, ověřeno v ARES 2026-12-13).
+- **Dopad:** riziko vzoru: snadno působí jako tapeta nebo klipart, musí být velmi tlumený a vlastní kresby. `next dev` sám dopisuje do `AGENTS.md` blok `nextjs-agent-rules`, je to neškodné.
+- **Soubory:** `.claude/skills/design-taste-frontend/`, `.claude/skills/emil-design-eng/`, `.taste-skill/`, `AGENTS.md`, `memory/memory.md`
+
+### 2026-12-12 — Audit vzhledu a tři směry redesignu (zatím bez změny kódu)
+- **Co:** Ruční audit podle `anti-ai-slop-web` (skener `slop_scan.py` ani `references/` nejsou v synchronizovaném pluginu, jen `SKILL.md`). Nálezy: zakázaná písma (Fraunces, Source Sans 3), Cinzel s prostrkanými verzálkami jako „wannabe premium“ (pravidlo 04), krémová, uhlová a měděná paleta (pravidlo 06), kurzívní štítky nad nadpisy, zářící gradientní pruhy a záře při hoveru (pravidla 03 a 09). V pořádku: kompozice podle obsahu, bez emoji, bento, vymyšlených referencí a pomlček v textech. Po rozhovoru podle `typografie-bez-ai-slopu` vznikl vzorník tří směrů na skutečných textech webu (`/private/tmp/claude-501/s/384460888855/scratchpad/vzornik-smery.html`, dočasné umístění, dá se vygenerovat znovu). U finalistů ověřeno: latin-ext v metadatech Google Fonts, licence OFL v repozitáři google/fonts, vizuální test diakritiky, kontrasty WCAG (A: červená #B3261E 5,7:1 na papíře, na tmavé ploše jen 4,46:1, tam se nepoužije; B: základní nátěr #8A3A22 6,3:1, na černé #D07A55 5,4:1; C: ocel #9A9D9B 6,7:1). Vyřazeno: Grenze Gotisch (nečitelné gotické verzálky), Grenze (úzká na text).
+- **Proč:** pokyn uživatele: současný vzhled je AI slop, překopat vizuál a písma podle skillů.
+- **Dopad:** V kódu zatím nic. Do složky doinstalovány závislosti (`npm ci`, `node_modules` chyběly). Čeká se na výběr směru.
+- **Soubory:** `memory/memory.md`
 ### 2026-10-25 — „vykuji“ nahrazeno „vykovu“
 - **Co:** Ve všech textech (`src/`) a v `web-project-brief.md` nahrazeno „vykuji/Vykuji“ za „vykovu/Vykovu“ (hero „Vykovu Vám bránu, která vydrží generace.“, nadpisy „Co vykovu“, „Co všechno vykovu“ a věty v `vyrobky.ts`, `page.tsx`, `StrankaRealizaci.tsx`). Obrácení předchozí změny z 2026-10-24.
 - **Proč:** na pokyn uživatele.

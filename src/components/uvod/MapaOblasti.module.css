@@ -5,22 +5,22 @@
   font-family: var(--font-text);
 }
 
-/* Hranice krajů papírem, ať mapa působí jako vyřezaná z jednoho listu */
+/* Hranice krajů v barvě plochy */
 .kraj,
 .krajAktivni {
-  stroke: var(--paper);
+  stroke: var(--bg);
   stroke-width: 1.4;
   stroke-linejoin: round;
 }
 
-/* Kraje mimo oblast: jen tón papíru */
+/* Kraje mimo oblast: 9 % popela */
 .kraj {
-  fill: var(--paper-shade);
+  fill: color-mix(in oklab, var(--ink) 9%, var(--bg));
 }
 
-/* Kraje v oblasti: uhel. Měď při rozbalení v seznamu řeší uvod.module.css */
+/* Kraje v oblasti: temně červený žár. Zvýraznění (třešňová) při rozbalení v seznamu řeší uvod.module.css */
 .krajAktivni {
-  fill: var(--coal);
+  fill: var(--zar-tmava);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -32,38 +32,38 @@
 .krajNazev {
   font-family: var(--font-display);
   font-size: 19px;
-  font-weight: 600;
-  fill: var(--paper);
+  font-weight: 500;
+  fill: var(--inv-ink); /* popel na temně červeném kraji, 10,3:1 */
   pointer-events: none;
 }
 
 .city {
-  fill: var(--paper);
+  fill: var(--inv-ink);
   pointer-events: none;
 }
 
-/* Papírový kroužek je vidět na uhlu i na mědi */
+/* Dílna: kroužek a bod v oranžovém žáru */
 .homeRing {
-  fill: var(--paper);
-  stroke: var(--coal);
+  fill: var(--bg);
+  stroke: var(--accent);
   stroke-width: 1.5;
 }
 
 .homeDot {
-  fill: var(--copper);
+  fill: var(--accent);
 }
 
 .homeLine {
   fill: none;
-  stroke: var(--copper);
+  stroke: var(--ink);
   stroke-width: 1.5;
 }
 
 .homeLabel {
   font-family: var(--font-display);
   font-size: 19px;
-  font-weight: 600;
-  fill: var(--copper-ink);
+  font-weight: 500;
+  fill: var(--ink);
   pointer-events: none;
 }
 
@@ -71,7 +71,7 @@
  * Na úzkém displeji se mapa zmenší na polovinu. Názvy krajů by se tloukly
  * s popiskem dílny, a seznam krajů je hned pod mapou, proto zmizí.
  */
-@media (max-width: 47.99rem) {
+@media (max-width: 767px) {
   .krajNazev {
     display: none;
   }

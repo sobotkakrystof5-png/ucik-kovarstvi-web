@@ -1,10 +1,12 @@
+/* Galerie podle činností: filtr jako řada tónových tlačítek, aktivní část plná. */
+
 .filter {
-  margin-bottom: var(--space-7);
+  margin-bottom: var(--s-7);
   /* Na mobilu jedna vodorovná řada, která se posouvá prstem */
   overflow-x: auto;
   scrollbar-width: none;
-  margin-inline: calc(-1 * var(--gutter));
-  padding-inline: var(--gutter);
+  margin-inline: calc(-1 * var(--gut));
+  padding-inline: var(--gut);
 }
 
 .filter::-webkit-scrollbar {
@@ -13,13 +15,13 @@
 
 .filter ul {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--s-2);
   list-style: none;
-  padding: 0 0 var(--space-2);
+  padding: 0 0 var(--s-2);
   width: max-content;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 1024px) {
   .filter {
     overflow: visible;
     margin-inline: 0;
@@ -32,56 +34,58 @@
   }
 }
 
-/* Štítek jako kus pásoviny: tenký obrys, aktivní je „rozžhavený“ */
 .tag {
-  display: inline-block;
-  padding: 0.55rem 1rem 0.6rem;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  color: var(--coal);
-  font-size: var(--text-sm);
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-btn);
+  background: color-mix(in oklab, var(--ink) 7%, var(--bg));
+  color: var(--ink);
+  font-size: var(--t-small);
   font-weight: 500;
-  text-decoration: none;
   white-space: nowrap;
   transition:
-    border-color var(--dur-heat) var(--ease-forge),
-    background-color var(--dur-heat) var(--ease-forge),
-    color var(--dur-heat) var(--ease-forge),
-    box-shadow var(--dur-heat) var(--ease-forge);
+    background-color var(--m-out) var(--ease),
+    transform var(--m-press) var(--ease);
 }
 
-.tag:hover {
-  border-color: var(--heat-3);
-  color: var(--heat-2);
-  text-shadow: none;
+@media (hover: hover) and (pointer: fine) {
+  .tag:hover {
+    background: color-mix(in oklab, var(--ink) 13%, var(--bg));
+    transition-duration: var(--m-in);
+  }
+}
+
+.tag:active {
+  transform: translateY(1px) scale(0.985);
 }
 
 .tag[aria-current='page'] {
-  border-color: var(--coal);
-  background: var(--coal);
-  color: var(--paper);
-}
-
-.tag[aria-current='page']:hover {
-  background: var(--heat-4);
-  border-color: var(--heat-4);
-  color: var(--coal);
-  box-shadow: var(--glow-soft);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .vyrobky {
-  margin-top: var(--space-7);
-  font-weight: 600;
+  margin-top: var(--s-5);
+  padding-bottom: var(--s-9);
+  font-weight: 500;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .grid {
-    animation: objevit 320ms var(--ease-forge);
+    animation: objevit var(--m-panel) var(--ease);
   }
 }
 
 @keyframes objevit {
   from {
     opacity: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .vyrobky {
+    padding-bottom: var(--s-8);
   }
 }

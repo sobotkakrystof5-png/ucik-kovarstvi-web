@@ -5,7 +5,6 @@
  * jen ve chvíli, kdy je embedSrc vyplněné (src/lib/security.ts).
  */
 import { kontakt, mapa } from '@/content/kontakt';
-import { VolutaZnak } from '@/components/voluta/Voluta';
 import styles from './Mapa.module.css';
 
 export function Mapa() {
@@ -26,11 +25,10 @@ export function Mapa() {
 
   return (
     <div className={`${styles.frame} ${styles.placeholder}`} data-slot="kontakt-mapa-01">
-      <VolutaZnak zhava={false} className={styles.mark} tloustka={2.4} />
       <p>
         <span className={styles.kind}>Mapa</span> {adresa}
       </p>
-      <a href={mapa.odkaz} target="_blank" rel="noopener noreferrer">
+      <a href={mapa.odkaz} className="link" target="_blank" rel="noopener noreferrer">
         Otevřít na Mapy.com
       </a>
     </div>

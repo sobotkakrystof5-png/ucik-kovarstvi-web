@@ -70,8 +70,8 @@ Před každou změnou kódu nebo novým promptem:
 - **Stack:** Next.js (App Router) + TypeScript na Vercelu. Bez backendu, bez databáze, bez API klíčů.
 - **Struktura webu:** vícestránkový web se skutečným routováním (mapa rout v `web-project-brief.md` sekce 3). Je to vědomé a závazné rozhodnutí, ne návrh k tichému přehodnocení. Názvy slugů se ještě ověří keyword researchem (fáze 0), samotná struktura se nemění.
 - **Kontakt:** **bez formuláře** (rozhodnutí klienta). Pouze `tel:` a `mailto:` odkazy, tlačítko „Chci podobné“ v galerii otevírá předvyplněný e-mail.
-- **Design:** styl „Světlo výhně“. Krémový papír, uhel, měď a škála barev žáru oceli. Fraunces na nadpisy, Source Sans 3 na text, Cinzel jen v logu. Oheň jen ve čtyřech definovaných prvcích (`web-project-brief.md` sekce 2).
-- **Logo:** finální SVG dodá uživatel. Do té doby dočasný textový wordmark, logo sám nekresli.
+- **Design:** od 2026-12-19 styl „Výheň na světle“: světlá neutrální plocha (vápno, ne krémová), text barvy sazí, jediný gradient je škála žáru oceli (žárová linka, lišta průběhu, záře výhně jen v tmavých sekcích `.tma`), jedno písmo Albert Sans (400/500), 12sloupcová mřížka, tlumený vzor podkov. Zrušené: „Cobalt on sand“, celotmavá „Výheň“ a starý styl „Světlo výhně“ (voluta, Fraunces, krémový papír). Detail v `web-project-brief.md` sekce 2.
+- **Logo:** finální SVG dodá uživatel. Do té doby dočasný textový wordmark v Albert Sans, logo sám nekresli.
 - **Fotky:** projekt je ve fázi návrhu. Každé místo pro fotku je prázdný, jasně popsaný placeholder (`PhotoSlot`). Fotky se doplní po dodání od klienta. Bez podkladů je nenahrazuj, nikdy nepoužívej fotobanky ani obrázky generované AI.
 - **Nejvyšší priorita:** originalita bez vzhledu AI šablony, lidský a věcný tón, rychlost na mobilu.
 

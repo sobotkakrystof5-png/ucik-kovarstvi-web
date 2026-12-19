@@ -1,5 +1,5 @@
 /**
- * Realizace: jediný zdroj pro galerii, stránky skupin, kategorií i Úvod
+ * Realizace: jediný zdroj pro galerii, boxy na stránce Výrobky i Úvod
  * (web-project-brief.md §5).
  *
  * ZATÍM UKÁZKOVÉ POLOŽKY (`ukazka: true`). Fotky klient ještě nedodal,

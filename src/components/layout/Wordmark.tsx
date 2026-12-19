@@ -1,16 +1,15 @@
 /**
- * Dočasný textový wordmark (Cinzel), dokud nepřijde finální logo.
- * Skladba podle konceptu loga v briefu: menší JIŘÍ, velké UČÍK,
- * pod tenkou čarou UMĚLECKÉ KOVÁŘSTVÍ. Znak (U s volutami) se nekreslí.
+ * Dočasný textový název, dokud nepřijde finální logo (CLAUDE.md §4: logo Claude nekreslí).
+ * Jméno 20 px v písmu webu, pod ním obor. Až bude logo, stačí vyplnit brand.logoSrc.
  */
 import Image from 'next/image';
 import Link from 'next/link';
 import { brand } from '@/content/brand';
 import styles from './Wordmark.module.css';
 
-export function Wordmark({ ton = 'papir' }: { ton?: 'papir' | 'uhel' }) {
+export function Wordmark({ velky = false }: { velky?: boolean }) {
   return (
-    <Link href="/" className={[styles.mark, ton === 'uhel' && styles.dark].filter(Boolean).join(' ')}>
+    <Link href="/" className={[styles.mark, velky && styles.velky].filter(Boolean).join(' ')}>
       {brand.logoSrc ? (
         <Image
           src={brand.logoSrc}
@@ -22,10 +21,11 @@ export function Wordmark({ ton = 'papir' }: { ton?: 'papir' | 'uhel' }) {
       ) : (
         <>
           <span className="visually-hidden">Kovářství Jiří Učík, úvodní stránka</span>
-          <span className={styles.text} aria-hidden="true">
-            <span className={styles.first}>Jiří</span>
-            <span className={styles.last}>Učík</span>
-            <span className={styles.trade}>Umělecké kovářství</span>
+          <span className={styles.name} aria-hidden="true">
+            Jiří Učík
+          </span>
+          <span className={styles.trade} aria-hidden="true">
+            umělecký kovář
           </span>
         </>
       )}

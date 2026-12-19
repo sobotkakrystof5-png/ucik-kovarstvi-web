@@ -26,10 +26,15 @@ export const uvod = {
     // Tónová ukázka z briefu §1, schválená klientem jako hlas webu
     nadpis: 'Vykovu Vám bránu, která vydrží generace.',
     podpis: 'Jiří Učík, umělecký kovář, Žitenice',
+    // Podnadpis hera (redesign 2026-12-19): obor a místo na první obrazovce, jen fakta z briefu §1
+    // 2026-12-19: web stojí na člověku, jméno kováře hned na první obrazovce
+    lead: 'Jsem Jiří Učík a v dílně v Žitenicích u Litoměřic kovám na zakázku brány, ploty, zábradlí, mříže i nábytek. Hotový výrobek Vám přivezu a namontuji.',
+    // Tři fakta pod tlačítky (brief §1 a oblast.ts), nic odhadem
+    fakta: ['Dílna v Žitenicích u Litoměřic', 'Návrh, kování, doprava i montáž', 'Ústecký, Liberecký a Středočeský kraj, Praha'],
     foto: f(
       'uvod-hero-01',
-      'výheň nebo rozžhavené železo na kovadlině, tmavé teplé světlo',
-      'Rozžhavené železo na kovadlině v kovářské dílně v Žitenicích',
+      'Jiří Učík při práci u výhně nebo kovadliny, tvář dobře vidět, teplé světlo z výhně',
+      'Kovář Jiří Učík při práci ve své dílně v Žitenicích',
     ),
   },
   coVykovam: {
@@ -59,14 +64,25 @@ export const uvod = {
   realizace: {
     nadpis: 'Vybrané realizace',
   },
+  reference: {
+    nadpis: 'Co říkají zákazníci',
+  },
   postup: {
     nadpis: 'Jak pracuji',
     uvod: 'Práce probíhá v pěti krocích, od prvního telefonátu až po montáž.',
+    vyzva: 'První krok je telefonát.',
   },
   kovar: {
     nadpis: 'Kovář',
+    // Věta pro moment „word-highlight“ (zvýrazní se slovo „vydržet“); text je druhý odstavec níže
+    veta: {
+      pred: 'Kovám věci, které mají',
+      zvyraznene: 'vydržet',
+      po: 'a které se Vám budou líbit, ať už jde o bránu před domem, nebo o svícen na stole.',
+    },
     text: [
-      'Jsem Jiří Učík a kovám v dílně v Žitenicích u Litoměřic. Navazuji na klasickou kovařinu, ale když práci pomůže nový postup, použiji ho.',
+      // Jméno a dílna jsou už v heru, tady se neopakují
+      'Navazuji na klasickou kovařinu, ale když práci pomůže nový postup, použiji ho.',
       'Kovám věci, které mají vydržet a které se Vám budou líbit, ať už jde o bránu před domem, nebo o svícen na stole.',
     ],
     podpis: 'Jiří Učík',

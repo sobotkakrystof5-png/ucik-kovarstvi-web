@@ -6,7 +6,7 @@ import { MobilniLista } from '@/components/layout/MobilniLista';
 import { JsonLd } from '@/components/stranka/JsonLd';
 import { kontakt } from '@/content/kontakt';
 import { localBusinessLd, OG_OBRAZEK } from '@/lib/seo';
-import { cinzel, fraunces, sourceSans } from './fonts';
+import { albert } from './fonts';
 import './globals.css';
 
 // Výchozí metadata. Každá stránka má vlastní title, description, canonical a OG
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f4efe6',
+  themeColor: '#efeeeb',
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   await connection();
 
   return (
-    <html lang="cs" className={`${fraunces.variable} ${sourceSans.variable} ${cinzel.variable}`}>
+    <html lang="cs" className={albert.variable}>
       <body>
         <a href="#obsah" className="skip-link">
           Přeskočit na obsah

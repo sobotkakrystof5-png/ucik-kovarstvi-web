@@ -1,6 +1,8 @@
 /**
  * Jak pracuji: pět kroků (web-project-brief.md §4).
  * Ke každému kroku ruční nákres a fotka z dílny (zatím placeholdery).
+ * Samostatná stránka /jak-pracuji zrušena 2026-12-19 (postup je na Úvodu).
+ * Nákresy (`nakres`) se teď nikde nezobrazují, data zůstávají pro případný přesun na Úvod.
  * Konkrétní postupy, které brief neuvádí, jsou [DOPLNÍ KLIENT].
  */
 import type { Foto } from './typy';
@@ -10,7 +12,7 @@ export type Krok = {
   nazev: string;
   /** Krátká verze pro Úvod. */
   kratce: string;
-  /** Delší verze pro stránku Jak pracuji. */
+  /** Delší verze, zobrazuje se v sekci Jak pracuji na Úvodu. */
   text: string[];
   /** Chybějící údaj od klienta, zobrazí se jako [DOPLNÍ KLIENT: …]. */
   doplni?: string;

@@ -1,16 +1,16 @@
 /**
  * PhotoSlot: místo pro fotku (web-project-brief.md §6).
  *
- * Dokud klient fotku nedodá (`src: null`), ukazuje prázdný rámeček s volutou
- * a popiskem, co na místo patří. Žádné fotobanky ani AI obrázky.
+ * Dokud klient fotku nedodá (`src: null`), ukazuje prázdný rámeček s popiskem,
+ * co na místo patří. Žádné fotobanky ani AI obrázky (CLAUDE.md §4; proto tu
+ * neplatí pravidlo skillu design-taste-frontend o náhradních fotkách).
  * Výměna fotky = doplnění `src` v src/content/, komponenta se nemění.
  * Poměr stran je pevný, aby se po doplnění fotek nic neposunulo.
  */
 import Image from 'next/image';
-import { VolutaZnak } from '@/components/voluta/Voluta';
 import styles from './PhotoSlot.module.css';
 
-export type Pomer = '3:2' | '4:5' | '1:1' | '16:9' | '21:9';
+export type Pomer = '3:2' | '4:3' | '4:5' | '1:1' | '16:9' | '21:9';
 
 export type PhotoSlotProps = {
   /** ID podle vzoru `stranka-sekce-01`, např. `uvod-hero-01`. */
@@ -27,9 +27,11 @@ export type PhotoSlotProps = {
   sizes?: string;
   /** Jen pro fotku v první obrazovce (hero). */
   priority?: boolean;
-  /** Tón placeholderu: na papíře, nebo na tmavé ploše. */
+  /** Tón placeholderu: na světlé ploše, nebo na nejtmavší (patička, lightbox). */
   ton?: 'papir' | 'uhel';
   className?: string;
+  /** Fotka v heru: usadí se při vstupu z 1,05 na 1 (globals.css, data-enter-media). */
+  vstup?: boolean;
 };
 
 const ratio = (p: Pomer) => p.replace(':', ' / ');
@@ -45,6 +47,7 @@ export function PhotoSlot({
   priority = false,
   ton = 'papir',
   className,
+  vstup = false,
 }: PhotoSlotProps) {
   const style = {
     '--slot-ratio': ratio(pomer),
@@ -63,6 +66,7 @@ export function PhotoSlot({
           sizes={sizes}
           priority={priority}
           className={styles.img}
+          data-enter-media={vstup || undefined}
         />
       </div>
     );
@@ -70,8 +74,7 @@ export function PhotoSlot({
 
   return (
     <div className={cls} style={style} data-slot={id} data-placeholder="" role="img" aria-label={alt}>
-      <div className={styles.inner} aria-hidden="true">
-        <VolutaZnak zhava={false} className={styles.mark} tloustka={2.4} />
+      <div className={styles.inner} aria-hidden="true" data-enter-media={vstup || undefined}>
         <span className={styles.label}>
           <span className={styles.kind}>Foto</span> {popis}
         </span>

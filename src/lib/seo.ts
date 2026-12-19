@@ -17,7 +17,7 @@ export function metadataStranky({
 }: {
   title: string;
   description: string;
-  /** Kanonická cesta, např. '/vyrobky/brany-a-ploty'. */
+  /** Kanonická cesta, např. '/realizace/brany-a-ploty'. */
   cesta: string;
   /** Title bez šablony „| Kovářství Jiří Učík“ (Úvod). */
   absolutni?: boolean;

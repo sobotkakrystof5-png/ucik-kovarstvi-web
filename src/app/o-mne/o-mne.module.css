@@ -1,73 +1,90 @@
-.story {
+/* O mně: portrét na levé lince, příběh od dělicí linky (sloupec 7); dílna obráceně. */
+
+.story,
+.dilna {
   display: grid;
-  gap: var(--space-7);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-5);
+  row-gap: var(--s-6);
+}
+
+.story {
+  padding-bottom: var(--s-9);
+}
+
+.portrait {
+  grid-column: 1 / span 5;
 }
 
 .text {
-  display: grid;
-  gap: var(--space-4);
-  align-content: start;
-  font-size: var(--text-lead);
+  grid-column: 7 / span 6;
+  align-self: end;
+  font-size: var(--t-lead);
   line-height: 1.55;
 }
 
-@media (min-width: 64rem) {
-  .story {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--space-6);
-  }
-
-  .portrait {
-    grid-column: 1 / span 5;
-  }
-
-  .text {
-    grid-column: 7 / span 5;
-    padding-top: var(--space-9);
-  }
-}
-
 .dilna {
-  display: grid;
-  gap: var(--space-6);
-  padding-top: var(--section-airy);
+  padding-block: var(--s-9);
+  border-top: 1px solid var(--line);
+  align-items: end;
 }
 
 .dilnaText {
-  display: grid;
-  gap: var(--space-4);
-  align-content: end;
+  grid-column: 1 / span 5;
+  grid-row: 1;
 }
 
-@media (min-width: 64rem) {
-  .dilna {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--space-6);
-    align-items: end;
-  }
-
-  /* Text vlevo, fotka vpravo přetéká k okraji: opačná strana než portrét nahoře */
-  .dilnaText {
-    grid-column: 1 / span 4;
-    grid-row: 1;
-  }
-
-  .dilnaPhoto {
-    grid-column: 5 / span 8;
-    grid-row: 1;
-  }
+.dilnaPhoto {
+  grid-column: 7 / span 6;
+  grid-row: 1;
 }
 
 .details {
   display: grid;
-  gap: var(--space-5);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-5);
+  row-gap: var(--s-5);
   list-style: none;
-  padding-top: var(--section-base);
+  padding: 0 0 var(--s-9);
 }
 
-@media (min-width: 48rem) {
+.details li {
+  grid-column: span 4;
+}
+
+@media (max-width: 1023px) {
+  .portrait,
+  .text,
+  .dilnaText,
+  .dilnaPhoto {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .details li {
+    grid-column: span 6;
+  }
+
+  .details li:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .story,
   .details {
-    grid-template-columns: 5fr 4fr 5fr;
-    align-items: center;
+    padding-bottom: var(--s-8);
+  }
+
+  .dilna {
+    padding-block: var(--s-8);
+  }
+
+  .details li {
+    grid-column: 1 / -1;
+  }
+
+  .details li:last-child {
+    display: block;
   }
 }

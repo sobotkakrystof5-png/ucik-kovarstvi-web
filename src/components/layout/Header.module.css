@@ -1,41 +1,33 @@
 .header {
-  position: relative;
-  z-index: 20;
-  border-bottom: 1px solid var(--rule);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: var(--nav);
+  background: color-mix(in oklab, var(--bg) 94%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
 }
 
 .bar {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
-  min-height: 5.25rem;
-  padding-block: var(--space-3);
+  gap: var(--s-6);
+  height: 100%;
 }
 
 .call {
-  display: none;
+  margin-left: auto;
 }
 
-.phone {
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-
-@media (min-width: 64rem) {
-  .bar {
-    min-height: 6rem;
-  }
-
+@media (min-width: 1024px) {
   .call {
-    display: block;
-    margin-left: var(--space-4);
+    margin-left: 0;
   }
 }
 
-/* Na užším desktopu se do tlačítka nevejde číslo, zůstane jen „Zavolat“ */
-@media (min-width: 64rem) and (max-width: 74.99rem) {
-  .phone {
+@media (max-width: 639px) {
+  .call {
     display: none;
   }
 }
