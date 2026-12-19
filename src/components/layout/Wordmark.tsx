@@ -1,33 +1,32 @@
 /**
- * Dočasný textový název, dokud nepřijde finální logo (CLAUDE.md §4: logo Claude nekreslí).
- * Jméno 20 px v písmu webu, pod ním obor. Až bude logo, stačí vyplnit brand.logoSrc.
+ * Logo v hlavičce a patičce (podklady/logo/, brief §2).
+ * Hlavička: název UČÍK (výška 30 px) a vedle obor. Patička (`velky`): celé světlé logo.
+ * SVG jdou přes `unoptimized` (next/image je nepřevádí); soubory se kešují pro všechny stránky.
  */
 import Image from 'next/image';
 import Link from 'next/link';
 import { brand } from '@/content/brand';
 import styles from './Wordmark.module.css';
 
+const ALT = 'Kovářství Jiří Učík, úvodní stránka';
+
 export function Wordmark({ velky = false }: { velky?: boolean }) {
+  const logo = velky ? brand.plneSvetle : brand.nazev;
   return (
     <Link href="/" className={[styles.mark, velky && styles.velky].filter(Boolean).join(' ')}>
-      {brand.logoSrc ? (
-        <Image
-          src={brand.logoSrc}
-          alt="Kovářství Jiří Učík, úvodní stránka"
-          width={brand.logoSirka}
-          height={brand.logoVyska}
-          priority
-        />
-      ) : (
-        <>
-          <span className="visually-hidden">Kovářství Jiří Učík, úvodní stránka</span>
-          <span className={styles.name} aria-hidden="true">
-            Jiří Učík
-          </span>
-          <span className={styles.trade} aria-hidden="true">
-            umělecký kovář
-          </span>
-        </>
+      <Image
+        className={styles.logo}
+        src={logo.src}
+        alt={ALT}
+        width={logo.sirka}
+        height={logo.vyska}
+        unoptimized
+        priority={!velky}
+      />
+      {!velky && (
+        <span className={styles.trade} aria-hidden="true">
+          umělecký kovář
+        </span>
       )}
     </Link>
   );

@@ -24,6 +24,8 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 - **2026-10-05** — Fonty přes `next/font` (self-hosted), žádné Google CDN za běhu.
 - **2026-10-05** — ~~Design „Světlo výhně“~~ (zrušeno 2026-12-12/19, viz níže).
 - **2026-10-05** — Logo: dočasný textový wordmark (od 2026-12-19 v Albert Sans), dokud uživatel nedodá SVG. Logo Claude nekreslí.
+- **2026-12-19** — Na výslovný pokyn uživatele navrhl logo Claude (vědomě přepisuje rozhodnutí z 2026-10-05 a koncept z brief §2: U s volutami, kovadlina, plamen, Cinzel). Znak: kované U z jednoho prutu, levá noha stočená do voluty s kuličkou, pravá rovná. Nápis: kované U + ČÍK v Albert Sans 400. Logo je vždy jednobarevné, žár do něj nepatří. Soubory v `podklady/logo/`. Do webu se vloží až po schválení.
+- **2026-12-19** — Uživatel logo schválil („líbí se mi a skvěle pasuje k webu“) a je ve webu: hlavička název UČÍK, patička celé světlé logo, favicona, OG obrázek. Barvy loga: saze #1B1613, na tmavém kost #EFE4CF.
 - **2026-10-05** — Fotky: jen `PhotoSlot` placeholdery, nikdy fotobanky ani AI obrázky. Data v `src/content/`.
 - **2026-12-19** — **Fotky ze stávajícího webu klienta** (fotogalerie kovarstviucik.cz) se používají jako skutečné fotky realizací a výrobků. Vědomě přepisuje rozhodnutí z 2026-10-05 o pouhých placeholderech. Fotobanky ani AI obrázky dál zakázané, chybějící fotky (pan Učík, dílna, postup) dál `PhotoSlot`. Rozhodl uživatel.
 - **2026-10-05** — Mapa na Kontaktu jako iframe Mapy.cz, mapka regionu na úvodu jako SVG ilustrace.
@@ -58,12 +60,10 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 
 - **Reference zákazníků:** pan Učík dodá 3–5 skutečných referencí (slova zákazníka se souhlasem, jméno nebo iniciály, obec, zakázka). Bez nich sekce na Úvodu nemůže jít ven, ukazuje `[DOPLNÍ KLIENT]`.
 - **Schválí uživatel vzhled „Výheň na světle“** (větev `redesign`, 2026-12-19)? Před commitem a nasazením na preview. Kobaltová verze leží v `git stash`, po schválení ji jde zahodit.
-- Vzniká logo s písmem Cinzel, jak počítá brief §2? Uživatel zjistí.
 - Výkon Úvodu na mobilu (Lighthouse 62, LCP v simulaci až 7,5 s): ponechat CSP s nonce a dynamické renderování (DECISIONS 005), nebo přejít na statické renderování s CSP bez nonce (hashe / `strict-dynamic` jinak)? Bezpečnostní změna, rozhoduje uživatel.
 - Rok začátku podnikání (1993?) a příběh pana Učíka pro stránku O mně. **Od 2026-12-19 hlavní podklad celého webu** (osobní směr): potřeba rozhovor s panem Učíkem a focení (on při práci, portrét, ruce, dílna, kroky postupu).
 - Fotky ve vysoké kvalitě a ruční nákresy. Od 2026-12-19 jsou na webu fotky ze staré galerie, 73 z nich má pod 800 px. Má klient originály ve vyšším rozlišení? Výměna = nahradit soubor se stejným jménem v `public/foto/realizace/`.
 - **Rok 1993:** stávající web klienta (stránka „O kovářství Učík“) uvádí „na trhu kovařiny již od roku 1993“. Stačí to jako potvrzení, nebo počkat na pana Učíka?
-- Finální SVG logo.
 - Úplný seznam starých URL pro přesměrování (zbylé kategorie fotogalerie, stránka „Naše služby“).
 - Kdo spravuje doménu a DNS, posílá se z domény nějaký e-mail?
 - Kontakt do `security.txt`.
@@ -78,8 +78,7 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 
 Aby to budoucí session „neopravila“ jako chybu.
 
-- **Fotky jsou zčásti placeholdery.** Výrobky a realizace mají od 2026-12-19 fotky ze starého webu klienta. Hero Úvodu (pan Učík u výhně), portréty, dílna, fotky kroků postupu, nákresy kroků 4–5 a celá část „Z dílny“ zůstávají `PhotoSlot`, protože takové fotky na starém webu nejsou. Doplní je klient (focení), nenahrazovat fotkami výrobků.
-- **Logo je dočasný wordmark**, protože finální SVG ještě nebylo dodáno.
+- **Fotky jsou zčásti placeholdery.** Od 2026-12-19 mají fotky klienta všechna místa kromě těch s panem Učíkem (hero Úvodu, portréty, O mně: začátky a ruce, dvě místa v části Z dílny) a `omne-zakazka-01` (oblíbenou zakázku vybere on). Ta doplní klient focením, nenahrazovat fotkami výrobků.
 - **Reference na Úvodu jsou `[DOPLNÍ KLIENT]`** (`src/content/reference.ts`), protože klient žádné nedodal. Nevymýšlet.
 - **Texty O mně, „slovo kováře“ na Výrobkách a věty k realizacím jsou `[DOPLNÍ KLIENT]` / prázdné**, protože chybí rozhovor s panem Učíkem (`podklady/rozhovor-a-foceni.md`). Nevymýšlet.
 - **Rok 1993 se na webu nepoužívá**, dokud ho klient nepotvrdí.
@@ -87,7 +86,7 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Slugy a názvy v `src/content/vyrobky.ts` jsou pracovní** (brief §3). Přepíšou se po fázi 0, struktura zůstane.
 - **Mapa na Kontaktu je placeholder s odkazem na Mapy.com a `frame-src` je `'none'`.** Iframe se zapne vyplněním `mapa.embedSrc` v `src/content/kontakt.ts` (kód „Vložit mapu do stránek“ vygeneruje uživatel). Tím se CSP sama otevře pro `https://frame.mapy.cz https://mapy.com` (ověřeno 2026-10-05, frame.mapy.cz přesměrovává na mapy.com) a je to změna CSP → zápis do CSP-LOG.
 - **`security.txt` nemá `Contact`**, tedy není platný. Kontakt dodá uživatel.
-- **Favicona `src/app/icon.svg` a OG obrázek `public/og/og-vychozi.png` jsou dočasné** (od 2026-12-19 oranžová podkova na sazích a textový wordmark na světlé ploše se žárovou linkou, ne logo). Nahradí se po dodání loga a fotek.
+- **OG obrázek `public/og/og-vychozi.png` je bez fotky** (logo, obec, telefon, žárová linka). Po dodání fotek ho lze nahradit snímkem z dílny.
 - **Přesměrování 301 v `next.config.ts` jsou jen pro 5 známých starých URL a míří na pracovní slugy.** Po fázi 0 zkontrolovat cíle, zbylé staré URL dodá uživatel.
 - **Úvod ukazuje jen 4 ze 6 vybraných realizací a jen jednu fotku postupu a jeden portrét** (redesign 2026-12-19, jedna sekce na obrazovku). Sloty `uvod-kovar-02` a `uvod-postup-01/02/04/05` na úvodu nejsou, data v `src/content/` zůstávají.
 - **Druhý „moment“ ze skillu (`picture-develops`) není použit**, potřebuje skutečné fotky. Doplní se po dodání fotek.
@@ -98,7 +97,34 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 ## Changelog
 
+### 2026-12-19 — Logo nasazeno do webu
+- **Co:** `Wordmark` místo textu ukazuje logo: v hlavičce `public/brand/logo-nazev.svg` (30 px, vedle „umělecký kovář“, pod 640 px jen logo), v patičce `public/brand/logo-svetle.svg`. `brand.ts` přepsán na cesty a rozměry. Favicona `src/app/icon.svg` = znak na sazích. Nový OG obrázek (logo, obec, žárová linka, telefon). Světlé varianty loga sjednoceny s krémovou paletou (#E8E4DF → #EFE4CF), i v `podklady/logo/` a generátoru.
+- **Proč:** uživatel logo schválil.
+- **Ověřeno:** typecheck a lint bez chyb; dev server: Úvod a Kontakt na 1440 px (hlavička, patička), SVG se servíruje 200 image/svg+xml, CSP beze změny (`img-src 'self'`), v konzoli jen dřívější varování (`browsing-topics`, preload CSS).
+- **Neověřeno:** mobil v prohlížeči (headless Chrome nejde zúžit pod ~500 px), build.
+- **Dopad:** všechny stránky (hlavička, patička), sdílení na sítích, záložka prohlížeče. CLAUDE.md §4 a AGENTS.md aktualizovány.
+- **Soubory:** `src/components/layout/Wordmark.{tsx,module.css}`, `src/content/brand.ts`, `src/app/icon.svg`, `public/brand/*`, `public/og/og-vychozi.png`, `podklady/logo/*`, `CLAUDE.md`, `AGENTS.md`, `web-project-brief.md`
+
+### 2026-12-19 — Návrh loga
+- **Co:** Navrženo logo z podkladů klienta: znak kované U (jeho kaligrafie jména se smyčkou a kuličkou, jeho voluty z mříží, rovný čtyřhran z branek), nápis kované U + ČÍK v Albert Sans 400, drobné řádky JIŘÍ / UMĚLECKÉ KOVÁŘSTVÍ v Albert Sans 500. Vzniklo 8 SVG (písmo převedené na křivky), generátor a prezentace pro klienta.
+- **Zkoušeno a zamítnuto (nezkoušet znovu):** U ohnuté z tyče se žárem v ohybu (čte se jako magnet), zúžené konce nohou (rohy), oko mříže s objímkami (DNA, cívka), U ze dvou prutů sepnutých objímkou (Y, vidlička, sifon s trubkovou sponou), J + rovný prut = u (instalatérské trubky), zkrut (vrták), oranžová kulička ve volutě (ptačí hlava s okem).
+- **Proč:** výslovný pokyn uživatele.
+- **Dopad:** web zatím beze změny. Po schválení výměna wordmarku, favicony a OG obrázku. Brief §2 a CLAUDE.md §4 („logo sám nekresli“) jsou tím zastaralé.
+- **Soubory:** `podklady/logo/*`
+
 Nejnovější nahoře.
+
+### 2026-12-19 — Rychlejší načítání fotek
+- **Co:** `next.config.ts`: v dev serveru jen WebP, AVIF jen v produkci; `images.minimumCacheTTL` 31 dní místo 4 h. Lightbox: `sizes` podle skutečné šířky fotky (`min(100vw, calc((100vh - 13rem) * poměr))`) místo `100vw`, na Retině už nechce 3840px variantu.
+- **Proč:** uživatel hlásil pomalé načítání. Změřeno na dev serveru: stránky 60–200 ms, ale první požadavek na každou velikost fotky se kódoval do AVIF 0,2–1,3 s (WebP 4× rychleji). Z cache 2 ms.
+- **Pozor:** při výměně fotky za soubor se stejným jménem vyprázdnit cache obrázků na Vercelu (jinak až 31 dní stará verze). Výkon produkce (Lighthouse 62) dál visí na otevřené otázce nonce/dynamické renderování.
+
+### 2026-12-19 — Fotky klienta i do zbylých slotů mimo pana Učíka
+- **Co:** Část „Z dílny“ má 10 skutečných fotek: restaurování kostelního kříže v dílně, ruční nákresy, kresby a vzorky výplní. Jsou to tytéž soubory jako u Zakázek na přání, záznamy jsou v `fotky-realizaci.ts` s `cast: 'z-dilny'`. Placeholdery „Výheň“, „Rozžhavené železo“, „Nářadí v dílně“, „Dílna v Žitenicích“ a další jsem zrušil, zůstala jen dvě místa s panem Učíkem (práce u kovadliny, kování voluty). Popis a meta části Z dílny odpovídají obsahu. Všech 5 fotek kroků postupu a nákresy 4–5 mají fotky (vzorky, nákresy, restaurování v dílně, namontovaná posuvná brána) s `popis` a `alt` podle toho, co skutečně ukazují. Slot `kontakt-dilna-01` u mapy ukazuje dílnu zevnitř (restaurování kříže), protože fotka dílny zvenku není. 4 sloty v O mně (`omne-nakres-01`, `omne-detail-01/02`, `omne-dilna-01`) doplnila podle mých hodnot souběžná session (její `omne.ts`).
+- **Proč:** pokyn uživatele: použít fotky i tam, kde byl plánovaný jiný záběr, výjimkou jsou místa pro pana Učíka.
+- **Dopad:** Placeholdery zůstávají jen u pana Učíka (hero, portrét na Úvodu, portrét v závěru, O mně: portrét, začátky, ruce) a u `omne-zakazka-01`, protože kterou zakázku má nejradši, ví jen on. `uvod-kovar-02` (ruce) je v datech, ale na Úvodu se nezobrazuje. Fotky 148/149 (restaurování kříže) jsou v galerii vícekrát: Zakázky, Z dílny, postup, Kontakt.
+- **Ověřeno:** typecheck, lint, build; všechny `/_next/image` na Úvodu, Výrobcích, Realizacích, O mně a Kontaktu vrací 200.
+- **Soubory:** `src/content/{fotky-realizaci,realizace,postup}.ts`, `src/app/kontakt/page.tsx`
 
 ### 2026-12-19 — Fotky a fakta ze stávajícího webu klienta
 - **Co:** Ze starého webu kovarstviucik.cz staženo všech 334 fotek fotogalerie (16 galerií vč. stránkování), 4 přesné duplikáty vynechány. Zbylých 330 fotek jsem prošel na kontaktních arších a roztřídil podle toho, co skutečně ukazují. Šest bylo ve staré galerii zařazeno jinam: plůtek Otepy z mříží → Brány a ploty, dvířka udírny a pece z dýmníků → Dveře, dvířka, okna, garnýže z plastik → Regály, police, držáky. Fotky jsou zmenšené na max. 2000 px, bez EXIF/GPS, v `public/foto/realizace/<cast>/` (62 MB). Data jsou v novém `src/content/fotky-realizaci.ts` (název, kategorie, vzor, místo jen od klienta, poměr podle skutečné fotky). `realizace.ts` z nich staví realizace, „Z dílny“ zůstává 9 placeholderů. Fotky dostalo všech 16 boxů Výrobků, 11 vzorů bran, 3 dlaždice „Co vykovu“, 6 vybraných realizací na Úvodu a nákresy kroků 1–3 postupu. Typ `Pomer` umí i `3:4`. Lightbox u boxů bere skutečný poměr fotky a fotku boxu ani vzoru nezdvojuje. Fakta ze starého webu (zaměření a návrh zdarma, faktory ceny, žárový i galvanický zinek, barva podle vzorníku, záruka, spolupráce s architektem, renovace a restaurování, dobové vybavení, podrobný sortiment) jsou zapsaná v brief §1 a promítnutá do textů 6 skupin (`vyrobky.ts`), kroků 2, 4 a 5 (`postup.ts`, krok 4 už nemá `[DOPLNÍ KLIENT]`) a do fakt v heru (`uvod.ts`). Texty prošly `copywriting-ucik` a `humanize-text-cs`.
@@ -108,7 +134,7 @@ Nejnovější nahoře.
 - **Soubory:** `public/foto/realizace/**`, `src/content/{fotky-realizaci,realizace,vyrobky,postup,uvod}.ts`, `src/components/photo-slot/PhotoSlot.tsx`, `src/components/galerie/Lightbox.tsx`, `web-project-brief.md`
 
 ### 2026-12-19 — Osobní směr: kostra příběhu a hlasu pana Učíka
-- **Co:** O mně přestavěno na příběh po kapitolách (Jak jsem začínal, Jak přemýšlím o práci, Návrh na papíře, Zakázka, na kterou rád vzpomínám, Dílna), střídá strany; data `omne.kapitoly`. Do závěru `ZavolejteMi` na všech stránkách přibyl malý portrét s podpisem „Jiří Učík, kovář“ (slot `spolecne-zaver-portret-01`). Na `/vyrobky` má každá ze 6 sekcí „slovo kováře“ (citát s podpisem, zatím `[DOPLNÍ KLIENT]`, data `slovaKovare` ve `vyrobky.ts`). Realizace a lightbox umí volitelné pole `slovo` (věta kováře k zakázce), zobrazí se jen když je vyplněné. Ruční nákresy zpět u kroků Jak pracuji na Úvodu (stejnou úpravu souběžně zapsala jiná session, platí její verze v `page.tsx`). Slot `omne-detail-03` dostal skutečnou fotku ze starého webu. Do `podklady/rozhovor-a-foceni.md` doplněna sekce 8a (slova kováře ke skupinám a realizacím) a přesný seznam záběrů podle ID slotů.
+- **Co:** O mně přestavěno na příběh po kapitolách (Jak jsem začínal, Jak přemýšlím o práci, Návrh na papíře, Zakázka, na kterou rád vzpomínám, Dílna), střídá strany; data `omne.kapitoly`. Do závěru `ZavolejteMi` na všech stránkách přibyl malý portrét s podpisem „Jiří Učík, kovář“ (slot `spolecne-zaver-portret-01`). Na `/vyrobky` má každá ze 6 sekcí „slovo kováře“ (citát s podpisem, zatím `[DOPLNÍ KLIENT]`, data `slovaKovare` ve `vyrobky.ts`). Realizace a lightbox umí volitelné pole `slovo` (věta kováře k zakázce), zobrazí se jen když je vyplněné. Ruční nákresy zpět u kroků Jak pracuji na Úvodu (stejnou úpravu souběžně zapsala jiná session, platí její verze v `page.tsx`). Sloty `omne-detail-01/02/03`, `omne-nakres-01` a `omne-dilna-01` dostaly skutečné fotky ze starého webu (dílna = interiér s restaurovaným křížem, ne exteriér; exteriér dílny zůstává jen na Kontaktu). Do `podklady/rozhovor-a-foceni.md` doplněna sekce 8a (slova kováře ke skupinám a realizacím) a přesný seznam záběrů podle ID slotů.
 - **Proč:** na pokyn uživatele, web má zákazníka provázet hlasem a tváří pana Učíka. Kreslený průvodce ani avatar záměrně ne (šablonovitost, výkon).
 - **Dopad:** O mně, Výrobky, závěr všech stránek, lightbox. Rozhodnuto: `slovo` u realizací se bez textu nezobrazuje (jinak by `[DOPLNÍ KLIENT]` viselo u desítek fotek). Ověřeno: typecheck, lint, desktop v prohlížeči (O mně, závěr, Výrobky, postup), konzole bez chyb. Neověřeno: mobil v prohlížeči (okno nešlo zmenšit), build.
 - **Soubory:** `src/content/{omne,vyrobky,realizace,fotky-realizaci}.ts`, `src/app/o-mne/*`, `src/components/stranka/ZavolejteMi.*`, `src/components/vyrobky/NabidkaVyrobku.*`, `src/components/galerie/{Lightbox.tsx,Galerie.module.css}`, `podklady/rozhovor-a-foceni.md`

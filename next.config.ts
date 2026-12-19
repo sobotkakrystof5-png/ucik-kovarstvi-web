@@ -11,7 +11,12 @@ const nextConfig: NextConfig = {
   turbopack: { root: __dirname },
 
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // AVIF je o polovinu menší než WebP, ale kódování trvá 4× déle (2000px fotka ~1,3 s).
+    // V dev serveru se kóduje při každé první návštěvě, proto tam jen WebP.
+    formats: process.env.NODE_ENV === 'production' ? ['image/avif', 'image/webp'] : ['image/webp'],
+    // Fotky v public/ se nemění. Výchozí 4 h by na málo navštěvovaném webu znamenaly
+    // časté nové kódování. Při výměně fotky se stejným jménem vyprázdnit cache obrázků na Vercelu.
+    minimumCacheTTL: 2678400, // 31 dní
     // Fotky budou jen lokální v public/. Vzdálené domény se nepovolují.
     remotePatterns: [],
   },

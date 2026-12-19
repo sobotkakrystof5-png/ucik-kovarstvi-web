@@ -54,7 +54,7 @@ UCIK - web /                 (pozor: mezera na konci názvu složky, cesty vždy
 │   ├── components/          akce/, photo-slot/, pohyb/ (Zvyrazneni), layout/ (Header, HlavniNavigace, MobilniMenu, MobilniLista, Footer, Wordmark), galerie/ (Galerie, Lightbox), vyrobky/ (NabidkaVyrobku)
 │   └── content/             kontakt.ts, vyrobky.ts (pracovní slugy), navigace.ts, brand.ts
 ├── public/.well-known/security.txt
-├── public/brand/            slot pro finální logo.svg (zatím prázdné)
+├── public/brand/            logo: logo-nazev.svg (hlavička), logo-svetle.svg (patička), logo.svg, znak.svg; zdroj v podklady/logo/
 ├── .github/workflows/security.yml
 └── .claude/
     ├── settings.json        hook → memory/activity.log
@@ -73,7 +73,7 @@ Přibude: routy podle brief §3, `src/app/sitemap.ts`, `src/app/robots.ts`, `src
 - Tmavá sekce = `.tma` (přepíše tokeny lokálně), nejtmavší plocha = `.surface-inv`, průchod kroky = `PrubehPostupu` (`src/components/pohyb/`, zapisuje `data-aktivni`, `data-on` a `--p`), reference = `src/content/reference.ts` (jen skutečné, jinak `[DOPLNÍ KLIENT]`), plocha se vzorem podkov = `.vzor-podkovy`, záře výhně = `.vyhen` (slabší `.vyhen-tlumena`, poloha jádra `--vx`/`--vy`), žárová linka = `.zar-linka`, odhalení při scrollu = `.odhal`, číslo ve škále žáru = `.zar-cislo` + `--zar-i`, mřížka = `.wrap` + `.grid` (12 sloupců), sekce na obrazovku = `.screen`. Štítek nad H1 se nepoužívá. Chybějící text = `<em className="todo-klient">[DOPLNÍ KLIENT: …]</em>`.
 - Chybějící text od klienta: `[DOPLNÍ KLIENT: co přesně]`.
 - Fotky: jen komponenta `PhotoSlot` s ID `stranka-sekce-01`, pevným `aspect-ratio` a popisným `alt` (brief §6). Výměna fotky = doplnění `src` v `src/content/`, žádný zásah do komponent.
-- Logo: dočasný textový wordmark v Albert Sans, slot `public/brand/logo.svg`. Favicon `src/app/icon.svg` je dočasná podkova ze vzoru webu.
+- Logo: SVG v `public/brand/`, cesty a rozměry v `src/content/brand.ts`, komponenta `Wordmark` (hlavička: název UČÍK, patička: celé světlé logo). Favicona `src/app/icon.svg` = znak na sazích. Zdroj, varianty a generátor: `podklady/logo/`.
 - Pohyb jen ve třech prvcích z brief §2 (vstup hera, zvýraznění slova, mikrointerakce). Při `prefers-reduced-motion: reduce` vše statické.
 - „Chci podobné“: `mailto:kovarstvi.ucik@seznam.cz`, předmět „Poptávka: podobné jako [název realizace]“, v těle odkaz na fotku (brief §5).
 - Datový model realizace: `Realizace` v brief §5. Jeden zdroj dat pro galerii Realizací i lightboxy boxů na `/vyrobky` (`sekceVyrobku()` v `src/content/vyrobky.ts`).

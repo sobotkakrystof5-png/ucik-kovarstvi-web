@@ -92,9 +92,11 @@ Když si nejsi jistý, jestli prvek nepůsobí šablonovitě, zeptej se nebo nav
 Web je jednoduchý, lidský a klidný jako dobře udělaná dílna. Oheň se objevuje jen na několika místech, ale tam naplno. **Oheň je koření, ne hlavní jídlo.**
 
 ### Logo
-- Koncept: znak ve tvaru písmene U z jedné kované linky, nahoře stočené do dvou symetrických volut, uvnitř kovadlina a nad ní plamen. Nápis „UČÍK“ velkým kapitálkovým patkovým písmem (Cinzel), nad ním menší „JIŘÍ“, pod tenkou čarou „UMĚLECKÉ KOVÁŘSTVÍ“.
-- Varianty: vodorovné logo, samotný znak (favicon, vodoznak), světlé na tmavém, jednobarevné.
-- **Finální SVG logo dodáme zvlášť.** Do té doby použij v hlavičce dočasný textový wordmark v písmu webu (Albert Sans) a jasně označený slot `public/brand/logo.svg`. Logo sám nekresli ani negeneruj.
+- **Návrh 2026-12-19** (navrhl Claude na pokyn uživatele, schválil uživatel 2026-12-19): `podklady/logo/`, prezentace `podklady/logo/index.html`. Znak je kované U z jednoho prutu: pravá noha rovná, levá nahoře stočená do voluty, prut se do závitu zužuje a končí kuličkou. Zdroje: ruční kaligrafie jména pana Učíka, voluty z jeho mříží, rovné pruty jeho branek. Nápis UČÍK s kovaným U místo prvního písmene, zbytek Albert Sans 400; JIŘÍ a UMĚLECKÉ KOVÁŘSTVÍ v Albert Sans 500.
+- Varianty: hlavní (světlé / tmavé), na výšku, samotný znak, jen název (pod 160 px šířky), favicona.
+- Logo je vždy jednobarevné: saze #1B1613 na světlém, kost #EFE4CF na tmavém. Žár do loga nepatří.
+- Původní koncept (U se dvěma volutami, kovadlina, plamen, Cinzel) se nepoužije.
+- **Schváleno a nasazeno do kódu 2026-12-19:** hlavička `public/brand/logo-nazev.svg` (výška 30 px, vedle „umělecký kovář“), patička `public/brand/logo-svetle.svg`, favicona `src/app/icon.svg`, OG `public/og/og-vychozi.png`. Cesty a rozměry v `src/content/brand.ts`.
 
 > **Redesign 2026-12-19:** design systém „Světlo výhně“ (papír, uhel, měď, Fraunces, Source Sans 3, voluta) byl zrušen 2026-12-12. Paletu „Cobalt on sand“ zadavatel 2026-12-19 zamítl („modrá je příšerná“), tmavou „Výheň“ téhož dne taky („chci světlé, minimalistické pozadí“). Platí „Výheň na světle“ níže: světlý základ, žár jen jako akcent, tma jen v sekcích, kde dává smysl. Od „Světla výhně“ se liší tím, že plocha je neutrální šedobílá (ne krémová papír) a gradient je škála žáru oceli, ne ozdoba. Tokeny jsou v `src/styles/tokens.css`.
 

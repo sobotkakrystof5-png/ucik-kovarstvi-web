@@ -73,9 +73,10 @@ export default function KontaktPage() {
         <div className={styles.photo}>
           <PhotoSlot
             id="kontakt-dilna-01"
-            popis="dílna v Žitenicích zvenku"
-            alt="Kovářská dílna Jiřího Učíka v Žitenicích zvenku"
-            src={null}
+            popis="restaurování kostelního kříže v dílně"
+            alt="Kostelní kříž při restaurování v dílně Jiřího Učíka"
+            // Fotka dílny zvenku na starém webu není (2026-12-19), zatím záběr zevnitř.
+            src="/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize.jpg"
             pomer="3:2"
             sizes="(min-width: 64rem) 40vw, 100vw"
           />

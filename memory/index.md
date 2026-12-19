@@ -58,7 +58,8 @@ UCIK - web /                 (pozor: mezera na konci názvu složky)
 │   ├── faze-3.md            checklist po spuštění
 │   └── activity.log         surový log (hook)
 ├── podklady/
-│   └── rozhovor-a-foceni.md otázky pro pana Učíka (fakta pro texty, focení)
+│   ├── rozhovor-a-foceni.md otázky pro pana Učíka (fakta pro texty, focení)
+│   └── logo/                návrh loga: SVG, prezentace index.html, generator/
 ├── src/, public/, next.config.ts, package.json   Next.js projekt (detail: AGENTS.md §3)
 ├── .github/workflows/       security.yml
 └── .claude/

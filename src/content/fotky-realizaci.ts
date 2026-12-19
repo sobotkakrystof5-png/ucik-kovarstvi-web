@@ -7,6 +7,7 @@
  * Místo (`misto`) jen tam, kde ho uvedl sám klient. Rok se nedoplňuje.
  * Fotky jsou zmenšené na max. 2000 px a bez metadat (public/foto/realizace/).
  * Pořadí v rámci části = pořadí v galerii, nejlepší kusy jsou první.
+ * Část „Z dílny“ znovu používá fotky nákresů, vzorků a restaurování ze Zakázek na přání.
  */
 import type { Pomer } from './typy';
 import type { CastGalerie } from './realizace';
@@ -362,4 +363,15 @@ export const fotkyRealizaci: FotkaRealizace[] = [
   { nazev: 'Vzorek kované výplně', cast: 'zakazky-na-prani', kategorie: 'nakresy-a-vzorky', src: '/foto/realizace/zakazky-na-prani/vzorek-kovane-vyplne-13.jpg', pomer: '3:4' },
   { nazev: 'Vzorek kované výplně, detail', cast: 'zakazky-na-prani', kategorie: 'nakresy-a-vzorky', src: '/foto/realizace/zakazky-na-prani/vzorek-kovane-vyplne-detail-5.jpg', pomer: '4:3' },
   { nazev: 'Vzorek kované výplně', cast: 'zakazky-na-prani', kategorie: 'nakresy-a-vzorky', src: '/foto/realizace/zakazky-na-prani/vzorek-kovane-vyplne-14.jpg', pomer: '4:3' },
+  // z-dilny: stejné soubory jako u Zakázek na přání (nákresy, vzorky, restaurování v dílně), od 2026-12-19
+  { nazev: 'Restaurování kostelního kříže v dílně', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize.jpg', pomer: '3:4' },
+  { nazev: 'Restaurování kostelního kříže v dílně', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize-2.jpg', pomer: '4:3' },
+  { nazev: 'Ruční nákres mříže se zámkem', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/rucni-nakres-mrize-se-zamkem.jpg', pomer: '4:3' },
+  { nazev: 'Ruční kresba kovářského nářadí', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/rucni-kresba-kovarskeho-naradi.jpg', pomer: '4:3' },
+  { nazev: 'Vzorek kované výplně', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/vzorek-kovane-vyplne.jpg', pomer: '4:3' },
+  { nazev: 'Ruční nákres mříže s ornamentem', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/rucni-nakres-mrize-s-ornamentem.jpg', pomer: '3:4' },
+  { nazev: 'Vzorek kované výplně s barevnou úpravou', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/vzorek-kovane-vyplne-10.jpg', pomer: '3:4' },
+  { nazev: 'Ruční kresba ruky', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/rucni-kresba-ruky.jpg', pomer: '4:3' },
+  { nazev: 'Vzorek kované výplně', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/vzorek-kovane-vyplne-3.jpg', pomer: '4:3' },
+  { nazev: 'Jméno Jiří Učík, ruční kresba', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/jmeno-jiri-ucik-rucni-kresba.jpg', pomer: '4:3' },
 ];
