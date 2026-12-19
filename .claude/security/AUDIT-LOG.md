@@ -60,6 +60,13 @@ Zůstává otevřené: ověření hlaviček na preview URL (krok 15), kontakt v 
 - Ověřeno: `npm audit --omit=dev` 0 zranitelností, lint, typecheck, build. Lokální produkční server: stránky 200, /neexistuje 404, HSTS, X-Frame-Options, nosniff a CSP s nonce přítomné, `/_next/image` 200 image/jpeg. V prohlížeči hydratace bez chyb, lightbox funguje. CI na PR: dependencies, secrets a Vercel prošly.
 - Opraveno: zranitelnosti `next` a `semver`.
 
+## 2026-12-19 — audit (preview „Výheň na světle“, větší logo)
+- Target: https://kovarstvi-ucik-kne9ksrre-sobotkakrystof5-pngs-projects.vercel.app (`vercel inspect` → target preview), commit 1fafc04 z čistého worktree.
+- Review: gitleaks c6939f4..1fafc04 bez nálezu; změny jen CSS, logo a dokumentace, žádné nové vstupy, skripty ani hostname.
+- Result: 10 hlaviček z brief §7 beze změny, CSP s nonce, `x-robots-tag: noindex`. Stránky 200, /neexistuje a /.env 404.
+- Findings: žádné nové. Trvá: větev `redesign` na `next` 16.3.8 (kritické zranitelnosti), oprava 16.5.3 v `main`, sloučit před produkcí.
+- Opraveno: nic.
+
 ## Incidenty
 
 ### 2026-10-06 — omylem veřejný produkční deploy

@@ -101,6 +101,23 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 ## Changelog
 
+### 2026-12-19 — Push větve redesign a preview „Výheň na světle“
+- **Co:** na pokyn uživatele commit a27c026 (větší logo, zápisy jiné session), push `redesign` na origin (c6939f4..1fafc04), preview z commitu 1fafc04 přes dočasný worktree (rozdělané změny skládačky jiné session v pracovní složce do deploye nešly): https://kovarstvi-ucik-kne9ksrre-sobotkakrystof5-pngs-projects.vercel.app. Git integrace Vercelu preview po pushi nevytváří, nasazuje se ručně `vercel deploy`.
+- **Ověřeno:** lint, build, gitleaks (3 commity, bez nálezu); `vercel inspect` → target preview; `/`, `/vyrobky`, `/realizace`, `/o-mne`, `/kontakt`, robots, sitemap 200, `/neexistuje` a `/.env` 404; CSP s nonce, HSTS, X-Frame-Options DENY, nosniff, Referrer/Permissions-Policy, COOP/CORP, noindex; `tel:`, `mailto:` a předvyplněné „Chci podobné“ v HTML; na úvodu žárové linky, reference a výzva postupu.
+- **Neověřeno:** vzhled a animace v prohlížeči na preview (za Vercel Authentication), mobil, Safari. Větev `redesign` je dál na `next` 16.3.8 (oprava 16.5.3 jen v `main` přes PR #2), před produkcí sloučit `main`.
+
+### 2026-12-19 — Copywriting podle metody kovarstvi-noha.cz (bez rozhovoru)
+- **Co:** Texty skupin na `/vyrobky` začínají situací zákazníka a končí instrukcí, co poslat (u krbů a nábytku nově). Brány mají odstavec o povrchu (žárový/galvanický zinek, barva podle vzorníku). Jako důvěra z faktů přibyly jmenované restaurátorské zakázky (meč z litoměřické katovny, kříž na kostele v Litoměřicích, ručičky hodin v Lovosicích) na `/vyrobky`, v sekci Kovář na úvodu a na O mně. Hlavička `/vyrobky` uvádí zaměření a návrh zdarma a z čeho je cena. Úvod Kontaktu a závěr `/vyrobky` říkají, co poslat. Předvyplněný e-mail „Chci podobné“ má pole „Kam to má přijít“, „Přibližné rozměry“ a „Fotku místa přikládám“.
+- **Proč:** pokyn uživatele aplikovat copywriting podle vzoru Noha. Použita jen fakta z brief §1 (starý web klienta), nic nového. Technické detaily (profily, spoje, kotvení, doby výroby), časté dotazy a rozhodovací pomůcky dál čekají na rozhovor (`podklady/rozhovor-a-foceni.md`).
+- **Dopad:** texty a mailto, struktura beze změny. Typecheck a lint prošly, `/vyrobky` ověřeno v dev serveru. Vizuálně neprocházeno.
+- **Soubory:** `src/content/vyrobky.ts`, `src/content/uvod.ts`, `src/content/omne.ts`, `src/content/kontakt.ts`, `src/app/vyrobky/page.tsx`, `src/app/kontakt/page.tsx`
+
+### 2026-12-19 — 3D skládačka na O mně výraznější
+- **Co:** Scéna skládačky je tmavý panel „u výhně“ (saze, záře žáru zespodu, rádius 20 px) v pravé polovině obsahu, bez rozmazání do stran. Deska je větší (max 40rem / 72 % panelu, start ve scale 0,84 místo 0,72), panel vyšší. Dílky leží na ponku těsně kolem desky (`DILKY.ponk` v `geometrie.ts`), takže nevylétají k okrajům stránky. Hrany dílků jsou ocelové a v letu se rozžhaví do žluta. Na mobilu panel s okraji a zaoblením místo přes celou šířku, deska 70 %. Ze stolu odebrán vzor podkov (na tmě nebyl vidět). Brief §2 doplněn o tento tmavý panel.
+- **Proč:** uživatel skládačku ponechal, ale byla „moc mid a malá, nikdo si jí nevšimne“, a nechtěl, aby zasahovala až do stran.
+- **Dopad:** jen O mně. Ověřeno: typecheck, lint, desktop 1280 px v prohlížeči ve všech fázích, konzole bez chyb. Neověřeno: mobil v prohlížeči (iframe blokuje X-Frame-Options, okno nejde zmenšit).
+- **Soubory:** `src/components/skladacka/{SkladackaPribehu.tsx,SkladackaPribehu.module.css,geometrie.ts}`, `web-project-brief.md`
+
 ### 2026-12-19 — Větší logo a vyšší hlavička
 - **Co:** hlavička `--nav` 72 → 96 px (mobil 56 → 64 px), název UČÍK 30 → 46 px (mobil 32 px). Popisek „umělecký kovář“ jen od 900 px, pod tím by se s tlačítky nevešel. `Wordmark` dává `<img>` atributy width/height v zobrazené velikosti místo přirozených 2698×960.
 - **Proč:** uživatel chtěl, aby logo v hlavičce mělo váhu („klidně navbar natáhni“). Na jeho screenshotu (Safari, dev) se nenačetl CSS modul loga a SVG vyskočilo přes celé hero; atributy tomu teď brání.
