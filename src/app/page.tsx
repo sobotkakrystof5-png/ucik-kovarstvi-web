@@ -298,7 +298,7 @@ export default function UvodPage() {
                         pomer="1:1"
                         sizes="(min-width: 1024px) 240px, 50vw"
                       />
-                      <figcaption className={styles.krokPopisek}>Ruční nákres</figcaption>
+                      <figcaption className={styles.krokPopisek}>{k.nakres.popis}</figcaption>
                     </figure>
                     <figure className={`${styles.krokObraz} ${styles.krokDilna}`}>
                       <PhotoSlot
@@ -309,7 +309,7 @@ export default function UvodPage() {
                         pomer="1:1"
                         sizes="50vw"
                       />
-                      <figcaption className={styles.krokPopisek}>V dílně</figcaption>
+                      <figcaption className={styles.krokPopisek}>{k.dilna.popis}</figcaption>
                     </figure>
                   </div>
                 </li>

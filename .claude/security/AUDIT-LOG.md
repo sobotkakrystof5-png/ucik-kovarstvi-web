@@ -41,6 +41,12 @@ Zůstává otevřené: ověření hlaviček na preview URL (krok 15), kontakt v 
 - Fixed: (1) `Mapa.module.css`, text odkazu v uhlu, měď jen v podtržení; (4) fallback na `gtimeout` / bez limitu.
 - Left open: (2) zmizí s fotkami; (3) výkon Úvodu, rozhodnutí na uživateli (nonce vs. statické renderování), preloady fontů; Safari a ruční průchod klávesnicí na preview; `security.txt` Contact.
 
+## 2026-12-19 — audit (preview s fotkami ze starého webu)
+- Target: https://kovarstvi-ucik-oq2xzs9qm-sobotkakrystof5-pngs-projects.vercel.app (preview za Vercel Authentication, ověřeno přes `vercel curl` s automatickým bypassem; token se nikam neukládá), commit d76339d.
+- Result: všech 10 hlaviček z brief §7 přítomno beze změny, CSP enforcing s nonce a `strict-dynamic`, bez `unsafe-eval`, bez wildcardů, `x-robots-tag: noindex`, bez cookies. Routy /, /vyrobky, /realizace, /realizace/[cast], /o-mne, /kontakt, robots.txt, sitemap.xml 200; /neexistuje, /.env, /.git/config 404. Fotky z `public/foto/realizace/` i přes `/_next/image` 200 image/jpeg. `tel:` a `mailto:` v HTML správně, „Chci podobné“ s předvyplněným předmětem i tělem.
+- Findings: žádné nové. `security-check.sh` (TLS, DNS) tentokrát nespuštěn, doména i platforma beze změny od auditu 2026-10-06. Konzole a responzivita ověřeny na lokálním buildu, ne v prohlížeči na preview (vyžaduje přihlášení do Vercelu).
+- Opraveno: nic. Necommitnutý `varianta-b-hashe.patch` (jiná session) nenasazen.
+
 ## Incidenty
 
 ### 2026-10-06 — omylem veřejný produkční deploy

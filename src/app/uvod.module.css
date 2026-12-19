@@ -440,6 +440,11 @@
   color: var(--muted);
 }
 
+/* Popisek bere `popis` z postup.ts (malým písmenem), první písmeno zvětší CSS */
+.krokPopisek::first-letter {
+  text-transform: uppercase;
+}
+
 .krokDilna {
   display: none;
 }

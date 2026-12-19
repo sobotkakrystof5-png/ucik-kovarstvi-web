@@ -62,7 +62,7 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 
 - **Reference zákazníků:** pan Učík dodá 3–5 skutečných referencí (slova zákazníka se souhlasem, jméno nebo iniciály, obec, zakázka). Bez nich sekce na Úvodu nemůže jít ven, ukazuje `[DOPLNÍ KLIENT]`.
 - **Schválí uživatel vzhled „Výheň na světle“** (větev `redesign`, 2026-12-19)? Před commitem a nasazením na preview. Kobaltová verze leží v `git stash`, po schválení ji jde zahodit.
-- Výkon Úvodu na mobilu (Lighthouse 62, LCP v simulaci až 7,5 s): ponechat CSP s nonce a dynamické renderování (DECISIONS 005), nebo přejít na statické renderování s CSP bez nonce (hashe / `strict-dynamic` jinak)? Bezpečnostní změna, rozhoduje uživatel.
+- **Výkon vs. nonce (DECISIONS 005), změřeno 2026-12-19:** A = nonce + dynamické renderování (dnes), B = statické stránky + hashe inline skriptů (patch `.claude/security/varianta-b-hashe.patch`), C = A + region funkcí `fra1` místo výchozího `iad1`. Lokálně A a B stejně rychlé (LCP mobil/slow 4G 0,6–1,7 s), na Vercelu stojí dynamické HTML ~130 ms navíc (první požadavek až ~300 ms), protože funkce běží ve Washingtonu. Doporučeno C. Rozhoduje uživatel, ověřit na preview.
 - Rok začátku podnikání (1993?) a příběh pana Učíka pro stránku O mně. **Od 2026-12-19 hlavní podklad celého webu** (osobní směr): potřeba rozhovor s panem Učíkem a focení (on při práci, portrét, ruce, dílna, kroky postupu).
 - Fotky ve vysoké kvalitě a ruční nákresy. Od 2026-12-19 jsou na webu fotky ze staré galerie, 73 z nich má pod 800 px. Má klient originály ve vyšším rozlišení? Výměna = nahradit soubor se stejným jménem v `public/foto/realizace/`.
 - **Rok 1993:** stávající web klienta (stránka „O kovářství Učík“) uvádí „na trhu kovařiny již od roku 1993“. Stačí to jako potvrzení, nebo počkat na pana Učíka?
@@ -101,6 +101,16 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 ## Changelog
 
+### 2026-12-19 — Preview s fotkami ze starého webu
+- Nasazen commit d76339d na preview https://kovarstvi-ucik-oq2xzs9qm-sobotkakrystof5-pngs-projects.vercel.app.
+- Hlavičky, routy, fotky, `tel:`/`mailto:` a „Chci podobné“ ověřeny přes `vercel curl`, zápis v `.claude/security/AUDIT-LOG.md`. Patch varianty B (hashe) nenasazen, čeká na rozhodnutí uživatele.
+
+### 2026-12-19 — Kontrola nákresů v sekci Jak pracuji, popisky z dat
+- **Co:** Popisky pod obrázky kroků už nejsou napevno („Ruční nákres“ / „V dílně“), berou `popis` z `postup.ts` (první písmeno velké přes `::first-letter`). Důvod: souběžná session doplnila skutečné fotky a u kroku 2 je na místě „dílny“ nákres mříže se zámkem, u kroku 5 namontovaná brána, takže pevný popisek lhal.
+- **Ověřeno:** typecheck, lint, build; Playwright v Chrome 1440 px a 390 px (kroky 1–3): nákresy se zobrazují, na desktopu u textu a vedle lepicího panelu, na mobilu dva sloupce; bez vodorovného přetékání, bez duplicitních id, menu bez Jak pracuji, `/jak-pracuji` vrací 404, sitemap ji neobsahuje, v konzoli jen známé varování `browsing-topics`.
+- **Neověřeno:** tablet (768 px), kroky 4–5 vizuálně.
+- **Soubory:** `src/app/page.tsx`, `src/app/uvod.module.css`
+
 ### 2026-12-19 — O mně jako 3D skládačka příběhu
 - **Co:** Kapitoly O mně (4 kapitoly + Dílna) jsou nově sekce se skládačkou: vlevo text kapitol, vpravo přilepená 3D scéna (na mobilu nahoře přes celou šířku). Pět železných dílků leží rozházených na ponku se vzorem podkov, při scrollování se dílek kapitoly zvedne, cestou se otočí lícem nahoru, hrany mu prohřeje žár, zapadne do desky. Po Dílně se ponk srovná čelem a dílky dají jednu fotku (zatím restaurování kříže v dílně). Pod scénou lišta průběhu ve škále žáru, u kapitol štítek „Dílek N z 5“.
 - **Technika:** čisté CSS 3D (perspektiva, preserve-3d, clip-path s tvary dílků z `geometrie.ts`), žádná knihovna. Celá animace se odvozuje z jedné proměnné `--p`, kterou zapisuje `PrubehSkladacky`. Bez JS a při `prefers-reduced-motion` je obraz složený a ponk stojí. Fotka se do všech dílků bere přes `getImageProps`, stáhne se jednou. Text kapitol zůstává HTML, scéna je `aria-hidden`.
@@ -124,6 +134,19 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Soubory:** `podklady/logo/*`
 
 Nejnovější nahoře.
+
+### 2026-12-19 — Preview s logem
+- **Co:** Produkční build prošel (17 stránek). Nasazeno `vercel deploy` (preview, ne produkce): https://kovarstvi-ucik-r1zjlsb8t-sobotkakrystof5-pngs-projects.vercel.app. Logo, favicona a OG obrázek už byly v commitu 8279b94. Necommitnuté poznámky jiné session k měření výkonu (STATE.md, memory.md, `varianta-b-hashe.patch`) zůstaly mimo commit, deploy z pracovní složky je ale obsahuje (jen dokumentace, na web nemá vliv).
+- **Ověřeno přes `vercel curl`:** `/`, `/kontakt`, `/vyrobky`, `/o-mne`, `/realizace` 200; `/brand/logo-*.svg`, `/icon.svg`, `/og/og-vychozi.png` 200 se správným typem; hlavičky CSP s nonce, HSTS, X-Frame-Options, `x-robots-tag: noindex`.
+- **Neověřeno:** plný `web-security-audit` (záznam v AUDIT-LOG), vzhled na mobilu na preview. Větev `redesign` není pushnutá (2 commity napřed).
+- **Dopad:** izolované.
+- **Soubory:** `.claude/security/STATE.md`
+
+### 2026-12-19 — Měření: nonce (A) vs. statické stránky s hashi (B)
+- **Co:** V kopiích projektu ve scratchpadu postaveny obě varianty produkčním buildem a změřeny headless Chromem přes CDP (mobil 412 px, 150 ms RTT, 1,6 Mbit/s, CPU 4×, medián z 5). Pracovní složka beze změny, B uložená jako `.claude/security/varianta-b-hashe.patch`.
+- **Zjištění:** (1) B podle dokumentace Next.js (`experimental.sri` + `script-src 'self'`) web rozbije: SRI pokryje jen externí skripty, inline `self.__next_f` zablokuje CSP, React nenaběhne (lightbox ani menu nefungují). (2) Funkční B potřebuje hashe inline skriptů: dvoukrokový build (`next build` → `scripts/csp-hashes.mjs` → `next build`), pevné `generateBuildId` (build ID je uvnitř inline skriptů), CSP jen na stránky. Ověřeno: deterministické, 16 hashů ze 14 stránek, všechny inline skripty pokryté, lightbox i klientská navigace fungují. (3) Lokálně A ≈ B: LCP `/` 0,82 vs 0,86–0,98 s, `/vyrobky` 0,63 vs 0,68 s, `/realizace` 1,71 vs 1,74–2,10 s (rozdíl je šum). (4) Vercel (preview `ow65pn70p`, říjen): funkce v `iad1`, dynamické HTML 285–476 ms od navázání spojení, statický soubor z CDN `fra1` 162–187 ms → dynamika stojí ~130 ms na stránku.
+- **Proč:** pokyn uživatele „připrav obě varianty s čísly“. Adresa posledního preview ve STATE.md byla zastaralá (deploy smazán), opraveno.
+- **Neověřeno:** C (region `fra1`) a obě varianty na Vercelu s novým designem, vyžaduje preview deploy. Lighthouse skóre (Lighthouse není nainstalovaný, měřeno vlastním skriptem, čísla nejsou přímo srovnatelná s dřívějším skóre 62).
 
 ### 2026-12-19 — Rychlejší načítání fotek
 - **Co:** `next.config.ts`: v dev serveru jen WebP, AVIF jen v produkci; `images.minimumCacheTTL` 31 dní místo 4 h. Lightbox: `sizes` podle skutečné šířky fotky (`min(100vw, calc((100vh - 13rem) * poměr))`) místo `100vw`, na Retině už nechce 3840px variantu.

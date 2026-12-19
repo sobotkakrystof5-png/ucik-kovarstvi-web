@@ -8,7 +8,7 @@
 ## Projekt
 
 - Web: https://kovarstviucik.cz (zatím nenasazeno, doména nepřepnuta)
-- Hosting: Vercel, projekt `sobotkakrystof5-pngs-projects/kovarstvi-ucik`, jen preview deploye (Vercel Authentication `all_except_custom_domains`, noindex). Produkční deploy žádný. Poslední preview: https://kovarstvi-ucik-owkydjizm-sobotkakrystof5-pngs-projects.vercel.app
+- Hosting: Vercel, projekt `sobotkakrystof5-pngs-projects/kovarstvi-ucik`, jen preview deploye (Vercel Authentication `all_except_custom_domains`, noindex). Produkční deploy žádný. Poslední preview: https://kovarstvi-ucik-oq2xzs9qm-sobotkakrystof5-pngs-projects.vercel.app (2026-12-19, fotky ze starého webu klienta, commit d76339d; hlavičky CSP s nonce, HSTS, X-Frame-Options DENY, noindex ověřeny přes `vercel curl`). Funkce v regionu `iad1` (výchozí, bez `vercel.json`)
 - Audit preview: přes automation bypass token (`vercel curl` ho vygeneroval), token se nikam neukládá do repa
 - Framework: Next.js 16.3 App Router, TypeScript, React 19.3
 - Repo: lokální `git init` ve složce projektu, remote zatím není
@@ -75,7 +75,7 @@ Doménu a DNS spravuje: **neznámo** (otevřená otázka). Klient používá e-m
 | Kontakt do `security.txt` | bez `Contact` je soubor neplatný | uživatel | před spuštěním |
 | Ověření hostname Mapy.cz + `frame-src` | mapa na Kontaktu | Claude | fáze 1, krok 10 |
 | `web-security-audit` proti produkci | preview ověřen, produkce neexistuje | Claude | krok 16, po fázi 0 |
-| Výkon Úvodu (LCP) vs. nonce/dynamické renderování | Lighthouse mobil 62 | uživatel rozhodne | před krokem 16 |
+| Výkon vs. nonce/dynamické renderování | změřeno 2026-12-19: dynamika +~130 ms/stránku (iad1), varianta B s hashi připravená v `varianta-b-hashe.patch` | uživatel rozhodne (A / B / C = region fra1) | před krokem 16 |
 | HSTS preload | až po měsíci provozu | Claude + uživatel | měsíc po spuštění |
 | DNSSEC, CAA, SPF, DMARC | doména spoofovatelná | správce DNS (neznámý) | před spuštěním |
 | Vercel preview toolbar | CSP ho blokuje (nemá nonce); v produkci nepovolovat | — | jen pokud bude potřeba |
