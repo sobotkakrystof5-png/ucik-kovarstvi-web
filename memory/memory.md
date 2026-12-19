@@ -51,6 +51,8 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 
 - **2026-12-19** — **Copywriting podle kovarstvi-noha.cz** (klient označil za příkladný). Přebírá se metoda (řemeslný detail, odpovědi na otázky zákazníků, faktory ceny, postup, výzva s instrukcí, důvěra z faktů), ne věty ani reklamní povrch reference. Zakotveno ve skillu `copywriting-ucik`, brief §1 a DoD v `AGENTS.md`. Rozhodl uživatel.
 
+- **2026-12-19** — **3D skládačka příběhu na O mně** (CSS 3D, skládá se scrollováním). Vědomá výjimka z pravidla „pohyb jen ve třech prvcích“ (brief §2) a z `design-taste-frontend` (3D scény jen na tech webech). Bez nové knihovny kvůli rychlosti na mobilu, Three.js uživatel odmítl. Rozhodl uživatel.
+
 ## Otevřené otázky
 
 Čeká na uživatele nebo klienta. Po zodpovězení smazat a odpověď přesunout do Rozhodnutí/changelogu.
@@ -95,7 +97,16 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Fáze 3 se ostře nespouští** (Search Console, Bing, GBP, Firmy.cz, HSTS preload), dokud web neběží na doméně s finálními slugy. Podklady jsou v `memory/faze-3.md`.
 - **`memory/keywords.md` neexistuje.** Vznikne ve fázi 0 s prvním schváleným slovem (sloupce: Stránka | Hlavní slovo | Vedlejší slova | Hledanost | Obtížnost | Datum schválení).
 
+- **Obraz skládačky na O mně je zatím fotka dílny** (`omne.skladacka`), ne portrét. Po focení se vymění za portrét pana Učíka na výšku (deska 2:3, ořez na střed) a upraví se `sirka`/`vyska`. Pak zvážit, jestli portrét nahoře na stránce nezdvojuje obraz skládačky.
+
 ## Changelog
+
+### 2026-12-19 — O mně jako 3D skládačka příběhu
+- **Co:** Kapitoly O mně (4 kapitoly + Dílna) jsou nově sekce se skládačkou: vlevo text kapitol, vpravo přilepená 3D scéna (na mobilu nahoře přes celou šířku). Pět železných dílků leží rozházených na ponku se vzorem podkov, při scrollování se dílek kapitoly zvedne, cestou se otočí lícem nahoru, hrany mu prohřeje žár, zapadne do desky. Po Dílně se ponk srovná čelem a dílky dají jednu fotku (zatím restaurování kříže v dílně). Pod scénou lišta průběhu ve škále žáru, u kapitol štítek „Dílek N z 5“.
+- **Technika:** čisté CSS 3D (perspektiva, preserve-3d, clip-path s tvary dílků z `geometrie.ts`), žádná knihovna. Celá animace se odvozuje z jedné proměnné `--p`, kterou zapisuje `PrubehSkladacky`. Bez JS a při `prefers-reduced-motion` je obraz složený a ponk stojí. Fotka se do všech dílků bere přes `getImageProps`, stáhne se jednou. Text kapitol zůstává HTML, scéna je `aria-hidden`.
+- **Proč:** pokyn uživatele. Vybral CSS 3D místo Three.js (rychlost na mobilu), skládání při scrollu a obraz „teď dílna, po focení portrét“.
+- **Dopad:** výjimka z designu (pohyb jen ve 3 prvcích), viz Rozhodnutí. Dílna už nemá vlastní fotku v kapitole, je to obraz skládačky. Fotky kapitol zůstávají pod textem. CSP, hlavičky ani závislosti beze změny. Ověřeno: typecheck, lint, konzole bez chyb, desktop 1280 px a mobil 390 px (bez horizontálního scrollu).
+- **Soubory:** `src/components/skladacka/{geometrie.ts,PrubehSkladacky.tsx,SkladackaPribehu.tsx,SkladackaPribehu.module.css}`, `src/app/o-mne/{page.tsx,o-mne.module.css}`, `src/content/omne.ts`
 
 ### 2026-12-19 — Logo nasazeno do webu
 - **Co:** `Wordmark` místo textu ukazuje logo: v hlavičce `public/brand/logo-nazev.svg` (30 px, vedle „umělecký kovář“, pod 640 px jen logo), v patičce `public/brand/logo-svetle.svg`. `brand.ts` přepsán na cesty a rozměry. Favicona `src/app/icon.svg` = znak na sazích. Nový OG obrázek (logo, obec, žárová linka, telefon). Světlé varianty loga sjednoceny s krémovou paletou (#E8E4DF → #EFE4CF), i v `podklady/logo/` a generátoru.

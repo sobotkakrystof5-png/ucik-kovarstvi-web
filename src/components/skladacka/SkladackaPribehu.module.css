@@ -13,7 +13,6 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--s-5);
   border-top: 1px solid var(--line);
-  overflow-x: clip;
 }
 
 /* ---------- Kapitoly ---------- */
@@ -68,6 +67,8 @@
   align-self: start;
   height: calc(100svh - var(--nav) - 8svh);
   overflow: clip;
+  /* Ponk se do stran rozplyne, ať dílky na kraji nekončí ostrou hranou */
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 .svet {
@@ -113,6 +114,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  opacity: calc(1 - var(--P) * var(--P) * var(--P));
 }
 
 .obrysy path {
@@ -235,6 +237,7 @@
     margin-inline: calc(var(--gut) * -1);
     background: var(--bg);
     border-bottom: 1px solid var(--line);
+    mask-image: none;
   }
 
   .kroky {
