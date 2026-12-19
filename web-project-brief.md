@@ -199,6 +199,8 @@ Pořadí upraveno 2026-12-19 na pokyn zadavatele: realizace a reference hned nah
 ### Výrobky `/vyrobky` (jedna stránka, od 2026-12-19)
 Hlavička, řádek odkazů na 6 skupin (kotvy), pak 6 sekcí. Sekce = skupina: nadpis H2 a úvodní text vlevo, vpravo boxy kategorií po dvou. Skupina bez kategorií (Brány a ploty, Zábradlí a balkony) je sama jedním širokým boxem. Box = fotka, název, jedna věta. Klik na box otevře lightbox s fotkami výrobku (první je fotka boxu, pak realizace té kategorie; u bran i pojmenované vzory Civitas, Fort, Decent, Villa, Ornament, Stébla, Renesance, Luční zvonce, Ancient, Bodce, Český lev) s tlačítkem „Chci podobné“ a telefonem. Na konci výzva k zavolání.
 
+Delší texty skupin (řemeslný detail, povrch, cena, časté dotazy podle skillu `copywriting-ucik`) patří do sekce skupiny na stránce, **nikdy jen do lightboxu** (text v lightboxu vyhledávače nečtou). Vznikají až z odpovědí klienta. Po fázi 0 se rozhodne, zda 2–3 skupiny s největší hledaností dostanou zpět vlastní stránku (rozhodnutí 2026-12-19).
+
 ### Realizace `/realizace` a `/realizace/[cast]`
 Galerie rozdělená podle činností. Detail v sekci 5.
 
