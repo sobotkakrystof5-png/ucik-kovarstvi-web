@@ -47,6 +47,19 @@ Zůstává otevřené: ověření hlaviček na preview URL (krok 15), kontakt v 
 - Findings: žádné nové. `security-check.sh` (TLS, DNS) tentokrát nespuštěn, doména i platforma beze změny od auditu 2026-10-06. Konzole a responzivita ověřeny na lokálním buildu, ne v prohlížeči na preview (vyžaduje přihlášení do Vercelu).
 - Opraveno: nic. Necommitnutý `varianta-b-hashe.patch` (jiná session) nenasazen.
 
+## 2026-12-19 — review + audit (preview se 3D skládačkou na O mně)
+- Review (`web-security-review`): změny od dddd5d8 (skládačka `src/components/skladacka/*`, O mně, logo v hlavičce). Žádné nové vstupy, API, env proměnné, `dangerouslySetInnerHTML` ani externí skripty; logo statické SVG. Gitleaks: 9 commitů, bez nálezu.
+- Target: https://kovarstvi-ucik-bofu7mxgi-sobotkakrystof5-pngs-projects.vercel.app (`vercel inspect` → target preview), commit 92b6681.
+- Result: 10 hlaviček z brief §7 beze změny, CSP enforcing s nonce a `strict-dynamic`, `x-robots-tag: noindex`. /, /o-mne, /vyrobky, /realizace, /kontakt, robots.txt, sitemap.xml 200; /neexistuje, /.env, /.git/config 404. Na /o-mne všech 5 `clipPath` skládačky v HTML.
+- Findings: žádné nové. Trvá: `next` 16.3.8 s kritickými zranitelnostmi (CI, oprava v 16.5.3), povýšit před produkcí.
+- Opraveno: nic.
+
+## 2026-12-19 — upgrade Next.js 16.5.3 (PR #2)
+- Důvod: CI `dependencies` padal od 2026-11-30, `next` 16.3.8 měl kritické zranitelnosti (mj. RCE v Image Optimization API GHSA-2464-fhr4-w9xw) a `semver` středně závažnou.
+- Změna: `next` 16.5.3 (připnuto), `eslint-config-next` ^16.5.3, `npm audit fix` pro semver. Větev `upgrade-next` z `origin/main`, PR #2. Kód beze změny.
+- Ověřeno: `npm audit --omit=dev` 0 zranitelností, lint, typecheck, build. Lokální produkční server: stránky 200, /neexistuje 404, HSTS, X-Frame-Options, nosniff a CSP s nonce přítomné, `/_next/image` 200 image/jpeg. V prohlížeči hydratace bez chyb, lightbox funguje. CI na PR: dependencies, secrets a Vercel prošly.
+- Opraveno: zranitelnosti `next` a `semver`.
+
 ## Incidenty
 
 ### 2026-10-06 — omylem veřejný produkční deploy

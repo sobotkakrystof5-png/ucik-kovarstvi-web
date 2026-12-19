@@ -101,6 +101,18 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 ## Changelog
 
+### 2026-12-19 — Větší logo a vyšší hlavička
+- **Co:** hlavička `--nav` 72 → 96 px (mobil 56 → 64 px), název UČÍK 30 → 46 px (mobil 32 px). Popisek „umělecký kovář“ jen od 900 px, pod tím by se s tlačítky nevešel. `Wordmark` dává `<img>` atributy width/height v zobrazené velikosti místo přirozených 2698×960.
+- **Proč:** uživatel chtěl, aby logo v hlavičce mělo váhu („klidně navbar natáhni“). Na jeho screenshotu (Safari, dev) se nenačetl CSS modul loga a SVG vyskočilo přes celé hero; atributy tomu teď brání.
+- **Dopad:** vše, co počítá s `--nav` (scroll-padding, sticky skládačka, hero na úvodu, kotvy), se posune automaticky. Desktop ověřen v Chromu, tablet a mobil jen výpočtem šířek (okno prohlížeče nešlo zmenšit).
+- **Soubory:** `src/styles/tokens.css`, `src/components/layout/Wordmark.tsx`, `src/components/layout/Wordmark.module.css`
+
+### 2026-12-19 — Logo potvrzeno jako schválené
+- **Co:** Z otevřených otázek briefu (§11) odebráno „Finální SVG logo“. Brief §2, CLAUDE.md §4 a rozhodnutí v memory.md už schválení uváděly (zapsala session s logem).
+- **Proč:** uživatel znovu potvrdil, že je logo schválené.
+- **Dopad:** izolované, jen dokumentace.
+- **Soubory:** `web-project-brief.md`
+
 ### 2026-12-19 — Odstraněny všechny eyebrows
 - **Co:** Smazány poslední štítky nad nadpisy: „Chyba 404“ na stránce 404 a „Dílek X z 5“ nad kapitolami 3D skládačky na O mně. Zrušena nepoužívaná globální třída `.stitek` a `.cislo` ve skládačce. Prop `stitek` v `HlavickaStranky` zůstává (slouží drobečkům, nad H1 se nezobrazuje).
 - **Proč:** pokyn uživatele „odstraň z webu veškeré eyebrows“. Web je nemá používat vůbec.
@@ -145,6 +157,12 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Soubory:** `podklady/logo/*`
 
 Nejnovější nahoře.
+
+### 2026-12-19 — Next.js 16.5.3 (PR #2)
+- **Co:** `next` 16.3.8 → 16.5.3 (připnuto), `eslint-config-next` ^16.5.3, `npm audit fix` pro semver. Upgrade v samostatném worktree (větev `upgrade-next` z `origin/main`), aby nenarušil rozdělanou práci na `redesign`. PR #2.
+- **Proč:** kritické zranitelnosti v next 16.3.8 (RCE v Image Optimization API), CI `dependencies` padal od 2026-11-30.
+- **Ověřeno:** audit 0 zranitelností, lint, typecheck, build, produkční server (stránky, hlavičky, CSP s nonce, obrázky), prohlížeč bez chyb, CI na PR zelené.
+- **Dopad:** lokální větev `redesign` je dál na 16.3.8, dokud se do ní nesloučí `main` a neproběhne `npm install` (pak restart dev serveru).
 
 ### 2026-12-19 — PR #1 sloučen do main
 - **Co:** větev `redesign` (commity 5cffbee redesign + Výrobky na jedné stránce, dddd5d8 fotky a texty) pushnuta a sloučena do `main` přes PR #1 (merge commit dd18904). Větev `redesign` zůstává. Necommitnuté změny souběžné session (mj. `next.config.ts`) v PR nejsou.

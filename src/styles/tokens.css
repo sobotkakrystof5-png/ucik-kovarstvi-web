@@ -80,7 +80,7 @@
   --s-10: 128px;
 
   /* Rytmus (system.md, desktop) */
-  --nav: 72px;
+  --nav: 96px;
   --padt: 120px;
   --padb: 72px;
   --gut: 80px;
@@ -141,7 +141,7 @@
 
 @media (max-width: 639px) {
   :root {
-    --nav: 56px;
+    --nav: 64px;
     --padt: 96px;
     --padb: 48px;
     --gut: 24px;

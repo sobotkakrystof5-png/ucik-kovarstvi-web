@@ -389,7 +389,6 @@ upgrade-insecure-requests;
 
 - Rok začátku podnikání (1993?) a příběh pana Učíka pro stránku O mně.
 - Fotky ve vysoké kvalitě a ruční nákresy.
-- Finální SVG logo.
 - Úplný seznam starých URL pro přesměrování.
 - Kdo spravuje doménu a DNS, posílá se z domény nějaký e-mail.
 - Kontakt do `security.txt`.
