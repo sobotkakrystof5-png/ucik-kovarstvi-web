@@ -8,9 +8,9 @@
 ## Projekt
 
 - Web: https://kovarstviucik.cz (zatím nenasazeno, doména nepřepnuta)
-- Hosting: Vercel, projekt `sobotkakrystof5-pngs-projects/kovarstvi-ucik`, jen preview deploye (Vercel Authentication `all_except_custom_domains`, noindex). Produkční deploy žádný. Poslední preview: https://kovarstvi-ucik-kne9ksrre-sobotkakrystof5-pngs-projects.vercel.app (2026-12-19, „Výheň na světle“ a větší logo, commit 1fafc04). Funkce v regionu `iad1` (výchozí, bez `vercel.json`)
+- Hosting: Vercel, projekt `sobotkakrystof5-pngs-projects/kovarstvi-ucik`, jen preview deploye (Vercel Authentication `all_except_custom_domains`, noindex). Produkční deploy žádný. Poslední preview: https://kovarstvi-ucik-al4d8bda8-sobotkakrystof5-pngs-projects.vercel.app (2026-12-19, `redesign` se sloučeným `main`, Next.js 16.5.3, merge b905385). Funkce v regionu `iad1` (výchozí, bez `vercel.json`)
 - Audit preview: přes automation bypass token (`vercel curl` ho vygeneroval), token se nikam neukládá do repa
-- Framework: Next.js 16.5.3 App Router (po sloučení PR #2; do té doby lokální `redesign` na 16.3.8), TypeScript, React 19.3
+- Framework: Next.js 16.5.3 App Router (v `main` i `redesign` od 2026-12-19), TypeScript, React 19.3
 - Repo: lokální `git init` ve složce projektu, remote zatím není
 - Hlavičky: CSP s nonce v `src/proxy.ts`, ostatní v `next.config.ts` → `headers()`. Zdroj obou: `src/lib/security.ts`.
 

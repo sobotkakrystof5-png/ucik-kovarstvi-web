@@ -6,7 +6,7 @@ Co se skutečně stalo, kde projekt je a proč. Pravidla formátu: `memory/pravi
 
 - **Projekt:** web pro Kovářství Jiří Učík (zakázkové a umělecké kovářství, Žitenice u Litoměřic), doména kovarstviucik.cz.
 - **Fáze:** fáze 1 (kroky 1–13) hotová s pracovními slugy (2026-10-05). Všechny stránky z brief §3 existují, build 40 stránek. Probíhá fáze 2 (2026-10-06): krok 14, pak 15. Krok 16 (produkce) čeká na fázi 0.
-- **Stack:** Next.js 16.3 (App Router, Turbopack) + React 19.3 + TypeScript 5.9, CSS Modules + tokeny v `src/styles/tokens.css`, Vercel (projekt `kovarstvi-ucik`, zatím jen preview). Bez backendu, databáze, API klíčů a formuláře.
+- **Stack:** Next.js 16.5.3 (App Router, Turbopack) + React 19.3 + TypeScript 5.9, CSS Modules + tokeny v `src/styles/tokens.css`, Vercel (projekt `kovarstvi-ucik`, zatím jen preview). Bez backendu, databáze, API klíčů a formuláře.
 - **Skilly:** 17 lokálních v `.claude/skills/`, přehled v `AGENTS.md` §6.
 - **Copywriting:** od 2026-12-19 podle skillu `copywriting-ucik` (vzor kovarstvi-noha.cz). Plný přepis textů čeká na odpovědi pana Učíka v `podklady/rozhovor-a-foceni.md`.
 - **Redesign:** styl „Výheň na světle“ hotový v kódu na větvi `redesign` (2026-12-19), necommitnutý a nenasazený. Předchozí kobaltová verze je v `git stash` jako „zaloha: kobalt na pisku pred ohnivym redesignem 2026-12-19“. Čeká na posouzení uživatelem.
@@ -100,6 +100,11 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Obraz skládačky na O mně je zatím fotka dílny** (`omne.skladacka`), ne portrét. Po focení se vymění za portrét pana Učíka na výšku (deska 2:3, ořez na střed) a upraví se `sirka`/`vyska`. Pak zvážit, jestli portrét nahoře na stránce nezdvojuje obraz skládačky.
 
 ## Changelog
+
+### 2026-12-19 — main sloučen do redesign (Next.js 16.5.3), nové preview
+- **Co:** `origin/main` (PR #2, `next` 16.5.3, `eslint-config-next` ^16.5.3) sloučen do `redesign` (merge b905385, bez konfliktů, jen package.json a lock), `npm install`, push. Preview z čistého worktree: https://kovarstvi-ucik-al4d8bda8-sobotkakrystof5-pngs-projects.vercel.app. Větev `redesign` je 11 commitů před `main`, nic z ní od PR #1 v `main` není.
+- **Ověřeno:** `npm audit --omit=dev` 0 zranitelností; typecheck, lint, build v čistém worktree; preview target preview, stránky 200, `/neexistuje` a `/.env` 404, 9 bezpečnostních hlaviček, `/_next/image` 200 image/jpeg.
+- **Dopad:** běžící dev server jiné session může potřebovat restart (změněné `node_modules`).
 
 ### 2026-12-19 — Push větve redesign a preview „Výheň na světle“
 - **Co:** na pokyn uživatele commit a27c026 (větší logo, zápisy jiné session), push `redesign` na origin (c6939f4..1fafc04), preview z commitu 1fafc04 přes dočasný worktree (rozdělané změny skládačky jiné session v pracovní složce do deploye nešly): https://kovarstvi-ucik-kne9ksrre-sobotkakrystof5-pngs-projects.vercel.app. Git integrace Vercelu preview po pushi nevytváří, nasazuje se ručně `vercel deploy`.

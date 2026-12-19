@@ -67,6 +67,12 @@ Zůstává otevřené: ověření hlaviček na preview URL (krok 15), kontakt v 
 - Findings: žádné nové. Trvá: větev `redesign` na `next` 16.3.8 (kritické zranitelnosti), oprava 16.5.3 v `main`, sloučit před produkcí.
 - Opraveno: nic.
 
+## 2026-12-19 — audit (preview po sloučení main, Next.js 16.5.3)
+- Target: https://kovarstvi-ucik-al4d8bda8-sobotkakrystof5-pngs-projects.vercel.app (target preview), merge b905385 z čistého worktree.
+- Result: `npm audit --omit=dev` 0 zranitelností. Hlavičky z brief §7 beze změny, CSP s nonce, noindex. Stránky 200, /neexistuje a /.env 404, `/_next/image` 200.
+- Findings: žádné. Zranitelnosti `next` 16.3.8 na `redesign` odstraněny.
+- Opraveno: `next` 16.5.3 i na `redesign`.
+
 ## Incidenty
 
 ### 2026-10-06 — omylem veřejný produkční deploy

@@ -14,7 +14,7 @@ Technická fakta pro jakéhokoli AI asistenta (Claude Code, Cursor, Codex, Copil
 
 | Oblast | Volba | Zdroj |
 |---|---|---|
-| Framework | Next.js 16.3, App Router, Turbopack; React 19.3 | brief §3 |
+| Framework | Next.js 16.5.3, App Router, Turbopack; React 19.3 | brief §3 |
 | Jazyk | TypeScript 5.9 (strict, `noUncheckedIndexedAccess`), alias `@/*` → `src/*` | brief §3 |
 | Hosting | Vercel | brief §3 |
 | Styly | CSS Modules + globální tokeny v `src/styles/tokens.css` (rozhodnuto 2026-10-05) | brief §3, `memory/memory.md` |
