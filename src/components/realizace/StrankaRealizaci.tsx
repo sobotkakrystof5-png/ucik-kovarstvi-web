@@ -8,7 +8,7 @@ import { Galerie } from '@/components/galerie/Galerie';
 import { HlavickaStranky } from '@/components/stranka/HlavickaStranky';
 import { ZavolejteMi } from '@/components/stranka/ZavolejteMi';
 import { castHref, casti, doGalerie, type CastInfo, type Realizace } from '@/content/realizace';
-import { najdiSkupinu, skupinaHref } from '@/content/vyrobky';
+import { najdiSkupinu, skupinaKotva } from '@/content/vyrobky';
 import type { Drobek } from '@/lib/seo';
 import styles from './StrankaRealizaci.module.css';
 
@@ -71,7 +71,7 @@ export function StrankaRealizaci({ cast, fotky }: Props) {
 
         {skupina && (
           <p className={styles.vyrobky}>
-            <Link href={skupinaHref(skupina)}>Co všechno vykovu: {skupina.nazev}</Link>
+            <Link href={skupinaKotva(skupina.slug)}>Co všechno vykovu: {skupina.nazev}</Link>
           </p>
         )}
       </div>

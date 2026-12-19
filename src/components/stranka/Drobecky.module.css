@@ -1,50 +1,35 @@
-.nav {
-  font-size: var(--text-sm);
-  margin-bottom: var(--space-6);
-}
-
 .nav ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 0;
+  gap: var(--s-1) var(--s-2);
   list-style: none;
   padding: 0;
+  font-size: var(--t-small);
+  color: var(--muted);
 }
 
-.nav li {
-  display: inline-flex;
-  align-items: center;
-  color: var(--iron);
-}
-
-/* Oddělovač: krátká kovaná čárka, ne lomítko ani šipka */
 .nav li + li::before {
-  content: '';
-  width: 0.9rem;
-  height: 1px;
-  margin: 0 0.55rem;
-  background: var(--rule);
-  background: color-mix(in srgb, var(--iron) 55%, transparent);
+  content: '/';
+  margin-right: var(--s-2);
+  opacity: 0.6;
 }
 
 .nav a {
-  color: var(--iron);
-  text-decoration: none;
+  color: var(--muted);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--m-out) var(--ease);
 }
 
-.nav a:hover {
-  color: var(--heat-2);
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover {
+    background-size: 100% 1px;
+    transition-duration: var(--m-in);
+  }
 }
 
-.nav [aria-current] {
-  color: var(--coal);
-}
-
-:global(.surface-coal) .nav li,
-:global(.surface-coal) .nav a {
-  color: var(--paper-dim);
-}
-
-:global(.surface-coal) .nav [aria-current] {
-  color: var(--paper);
+.nav [aria-current='page'] {
+  color: var(--ink);
 }

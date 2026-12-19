@@ -1,19 +1,21 @@
 /**
- * Spodní lišta na mobilu: Zavolat | Napsat, stále viditelná (brief §4).
- * Od 64rem (desktop) skrytá, tam je Zavolat v hlavičce.
+ * Spodní lišta pod 640 px: Zavolat | Napsat (brief §4, system.md `nav.actionbar`).
+ * Na ploše webu s vlasovou linkou nahoře, dvě tlačítka 48 px. Od 640 px skrytá,
+ * tam je Zavolat v hlavičce.
  */
+import { Akce } from '@/components/akce/Akce';
 import { kontakt, mailtoHref } from '@/content/kontakt';
 import styles from './MobilniLista.module.css';
 
 export function MobilniLista() {
   return (
-    <nav className={`${styles.bar} surface-coal`} aria-label="Rychlý kontakt">
-      <a href={kontakt.telefon.href} className={styles.action}>
+    <nav className={styles.bar} aria-label="Rychlý kontakt">
+      <Akce href={kontakt.telefon.href} className={styles.action}>
         Zavolat
-      </a>
-      <a href={mailtoHref} className={styles.action}>
+      </Akce>
+      <Akce href={mailtoHref} varianta="linka" className={styles.action}>
         Napsat
-      </a>
+      </Akce>
     </nav>
   );
 }

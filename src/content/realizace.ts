@@ -1,12 +1,12 @@
 /**
- * Realizace: jediný zdroj pro galerii, stránky skupin, kategorií i Úvod
+ * Realizace: jediný zdroj pro galerii, boxy na stránce Výrobky i Úvod
  * (web-project-brief.md §5).
  *
- * ZATÍM UKÁZKOVÉ POLOŽKY (`ukazka: true`). Fotky klient ještě nedodal,
- * položky jen drží místo a typ výrobku. Po dodání fotek se nahradí skutečnými
- * realizacemi s názvem, vzorem, místem a rokem od klienta. `misto` a `rok`
- * se nikdy nedoplňují odhadem.
+ * Od 2026-12-19 skutečné fotky ze stávajícího webu klienta (fotky-realizaci.ts).
+ * Jen část „Z dílny“ zůstává ukázková (`ukazka: true`, `src: null`): fotky dílny
+ * na starém webu nejsou, dodá je klient. `misto` a `rok` se nikdy nedoplňují odhadem.
  */
+import { fotkyRealizaci } from './fotky-realizaci';
 import { kontakt } from './kontakt';
 import type { Pomer } from './typy';
 
@@ -35,6 +35,8 @@ export type Realizace = {
   ukazka: boolean;
   /** Patří do výběru na Úvodu. */
   vybrana?: boolean;
+  /** Věta pana Učíka k zakázce (osobní směr webu), ukáže se v lightboxu. Jen skutečná slova. */
+  slovo?: string;
 };
 
 export type CastInfo = {
@@ -119,126 +121,57 @@ export const casti: CastInfo[] = [
   },
 ];
 
-/** Střídání poměrů v galerii: mřížka různých formátů, ne pravidelné čtverce (brief §5). */
+/** Střídání poměrů u ukázkových položek bez fotky (část „Z dílny“). */
 const POMERY: Pomer[] = ['3:2', '4:5', '1:1', '3:2', '4:5', '3:2', '1:1', '4:5', '3:2'];
 
-type Radek = [nazev: string, kategorie?: string, vzor?: string];
+// Z dílny: místa pro fotky, které na starém webu nejsou (výheň, práce u kovadliny…)
+const zDilny = [
+  'Výheň',
+  'Práce u kovadliny',
+  'Rozpracovaný kus',
+  'Ruční nákres na ponku',
+  'Rozžhavené železo',
+  'Nářadí v dílně',
+  'Kování voluty',
+  'Dílna v Žitenicích',
+  'Hotový kus před povrchovou úpravou',
+];
 
-// Typy výrobků podle brief §1 a §5. Názvy vzorů a příklady jsou ze stávající galerie klienta.
-const zdroj: Record<CastGalerie, Radek[]> = {
-  'brany-a-ploty': [
-    ['Kovaná brána Fort', undefined, 'Fort'],
-    ['Kovaná brána Civitas', undefined, 'Civitas'],
-    ['Branka Bodce', undefined, 'Bodce'],
-    ['Kovaná brána Villa', undefined, 'Villa'],
-    ['Kovaný plot', undefined],
-    ['Branka Český lev', undefined, 'Český lev'],
-    ['Vjezdová vrata', undefined],
-    ['Kovaná brána Renesance', undefined, 'Renesance'],
-    ['Kovaná brána Luční zvonce', undefined, 'Luční zvonce'],
-  ],
-  'mrize-dvere-kovani': [
-    ['Okenní mříž', 'mrize'],
-    ['Kované dveře', 'dvere-dvirka-okna'],
-    ['Klepadlo', 'kliky-madla-klepadla-panty'],
-    ['Vstupní mříž', 'mrize'],
-    ['Kovaná dvířka', 'dvere-dvirka-okna'],
-    ['Klika a štítek', 'kliky-madla-klepadla-panty'],
-    ['Mříž na historickém domě', 'mrize'],
-    ['Kované okno', 'dvere-dvirka-okna'],
-    ['Kované panty', 'kliky-madla-klepadla-panty'],
-  ],
-  'zabradli-a-balkony': [
-    ['Schodišťové zábradlí'],
-    ['Kovaný balkon'],
-    ['Balkónek'],
-    ['Zábradlí ke schodům do patra'],
-    ['Balkonové zábradlí'],
-    ['Venkovní schodišťové zábradlí'],
-    ['Kovaný balkónek'],
-    ['Zábradlí terasy'],
-    ['Detail zábradlí'],
-  ],
-  krby: [
-    ['Kovaný dýmník', 'dymniky-a-rosty'],
-    ['Krbová souprava se stojanem', 'krbove-naradi'],
-    ['Krbový rošt', 'dymniky-a-rosty'],
-    ['Krbové nářadí', 'krbove-naradi'],
-    ['Dýmník nad otevřeným krbem', 'dymniky-a-rosty'],
-    ['Pohrabáč a lopatka', 'krbove-naradi'],
-    ['Rošt na míru', 'dymniky-a-rosty'],
-    ['Stojan na krbové nářadí', 'krbove-naradi'],
-    ['Detail krbové soupravy', 'krbove-naradi'],
-  ],
-  'nabytek-a-interier': [
-    ['Kovaná postel', 'zidle-stoly-postele'],
-    ['Svícen', 'svicny'],
-    ['Zrcadlo v kovaném rámu', 'zrcadla-a-ramy'],
-    ['Plastika strom', 'lampicky-plastiky-stojany-na-vino'],
-    ['Kovaný stůl', 'zidle-stoly-postele'],
-    ['Nástěnná police', 'regaly-police-drzaky'],
-    ['Stojan na víno', 'lampicky-plastiky-stojany-na-vino'],
-    ['Kované židle', 'zidle-stoly-postele'],
-    ['Regál', 'regaly-police-drzaky'],
-    ['Nástěnný svícen', 'svicny'],
-    ['Rám obrazu', 'zrcadla-a-ramy'],
-    ['Lampička', 'lampicky-plastiky-stojany-na-vino'],
-    ['Držák', 'regaly-police-drzaky'],
-  ],
-  'zakazky-na-prani': [
-    ['Kostelní kříž', 'vyvesni-stity-krize-mece'],
-    ['Domovní zvoneček Drak', 'ostatni'],
-    ['Vývěsní štít', 'vyvesni-stity-krize-mece'],
-    ['Zahradní stolek a židle', 'zahrada'],
-    ['Klepadlo s nákresem', 'nakresy-a-vzorky'],
-    ['Kovaný meč', 'vyvesni-stity-krize-mece'],
-    ['Poštovní schránka', 'ostatni'],
-    ['Renovace kostelního kříže', 'vyvesni-stity-krize-mece'],
-    ['Kovaná číše', 'ostatni'],
-    ['Zahradní prvek', 'zahrada'],
-    ['Ruční nákres', 'nakresy-a-vzorky'],
-    ['Vzorek kování', 'nakresy-a-vzorky'],
-  ],
-  'z-dilny': [
-    ['Výheň'],
-    ['Práce u kovadliny'],
-    ['Rozpracovaný kus'],
-    ['Ruční nákres na ponku'],
-    ['Rozžhavené železo'],
-    ['Nářadí v dílně'],
-    ['Kování voluty'],
-    ['Dílna v Žitenicích'],
-    ['Hotový kus před povrchovou úpravou'],
-  ],
-};
+const cislo = (i: number) => String(i + 1).padStart(2, '0');
 
-// Výběr na Úvod: 6 kusů z různých částí (brief §4)
-const VYBER = new Set([
-  'realizace-brany-a-ploty-01',
-  'realizace-zabradli-a-balkony-01',
-  'realizace-mrize-dvere-kovani-01',
-  'realizace-nabytek-a-interier-01',
-  'realizace-zakazky-na-prani-01',
-  'realizace-krby-02',
-]);
-
-export const realizace: Realizace[] = (Object.keys(zdroj) as CastGalerie[]).flatMap((cast) =>
-  zdroj[cast].map(([nazev, kategorie, vzor], i) => {
-    const id = `realizace-${cast}-${String(i + 1).padStart(2, '0')}`;
-    return {
-      id,
+export const realizace: Realizace[] = [
+  ...casti
+    .filter((c) => c.slug !== 'z-dilny')
+    .flatMap((c) =>
+      fotkyRealizaci
+        .filter((f) => f.cast === c.slug)
+        .map((f, i): Realizace => ({
+          id: `realizace-${c.slug}-${cislo(i)}`,
+          nazev: f.nazev,
+          cast: f.cast,
+          kategorie: f.kategorie,
+          vzor: f.vzor,
+          misto: f.misto,
+          alt: `${f.nazev}${f.misto ? `, ${f.misto}` : ''}, Kovářství Jiří Učík`,
+          src: f.src,
+          pomer: f.pomer,
+          ukazka: false,
+          vybrana: f.vybrana,
+          slovo: f.slovo,
+        })),
+    ),
+  ...zDilny.map(
+    (nazev, i): Realizace => ({
+      id: `realizace-z-dilny-${cislo(i)}`,
       nazev,
-      cast,
-      kategorie,
-      vzor,
+      cast: 'z-dilny',
       alt: `${nazev}, Kovářství Jiří Učík`,
       src: null,
       pomer: POMERY[i % POMERY.length]!,
       ukazka: true,
-      vybrana: VYBER.has(id),
-    };
-  }),
-);
+    }),
+  ),
+];
 
 export const castHref = (c: CastGalerie) => `/realizace/${c}`;
 export const najdiCast = (slug: string) => casti.find((c) => c.slug === slug);
@@ -259,5 +192,6 @@ export const doGalerie = (r: Realizace) => ({
   alt: r.alt,
   src: r.src,
   pomer: r.pomer,
+  slovo: r.slovo,
   odkaz: `${kontakt.web}${castHref(r.cast)}#${r.id}`,
 });

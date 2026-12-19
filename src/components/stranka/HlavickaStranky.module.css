@@ -1,40 +1,45 @@
 .head {
-  padding-top: var(--space-6);
-  padding-bottom: var(--section-tight);
+  padding-top: var(--s-7);
+  padding-bottom: var(--s-8);
 }
 
 .grid {
   display: grid;
-  gap: var(--space-5);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-5);
+  row-gap: var(--s-5);
+  align-items: end;
+  margin-top: var(--s-7);
 }
 
-.title h1 {
-  max-width: 13ch;
+.title {
+  grid-column: 1 / span 6;
 }
 
-.lead > p + p {
-  margin-top: var(--space-4);
+.lead {
+  grid-column: 7 / span 6;
+  max-width: var(--measure);
 }
 
-@media (min-width: 60rem) {
-  .grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: end;
-    column-gap: var(--space-6);
-  }
+.pod .title,
+.pod .lead {
+  grid-column: 1 / span 8;
+}
 
-  .title {
-    grid-column: 1 / span 7;
-  }
-
+@media (max-width: 1023px) {
+  .title,
   .lead {
-    grid-column: 8 / span 5;
-    /* Úvod sedí na spodní hraně nadpisu, mírně pod ní */
-    padding-bottom: 0.6rem;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 639px) {
+  .head {
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-7);
   }
 
-  .pod .title,
-  .pod .lead {
-    grid-column: 1 / span 9;
+  .grid {
+    margin-top: var(--s-6);
   }
 }

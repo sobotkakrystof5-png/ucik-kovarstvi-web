@@ -6,7 +6,7 @@ Technická fakta pro jakéhokoli AI asistenta (Claude Code, Cursor, Codex, Copil
 
 - **Klient:** Jiří Učík, Kovářství Jiří Učík, Litoměřická 3, 411 41 Žitenice. Úplné údaje: `web-project-brief.md` §1.
 - **Doména:** kovarstviucik.cz. Stávající web na WordPressu bude nahrazen, staré URL se přesměrují 301 (§8 briefu).
-- **Typ:** vícestránkový prezentační web, 16 kategorií v 6 skupinách, skutečné routování. Mapa rout: brief §3.
+- **Typ:** vícestránkový prezentační web se skutečným routováním; výrobky (16 kategorií v 6 skupinách) na jedné stránce `/vyrobky` jako mřížka boxů s lightboxem (od 2026-12-19). Mapa rout: brief §3.
 - **Cíl:** každá stránka vede k jedné akci, zavolat nebo napsat. Bez formuláře.
 - **Stav:** viz `memory/memory.md` → Aktuální stav.
 
@@ -20,7 +20,7 @@ Technická fakta pro jakéhokoli AI asistenta (Claude Code, Cursor, Codex, Copil
 | Styly | CSS Modules + globální tokeny v `src/styles/tokens.css` (rozhodnuto 2026-10-05) | brief §3, `memory/memory.md` |
 | Animace | CSS + malý vlastní `<canvas>` pro jiskry; Framer Motion jen kde opravdu pomůže | brief §3 |
 | Obrázky | `next/image`, WebP/AVIF, `sizes`, lazy mimo první obrazovku, hero s `priority` | brief §3, §9 |
-| Fonty | `next/font`: Fraunces, Source Sans 3, Cinzel (jen logo). Žádné Google CDN za běhu | brief §2 |
+| Fonty | `next/font`: Albert Sans (OFL), latin + latin-ext, jediné písmo webu. Žádné Google CDN za běhu | brief §2 |
 | Obsah | typované soubory v `src/content/` (skupiny, kategorie, vzory, realizace) | brief §3, §5 |
 | Mapa | iframe Mapy.cz, žádné JS SDK; hostname ověřit a zapsat do CSP | brief §3 |
 | Backend / DB / API klíče / formuláře / analytika / cookies | žádné | brief §3, §10 |
@@ -29,7 +29,7 @@ Technická fakta pro jakéhokoli AI asistenta (Claude Code, Cursor, Codex, Copil
 
 ```bash
 npm install
-npm run dev        # vývoj, vzorník komponent na /vzornik
+npm run dev        # vývoj (vzorník /vzornik zrušen redesignem 2026-12-19)
 npm run build      # musí projít bez chyb před každým deployem (od Next 16 nespouští lint)
 npm run lint       # eslint . (flat config, core-web-vitals + typescript)
 npm run typecheck  # tsc --noEmit
@@ -50,8 +50,8 @@ UCIK - web /                 (pozor: mezera na konci názvu složky, cesty vždy
 │   ├── proxy.ts             CSP s nonce pro každý request
 │   ├── lib/security.ts      jediný zdroj CSP a hlaviček
 │   ├── styles/tokens.css    design tokeny (brief §2 + odvozené kvůli kontrastu)
-│   ├── app/                 layout.tsx, fonts.ts, globals.css, page.tsx (dočasná), not-found.tsx, vzornik/
-│   ├── components/          akce/, photo-slot/, prechod/, voluta/, layout/ (Header, HlavniNavigace, MobilniMenu, MobilniLista, Footer, Wordmark)
+│   ├── app/                 layout.tsx, fonts.ts, globals.css, page.tsx, not-found.tsx
+│   ├── components/          akce/, photo-slot/, pohyb/ (Zvyrazneni), layout/ (Header, HlavniNavigace, MobilniMenu, MobilniLista, Footer, Wordmark), galerie/ (Galerie, Lightbox), vyrobky/ (NabidkaVyrobku)
 │   └── content/             kontakt.ts, vyrobky.ts (pracovní slugy), navigace.ts, brand.ts
 ├── public/.well-known/security.txt
 ├── public/brand/            slot pro finální logo.svg (zatím prázdné)
@@ -69,15 +69,15 @@ Přibude: routy podle brief §3, `src/app/sitemap.ts`, `src/app/robots.ts`, `src
 ## 4. Konvence
 
 - Obsah webu a commit zprávy česky. Commity krátké a věcné („přidání sekce Galerie + lightbox“), jako v ostatních projektech uživatele.
-- Design tokeny přesně podle brief §2 (`--paper`, `--coal`, `--iron`, `--copper`, `--ember`, `--heat-1` až `--heat-6`) v `src/styles/tokens.css`. Žádné jiné barvy. Odvozené tokeny jen kvůli kontrastu: `--copper-ink` (malý text a odkazy na papíře), `--paper-dim` (doplňkový text na uhlu), `--paper-shade`, `--rule`, `--rule-dark`.
-- Tmavá plocha = třída `.surface-coal`. Štítek nad H1 = `.eyebrow`. Chybějící text = `<em className="todo-klient">[DOPLNÍ KLIENT: …]</em>`.
+- Design tokeny přesně podle brief §2 v `src/styles/tokens.css`: barvy `--bg`, `--surface`, `--ink`, `--muted`, `--inv-*`, linky `--line`/`--line-strong`/`--inv-line`, velikosti `--t-*`, rozestupy `--s-1` až `--s-10`, rytmus `--nav`/`--padt`/`--padb`/`--gut`/`--wrap`, rádius `--r-*`, pohyb `--m-*` a `--ease`. Žádné jiné barvy ani hodnoty mimo tokeny.
+- Tmavá sekce = `.tma` (přepíše tokeny lokálně), nejtmavší plocha = `.surface-inv`, průchod kroky = `PrubehPostupu` (`src/components/pohyb/`, zapisuje `data-aktivni`, `data-on` a `--p`), reference = `src/content/reference.ts` (jen skutečné, jinak `[DOPLNÍ KLIENT]`), plocha se vzorem podkov = `.vzor-podkovy`, záře výhně = `.vyhen` (slabší `.vyhen-tlumena`, poloha jádra `--vx`/`--vy`), žárová linka = `.zar-linka`, odhalení při scrollu = `.odhal`, číslo ve škále žáru = `.zar-cislo` + `--zar-i`, mřížka = `.wrap` + `.grid` (12 sloupců), sekce na obrazovku = `.screen`. Štítek nad H1 se nepoužívá. Chybějící text = `<em className="todo-klient">[DOPLNÍ KLIENT: …]</em>`.
 - Chybějící text od klienta: `[DOPLNÍ KLIENT: co přesně]`.
 - Fotky: jen komponenta `PhotoSlot` s ID `stranka-sekce-01`, pevným `aspect-ratio` a popisným `alt` (brief §6). Výměna fotky = doplnění `src` v `src/content/`, žádný zásah do komponent.
-- Logo: dočasný textový wordmark v Cinzel, slot `public/brand/logo.svg`.
-- Oheň jen ve čtyřech prvcích z brief §2. Při `prefers-reduced-motion: reduce` jiskry pryč a přechody okamžité.
+- Logo: dočasný textový wordmark v Albert Sans, slot `public/brand/logo.svg`. Favicon `src/app/icon.svg` je dočasná podkova ze vzoru webu.
+- Pohyb jen ve třech prvcích z brief §2 (vstup hera, zvýraznění slova, mikrointerakce). Při `prefers-reduced-motion: reduce` vše statické.
 - „Chci podobné“: `mailto:kovarstvi.ucik@seznam.cz`, předmět „Poptávka: podobné jako [název realizace]“, v těle odkaz na fotku (brief §5).
-- Datový model realizace: `Realizace` v brief §5. Jeden zdroj dat pro galerii i stránky skupin a kategorií.
-- Slugy v brief §3 jsou pracovní, finální vzniknou ve fázi 0 a zapíšou se do `memory/keywords.md`. Struktura (6 skupin, 16 kategorií, ostatní stránky) se nemění. Po spuštění se slugy nemění vůbec.
+- Datový model realizace: `Realizace` v brief §5. Jeden zdroj dat pro galerii Realizací i lightboxy boxů na `/vyrobky` (`sekceVyrobku()` v `src/content/vyrobky.ts`).
+- Slugy v brief §3 jsou pracovní, finální vzniknou ve fázi 0 a zapíšou se do `memory/keywords.md`. Struktura (6 skupin a 16 kategorií jako sekce a boxy na `/vyrobky`, ostatní stránky) se nemění. Po spuštění se slugy nemění vůbec.
 - SEO údaje stránek (slug, title, H1, meta description) se berou z `memory/keywords.md` a ukládají do `src/content/`. Jedno hlavní slovo patří jen jedné stránce. Města z oblasti působnosti nemají vlastní stránky, jdou do textů, titulků a `areaServed`.
 
 ## 5. Pořadí práce
@@ -91,7 +91,7 @@ Závazný postup krok po kroku je v brief §12, tady jen přehled fází. Po ka�
 | 2, ověření a spuštění (14–16) | Review kódu, preview, audit, přesměrování, přepnutí domény | `web-security-review`, `web-security-audit` | produkce, záznam v `AUDIT-LOG.md` |
 | 3, po spuštění (17–19) | Search Console, Bing, GBP, Firmy.cz, HSTS preload, měsíční audit, doplňování fotek a textů | `seo-new-site-audit`, `web-security-audit` | — |
 
-## 6. Lokální skilly (14) a kdy je použít
+## 6. Lokální skilly (17) a kdy je použít
 
 Když je v rozporu skill a zadání, platí zadání (`CLAUDE.md` §6).
 
@@ -99,7 +99,8 @@ Když je v rozporu skill a zadání, platí zadání (`CLAUDE.md` §6).
 |---|---|---|
 | `web-project-brief` | Úprava `web-project-brief.md`. Změnu struktury propsat do všech dotčených míst (brief, `AGENTS.md`, `CLAUDE.md` §4). | Needitovat přes šablony, jen cílené úpravy. |
 | `project-memory-system` | Údržba nebo rozšíření `memory/`. | — |
-| `craftsman-site-layout` | Rozvržení stránek a opakujících se komponent. Bere se jen struktura a rytmus. | **Nepřebírat:** formuláře (web nemá formulář), ceník, pás statistik/počítadel (zakázaná vymyšlená čísla), menu bez dropdownu (brief má rozbalovací Výrobky). Ani barvy, texty a fotky šablony. |
+| `craftsman-site-layout` | Rozvržení stránek a opakujících se komponent. Bere se jen struktura a rytmus. | **Nepřebírat:** formuláře (web nemá formulář), ceník, pás statistik/počítadel (zakázaná vymyšlená čísla), (menu bez rozbalování skill i brief od 2026-12-19 shodně chtějí). Ani barvy, texty a fotky šablony. |
+| `copywriting-ucik` (přidán 2026-12-19) | Každý text webu: psaní, přepis, kontrola, výzvy, meta. Metoda podle kovarstvi-noha.cz, kterou klient označil za vzor. Pořadí: karta faktů → kostra → psaní → kontrola → `humanize-text-cs`. | Z reference jen metoda, žádná převzatá věta. Tvrzení o práci pana Učíka jen z brief §1 nebo z odpovědí v `podklady/rozhovor-a-foceni.md`, jinak `[DOPLNÍ KLIENT]`. |
 | `humanize-text-cs` | Každý český text před dokončením stránky. | — |
 | `seo-ai-risk-guard` | Po inicializaci a na konci každé nové stránky/routy. | — |
 | `seo-complete-optimization` | Jakýkoli SEO úkol: texty, meta, schema, lokální SEO. | — |
@@ -111,6 +112,8 @@ Když je v rozporu skill a zadání, platí zadání (`CLAUDE.md` §6).
 | `web-security-memory` | Na začátku session (čtení `STATE.md`) a při každé bezpečnostní změně. | — |
 | `web-security-review` | Před commitem a deployem kódu se vstupy, env proměnnými nebo externími skripty. | — |
 | `web-security-audit` | Po každém deployi a jednou měsíčně. | — |
+| `design-taste-frontend` (tasteskill 2.5.1, přidán 2026-12-19) | Redesign: plán stránky po obrazovkách, texty, jeden systém, vstup hera, kontrolní skripty (`copy-lint`, `consistency`, `check`, `gate`). Typ podniku: **service**. | **Nepřebírat:** náhradní fotky z fotobank (složka `assets/photos` záměrně nezkopírována, platí jen `PhotoSlot`), pravidlo 9 (web musí mít skutečný telefon, adresu i IČO), rezervační formulář, statický export a kit `system.css`/`system.js` místo CSS Modules (rozbilo by CSP s nonce). Vylosovaná písma se kontrolují proti `typografie-bez-ai-slopu` (Instrument Serif/Sans a Manrope zakázané). Hover „zvednutí karty o 2 px“ koliduje s `anti-ai-slop-web` pravidlem 09. Plochá pozadí: výjimka, jemný vzor podkov chce uživatel; gradienty (jen škála žáru) taky, `slop-exception: 03`. Vylosovanou paletu „Cobalt on sand“ uživatel zamítl. |
+| `emil-design-eng` (přidán 2026-12-19) | Pohyb a mikrointerakce: zda animovat, easing, délky, tlačítka, přechody, `@starting-style`, review formou tabulky před/po. | Vždy s `prefers-reduced-motion`. |
 
 ## 7. Bezpečnost
 
@@ -146,7 +149,7 @@ Když je v rozporu skill a zadání, platí zadání (`CLAUDE.md` §6).
 - Přístupnost: kontrast WCAG AA u každé kombinace tokenů, klávesnice (menu, dropdown Výrobky, lightbox), viditelný focus, `prefers-reduced-motion`.
 - SEO podle brief §8: title, description, canonical, OG, jeden H1, JSON-LD `LocalBusiness` + `BreadcrumbList`, `sitemap.ts`, `robots.ts`, přesměrování 301. Slug, title, H1 a meta odpovídají `memory/keywords.md`.
 - Stránka prošla `seo-ai-risk-guard`.
-- Texty prošly `humanize-text-cs`. Žádný vymyšlený fakt, chybějící obsah je `[DOPLNÍ KLIENT: ...]` nebo `PhotoSlot`.
+- Texty prošly `copywriting-ucik` (kontrolní seznam §6) a `humanize-text-cs`. Žádný vymyšlený fakt, chybějící obsah je `[DOPLNÍ KLIENT: ...]` nebo `PhotoSlot`.
 - Kontrola „vypadá to jako šablona?“ podle brief §0.
 - Hlavičky ověřené na preview URL, výsledek `web-security-audit` v `AUDIT-LOG.md`.
 - Změna zapsaná v `memory/memory.md`.
@@ -154,3 +157,13 @@ Když je v rozporu skill a zadání, platí zadání (`CLAUDE.md` §6).
 ## 9. Vazba na paměť
 
 Každá změna obsahu tohoto souboru jde ve stejném kroku i do changelogu v `memory/memory.md`. Jedno bez druhého je nekompletní.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

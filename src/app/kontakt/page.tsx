@@ -33,7 +33,7 @@ export default function KontaktPage() {
           <a href={kontakt.telefon.href} className={styles.phone}>
             {kontakt.telefon.zobrazeni}
           </a>
-          <a href={mailtoHref} className={styles.mail}>
+          <a href={mailtoHref} className={`link ${styles.mail}`}>
             {kontakt.email}
           </a>
         </div>

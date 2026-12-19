@@ -1,0 +1,30 @@
+{
+ "palettes": [
+  "cobalt-on-sand"
+ ],
+ "types": [
+  "albert"
+ ],
+ "dealt": [
+  "albert",
+  "instrument-serif",
+  "manrope"
+ ],
+ "moments": [
+  {
+   "id": "picture-develops",
+   "at": "2026-12-19T14:41:46.512Z",
+   "seed": "0ba09466"
+  },
+  {
+   "id": "pinned-chapters",
+   "at": "2026-12-19T14:41:46.512Z",
+   "seed": "0ba09466"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-12-19T14:41:54.951Z",
+   "seed": "f549446b"
+  }
+ ]
+}

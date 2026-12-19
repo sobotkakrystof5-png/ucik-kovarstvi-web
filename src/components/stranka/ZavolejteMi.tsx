@@ -1,9 +1,12 @@
 /**
- * Závěrečný pás s výzvou k zavolání (konec každé stránky).
- * Velké telefonní číslo, e-mail, jedna věta. Žádný formulář (rozhodnutí klienta).
+ * Závěr každé stránky „close-type“ (vylosováno, design-taste-frontend sections.md):
+ * nadpis a jedna věta vlevo, telefon velkým písmem vpravo, pod ním e-mail.
+ * Bez formuláře (rozhodnutí klienta). Plochu osvětluje zespodu žár (globals .vyhen), jádro pod telefonem.
+ * Nad nadpisem malý portrét pana Učíka (osobní směr webu, 2026-12-19): zákazník vidí, komu volá.
  */
-import { VolutaOddelovac } from '@/components/voluta/Voluta';
+import { PhotoSlot } from '@/components/photo-slot/PhotoSlot';
 import { kontakt, mailtoHref } from '@/content/kontakt';
+import { omne } from '@/content/omne';
 import styles from './ZavolejteMi.module.css';
 
 type Props = {
@@ -20,10 +23,21 @@ export function ZavolejteMi({
 }: Props) {
   const H = uroven;
   return (
-    <section className={`wrap ${styles.band}`} aria-labelledby="zavolejte-nadpis">
-      <VolutaOddelovac className={styles.divider} />
-      <div className={styles.grid}>
-        <div>
+    <section className={`tma vyhen ${styles.band}`} aria-labelledby="zavolejte-nadpis">
+      <div className={`wrap ${styles.grid}`}>
+        <div className={styles.text}>
+          <figure className={styles.kovar}>
+            <PhotoSlot
+              id={omne.portretZaver.id}
+              popis={omne.portretZaver.popis}
+              alt={omne.portretZaver.alt}
+              src={omne.portretZaver.src}
+              pomer="1:1"
+              sizes="6rem"
+              className={styles.portret}
+            />
+            <figcaption className={styles.kovarJmeno}>Jiří Učík, kovář</figcaption>
+          </figure>
           <H id="zavolejte-nadpis" className={styles.title}>
             {nadpis}
           </H>
@@ -33,7 +47,7 @@ export function ZavolejteMi({
           <a href={kontakt.telefon.href} className={styles.phone}>
             {kontakt.telefon.zobrazeni}
           </a>
-          <a href={mailtoHref} className={styles.mail}>
+          <a href={mailtoHref} className={`link ${styles.mail}`}>
             {kontakt.email}
           </a>
         </div>

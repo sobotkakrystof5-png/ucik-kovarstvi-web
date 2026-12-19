@@ -7,8 +7,12 @@ import styles from './o-mne.module.css';
 
 export const metadata = metadataStranky({ ...omne.seo, cesta: '/o-mne' });
 
+/**
+ * O mně jako příběh (osobní směr webu, 2026-12-19): portrét, pak kapitoly,
+ * fotka a text se střídají stranou (levá linka / dělicí linka), dílna, detaily.
+ */
 export default function OMnePage() {
-  const { fotky, pribeh, dilna } = omne;
+  const { portret, kapitoly, dilna, detaily } = omne;
   return (
     <>
       <HlavickaStranky
@@ -18,59 +22,80 @@ export default function OMnePage() {
         drobky={[{ nazev: 'O mně', href: '/o-mne' }]}
       />
 
-      <section className={`wrap ${styles.story}`} aria-label="Příběh">
-        <div className={styles.portrait}>
-          <PhotoSlot
-            id={fotky.portret.id}
-            popis={fotky.portret.popis}
-            alt={fotky.portret.alt}
-            src={fotky.portret.src}
-            pomer="4:5"
-            sizes="(min-width: 64rem) 40vw, 100vw"
-            priority
-          />
-        </div>
-        <div className={styles.text}>
-          {pribeh.doplni.map((d) => (
-            <p key={d}>
-              <em className="todo-klient">[DOPLNÍ KLIENT: {d}]</em>
-            </p>
-          ))}
-          {pribeh.text.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-      </section>
+      <div className={`wrap ${styles.portret}`}>
+        <PhotoSlot
+          id={portret.id}
+          popis={portret.popis}
+          alt={portret.alt}
+          src={portret.src}
+          pomer="4:5"
+          sizes="(min-width: 64rem) 40vw, 100vw"
+          priority
+        />
+      </div>
 
-      <section className={`wrap ${styles.dilna}`} aria-labelledby="dilna-nadpis">
-        <div className={styles.dilnaPhoto}>
-          <PhotoSlot
-            id={fotky.dilna.id}
-            popis={fotky.dilna.popis}
-            alt={fotky.dilna.alt}
-            src={fotky.dilna.src}
-            pomer="3:2"
-            sizes="(min-width: 64rem) 60vw, 100vw"
-          />
-        </div>
-        <div className={styles.dilnaText}>
+      {kapitoly.map((k, i) => (
+        <section
+          key={k.id}
+          id={k.id}
+          className={`wrap ${styles.kapitola} ${i % 2 ? styles.obracene : ''}`}
+          aria-labelledby={`${k.id}-nadpis`}
+        >
+          <div className={styles.text}>
+            <h2 id={`${k.id}-nadpis`}>{k.nadpis}</h2>
+            {k.text.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            {k.doplni.map((d) => (
+              <p key={d}>
+                <em className="todo-klient">[DOPLNÍ KLIENT: {d}]</em>
+              </p>
+            ))}
+          </div>
+          {k.foto && (
+            <div className={styles.foto}>
+              <PhotoSlot
+                id={k.foto.id}
+                popis={k.foto.popis}
+                alt={k.foto.alt}
+                src={k.foto.src}
+                pomer="3:2"
+                sizes="(min-width: 64rem) 50vw, 100vw"
+              />
+            </div>
+          )}
+        </section>
+      ))}
+
+      <section className={`wrap ${styles.kapitola}`} aria-labelledby="dilna-nadpis">
+        <div className={styles.text}>
           <h2 id="dilna-nadpis">{dilna.nadpis}</h2>
           <p>{dilna.text}</p>
           <p>
             <em className="todo-klient">[DOPLNÍ KLIENT: {dilna.doplni}]</em>
           </p>
         </div>
+        <div className={styles.foto}>
+          <PhotoSlot
+            id={dilna.foto.id}
+            popis={dilna.foto.popis}
+            alt={dilna.foto.alt}
+            src={dilna.foto.src}
+            pomer="3:2"
+            sizes="(min-width: 64rem) 50vw, 100vw"
+          />
+        </div>
       </section>
 
       <ul className={`wrap ${styles.details}`} aria-label="Detaily z práce">
-        {fotky.detaily.map((d, i) => (
+        {detaily.map((d) => (
           <li key={d.id}>
             <PhotoSlot
               id={d.id}
               popis={d.popis}
               alt={d.alt}
               src={d.src}
-              pomer={i === 1 ? '4:5' : '3:2'}
+              pomer="4:3"
               sizes="(min-width: 64rem) 30vw, 100vw"
             />
           </li>

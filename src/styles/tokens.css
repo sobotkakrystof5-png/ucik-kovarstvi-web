@@ -1,96 +1,163 @@
 /*
- * Design tokeny: styl „Světlo výhně“ (web-project-brief.md §2).
+ * Design tokeny: „Výheň na světle“ (2026-12-19, na pokyn uživatele: světlý, minimalistický základ).
  *
- * Barvy jsou přesně z briefu. Odvozené tokeny (--copper-ink, --paper-dim,
- * --paper-shade, --rule) nejsou nové barvy, jen posun nebo směs tokenů
- * kvůli kontrastu WCAG AA. Rozhodnutí a změřené poměry: memory/memory.md.
- * Poměr ploch zhruba 85 % papír a uhel, zbytek akcenty. Žár nikdy jako velká plocha.
+ * Plocha je nebělené plátno: světlá s náznakem krémové (na pokyn uživatele 2026-12-19). Sytost
+ * je záměrně nízká a vedle ní není zlatá ani patkové písmo, aby nevznikla krémovo-zlatá paleta
+ * z pravidla 06 anti-ai-slop-web. Ve tmě má text barvu kosti místo studeného popela. Text barvy sazí. Jediná barva navíc je ŠKÁLA ŽÁRU OCELI:
+ * kovář odhaduje teplotu podle barvy žhavení (temně červená ~650 °C → třešňová ~800 °C →
+ * oranžová ~1000 °C → žlutá ~1100 °C → bílý žár). Gradienty na webu jsou jen tahle škála.
+ * Tma je jen v sekcích, kde dává smysl (postup kování, závěr, patička): třída .tma níže.
+ * slop-exception: 03, gradienty výslovně chtěl uživatel (2026-12-19); jen škála žáru, žádný mesh/blob ani fialová.
+ *
+ * Kontrast WCAG (změřeno 2026-12-19):
+ *   světlé: ink/bg 14,88:1 · ink/surface 12,97:1 · muted/bg 6,06:1 · muted/surface 5,28:1
+ *           accent-ink/accent (tlačítko) 5,44:1 · accent-text/bg 4,57:1 (na surface jen 3,99:1, tam ne malý text)
+ *   tma:    ink/bg 14,90:1 · muted/bg 7,20:1 · muted/okuj 6,59:1 · zar-zluta/bg 9,17:1 · accent/bg 5,69:1
+ *   zar-tresen na tmě jen 2,54:1: nikdy na text, jen plochy a linky.
  */
 
 :root {
-  /* Základ */
-  --paper: #f4efe6;
-  --coal: #221f1c;
-  --iron: #5b5853; /* 6,18:1 na papíře. Na uhlu nepoužívat (2,32:1). */
-  --copper: #b5532b; /* 4,33:1 na papíře: jen velký text, plochy, linky */
-  --ember: #e08a52; /* 6,19:1 na uhlu */
+  /* Plochy a text (světlý základ) */
+  --bg: #f2e9d8; /* nebělené plátno: hlavní plocha */
+  --surface: #e6dac3; /* režné plátno: výplň fotek a placeholderů, plocha Kováře */
+  --ink: #1b1613; /* saze: text, linky */
+  --muted: #5d554e; /* štítky, data, doplňky */
+  --accent: #e8662a; /* oranžový žár: hlavní tlačítko */
+  --accent-hot: #f08a3e; /* tlačítko při najetí: kov se „rozžhaví“ o stupeň */
+  --accent-ink: #1b1613;
+  --accent-text: #b8411a; /* žár jako barva textu na světlé ploše (čísla, štítky) */
 
-  /* Škála žáru oceli, od tmavě třešňové po žlutobílou */
-  --heat-1: #7a1e12;
-  --heat-2: #a8321c;
-  --heat-3: #d9622b;
-  --heat-4: #ee8e3c;
-  --heat-5: #f6c35a;
-  --heat-6: #fbebc0;
+  /* Tmavé plochy (patička, mobilní menu, lightbox: .surface-inv) */
+  --inv-bg: #120e0c;
+  --inv-surface: #1f1814;
+  --inv-ink: #efe4cf;
+  --inv-muted: #a99f91;
 
-  /* Odvozené kvůli kontrastu */
-  --copper-ink: #af502a; /* měď ztmavená o 2 % světlosti: 4,58:1 na papíře, malý text a odkazy */
-  --paper-dim: color-mix(in srgb, var(--paper) 68%, var(--coal)); /* doplňkový text na uhlu, ~7:1 */
-  --paper-shade: color-mix(in srgb, var(--paper) 92%, var(--coal)); /* výplň PhotoSlot */
-  --rule: color-mix(in srgb, var(--coal) 18%, var(--paper)); /* tenké linky na papíře */
-  --rule-dark: color-mix(in srgb, var(--paper) 14%, var(--coal)); /* tenké linky na uhlu */
+  /* Škála žáru oceli (plochy, linky, záře; jako text jen oranžová a žlutá na tmě) */
+  --zar-tmava: #5c1a0e;
+  --zar-tresen: #a3251a;
+  --zar-oranz: #e05a1f;
+  --zar-zluta: #f5a43a;
+  --zar-bila: #ffe2b0;
+  --zar: linear-gradient(90deg, var(--zar-tmava), var(--zar-tresen) 28%, var(--zar-oranz) 56%, var(--zar-zluta) 82%, var(--zar-bila));
 
-  /* Záře: jen z tokenů žáru */
-  --glow-soft: 0 0 0 1px color-mix(in srgb, var(--heat-5) 55%, transparent),
-    0 0 18px 2px color-mix(in srgb, var(--heat-3) 45%, transparent);
-  --glow-text: 0 0 12px color-mix(in srgb, var(--heat-4) 70%, transparent);
+  /* Linky: jedna síla na celém webu */
+  --line: color-mix(in oklab, var(--ink) 13%, var(--bg));
+  --line-strong: color-mix(in oklab, var(--ink) 36%, var(--bg));
+  --inv-line: color-mix(in oklab, var(--inv-ink) 14%, var(--inv-bg));
 
-  /* Písma (proměnné plní next/font v src/app/layout.tsx) */
-  --font-display: var(--font-fraunces), 'Iowan Old Style', Georgia, serif;
-  --font-text: var(--font-source-sans), 'Segoe UI', system-ui, sans-serif;
-  --font-mark: var(--font-cinzel), 'Trajan Pro', Georgia, serif;
-
-  /*
-   * Typografická škála. Velikostní kontrast je záměrně velký:
-   * display nadpis je skoro šestinásobek textu, mezistupně jsou řídké.
-   */
-  --text-xs: 0.8125rem; /* 13 px, popisky fotek */
-  --text-sm: 0.9375rem; /* 15 px */
-  --text-base: 1.125rem; /* 18 px, základ podle briefu */
-  --text-lead: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
-  --text-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
-  --text-h2: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);
-  --text-h1: clamp(2.75rem, 1.5rem + 5vw, 6.25rem);
-
-  --leading-text: 1.6;
-  --leading-tight: 1.08;
-  --leading-display: 0.94;
+  /* Písmo: jedna rodina, hierarchie velikostí. Nadpisy 400, text 400, tlačítka a štítky 500. */
+  --font-display: var(--font-albert), ui-sans-serif, system-ui, sans-serif;
+  --font-text: var(--font-albert), ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
 
   /*
-   * Rozestupy. Sekce nemají jednotné odsazení: každá si bere
-   * jeden ze tří rytmů podle hustoty obsahu (husté, běžné, vzdušné).
+   * Velikosti (layout-v4.md §5, 1440 / 390). Odstavec 18 px místo 16 px ze skillu:
+   * platí zadání (brief §2) a typografie-bez-ai-slopu (17–20 px).
    */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4.5rem;
-  --space-9: 7rem;
-  --section-tight: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
-  --section-base: clamp(4rem, 2.4rem + 6vw, 7.5rem);
-  --section-airy: clamp(5.5rem, 3rem + 9vw, 11rem);
+  --t-h1: clamp(2.5rem, 1.75rem + 3.2vw, 4.5rem); /* 40 → 72 */
+  --t-h2: clamp(1.875rem, 1.43rem + 1.9vw, 3rem); /* 30 → 48 */
+  --t-h3: clamp(1.5rem, 1.38rem + 0.5vw, 1.75rem); /* 24 → 28 */
+  --t-lead: clamp(1.125rem, 1.07rem + 0.23vw, 1.25rem); /* 18 → 20 */
+  --t-card: clamp(1.125rem, 1.07rem + 0.23vw, 1.25rem);
+  --t-body: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem); /* 17 → 18 */
+  --t-small: 0.9375rem; /* 15 */
+  --t-label: 0.875rem; /* 14, nic menšího na webu */
+  --lh-body: 1.6;
 
-  /* Šířky */
-  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
-  --wrap: 84rem; /* hlavní mřížka */
-  --wrap-narrow: 62rem;
-  --measure: 36em; /* délka řádku textu */
+  /* Rozestupy 4 až 128 (system.md) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
 
-  /* Pohyb */
-  --ease-forge: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --dur-heat: 420ms;
-  --dur-quick: 160ms;
+  /* Rytmus (system.md, desktop) */
+  --nav: 72px;
+  --padt: 120px;
+  --padb: 72px;
+  --gut: 80px;
+  --hgap: 48px;
+  --hpadb: 64px;
+  --wrap: 1280px;
+  --measure: 62ch;
 
-  /* Výška mobilní lišty Zavolat | Napsat (počítá se s ní v paddingu body) */
-  --callbar-h: 3.75rem;
+  /* Rádius „soft“ */
+  --r-lg: 20px;
+  --r-md: 12px;
+  --r-sm: 8px;
+  --r-btn: 8px;
+  --btn-h: 48px;
+
+  /* Pohyb (motion.md + emil-design-eng): jedna křivka pro UI, jedna pro vstup */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-panel: 200ms;
+  --m-image: 600ms;
+  --m-image-out: 400ms;
+
+  /* Výška mobilní lišty Zavolat | Napsat (0 na desktopu) */
+  --bar: 0px;
+}
+
+/*
+ * Tmavá sekce „u výhně“: přepíše tokeny lokálně, takže komponenty uvnitř (text, linky, placeholdery,
+ * tlačítka) se přebarví samy. Patička a mobilní menu (.surface-inv) používají stejné hodnoty.
+ */
+.tma,
+.surface-inv {
+  --bg: #15110e; /* saze */
+  --surface: #211a15; /* okuj */
+  --ink: #efe4cf; /* kost */
+  --muted: #a99f91;
+  --accent-text: #f5a43a;
+  --line: color-mix(in oklab, #efe4cf 12%, #15110e);
+  --line-strong: color-mix(in oklab, #efe4cf 36%, #15110e);
+  background-color: var(--bg);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+.surface-inv {
+  --bg: #120e0c;
+  --surface: #1f1814;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --gut: 48px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --nav: 56px;
+    --padt: 96px;
+    --padb: 48px;
+    --gut: 24px;
+    --hgap: 40px;
+    --hpadb: 24px;
+    --bar: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --dur-heat: 0ms;
-    --dur-quick: 0ms;
+    --m-in: 0ms;
+    --m-out: 0ms;
+    --m-press: 0ms;
+    --m-panel: 0ms;
+    --m-image: 0ms;
+    --m-image-out: 0ms;
   }
 }

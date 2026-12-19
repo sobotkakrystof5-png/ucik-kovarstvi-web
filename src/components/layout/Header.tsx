@@ -1,8 +1,7 @@
 /**
- * Hlavička (web-project-brief.md §3, §4).
- * Desktop: wordmark, menu s rozbalovacími Výrobky, vpravo zvýrazněné Zavolat.
- * Mobil: wordmark a tlačítko Menu, které otevře celostránkový panel.
- * Zavolat je na mobilu ve spodní liště (MobilniLista).
+ * Hlavička: pevná, 72 px, neprůhledná, vlasová linka pod ní, stejná v každé hloubce scrollu
+ * (design-taste-frontend system.md, Nav). Vlevo název, uprostřed menu, vpravo jediné tlačítko.
+ * 640–1023 px: tlačítko Zavolat zůstává vedle Menu. Pod 640 px: Zavolat je ve spodní liště.
  */
 import { Akce } from '@/components/akce/Akce';
 import { kontakt } from '@/content/kontakt';
@@ -19,7 +18,7 @@ export function Header() {
         <HlavniNavigace />
         <div className={styles.call}>
           <Akce href={kontakt.telefon.href} velikost="mala" aria-label={`Zavolat ${kontakt.telefon.zobrazeni}`}>
-            Zavolat <span className={styles.phone}>{kontakt.telefon.zobrazeni}</span>
+            Zavolat {kontakt.telefon.zobrazeni}
           </Akce>
         </div>
         <MobilniMenu />

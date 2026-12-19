@@ -3,7 +3,7 @@
 > Aktuální stav. Přepisuje se, historie je v ostatních souborech.
 > Číst na začátku každé session (CLAUDE.md §0).
 
-**Naposledy aktualizováno:** 2026-10-06, session Claude Code (fáze 2, kroky 14–15)
+**Naposledy aktualizováno:** 2026-12-19, fotky ze starého webu klienta v `public/foto/realizace/` (lokální soubory zmenšené a bez EXIF/GPS, `images.remotePatterns` zůstává prázdné, CSP, hlavičky ani závislosti beze změny). Předtím téhož dne vzhled „Výheň na světle“ a `PrubehPostupu`, také bez bezpečnostních změn.
 
 ## Projekt
 
@@ -69,6 +69,7 @@ Doménu a DNS spravuje: **neznámo** (otevřená otázka). Klient používá e-m
 
 ## Otevřené body
 
+- [ ] Chrome hlásí v konzoli `Permissions-Policy: Unrecognized feature 'browsing-topics'` (zjištěno 2026-12-19). Neškodné, ale hlavička se dá při příští úpravě (jako celek, s ověřením na preview) zbavit `browsing-topics`.
 | Bod | Proč | Kdo | Kdy |
 |---|---|---|---|
 | Kontakt do `security.txt` | bez `Contact` je soubor neplatný | uživatel | před spuštěním |

@@ -9,8 +9,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { kontakt, mailtoHref } from '@/content/kontakt';
-import { hlavniMenu, vyrobkyHref } from '@/content/navigace';
-import { skupinaHref, skupiny } from '@/content/vyrobky';
+import { hlavniMenu } from '@/content/navigace';
 import styles from './MobilniMenu.module.css';
 
 export function MobilniMenu() {
@@ -42,7 +41,7 @@ export function MobilniMenu() {
 
       <dialog
         ref={dialogRef}
-        className={`${styles.dialog} surface-coal`}
+        className={`${styles.dialog} surface-inv`}
         aria-label="Menu"
         onClose={() => openerRef.current?.focus()}
       >
@@ -53,18 +52,6 @@ export function MobilniMenu() {
         </div>
 
         <nav aria-label="Hlavní menu" className={styles.nav}>
-          <Link href={vyrobkyHref} className={styles.big} aria-current={current(vyrobkyHref)}>
-            Výrobky
-          </Link>
-          <ul className={styles.groups}>
-            {skupiny.map((s) => (
-              <li key={s.slug}>
-                <Link href={skupinaHref(s)} className={styles.group} aria-current={current(skupinaHref(s))}>
-                  {s.nazev}
-                </Link>
-              </li>
-            ))}
-          </ul>
           <ul className={styles.main}>
             {hlavniMenu.map((p) => (
               <li key={p.href}>

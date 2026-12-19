@@ -1,0 +1,156 @@
+/*
+ * Sekce výrobků: 12 sloupců, nadpis a úvod skupiny vlevo (sloupce 1–4),
+ * boxy vpravo (sloupce 5–12) po dvou. Skupina s jediným boxem ho má přes celou
+ * pravou část (16:9). Sekce dělí 1px linka. Rovné hrany, žádné posuny.
+ */
+.sekce {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-5);
+  row-gap: var(--s-6);
+  padding-block: var(--s-8);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--nav);
+}
+
+.sekce:last-of-type {
+  padding-bottom: var(--s-9);
+}
+
+.hlava {
+  grid-column: 1 / span 4;
+  align-self: start;
+}
+
+.nadpis {
+  font-size: var(--t-h2);
+  letter-spacing: var(--display-tracking);
+}
+
+.text {
+  margin-top: var(--s-4);
+  max-width: 38ch;
+}
+
+/* Slovo kováře: odsazené levou vlasovou linkou, podpis menším písmem */
+.slovo {
+  margin: var(--s-6) 0 0;
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--accent-text);
+  max-width: 38ch;
+}
+
+.slovo blockquote {
+  margin: 0;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+
+.slovo figcaption {
+  margin-top: var(--s-2);
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.boxy {
+  grid-column: 5 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-7) var(--s-5);
+  list-style: none;
+  padding: 0;
+}
+
+.jeden {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.box {
+  position: relative;
+  display: grid;
+  align-content: start;
+}
+
+.foto {
+  cursor: zoom-in;
+}
+
+.nazev {
+  margin-top: var(--s-4);
+  font-size: var(--t-h3);
+  letter-spacing: -0.015em;
+}
+
+/* Tlačítko v názvu; jeho ::after pokrývá celou kartu, takže klik funguje kamkoli */
+.otevrit {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--m-out) var(--ease);
+}
+
+.otevrit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+}
+
+.otevrit:focus-visible {
+  outline: none;
+}
+
+.otevrit:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .box:hover .otevrit {
+    background-size: 100% 1px;
+    transition-duration: var(--m-in);
+  }
+}
+
+.kratce {
+  margin-top: var(--s-2);
+}
+
+.vyzva {
+  margin-top: var(--s-3);
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
+/* Tablet: nadpis nad boxy, boxy po dvou přes celou šířku */
+@media (max-width: 1023px) {
+  .hlava,
+  .boxy {
+    grid-column: 1 / -1;
+  }
+
+  .text {
+    max-width: 60ch;
+  }
+}
+
+@media (max-width: 639px) {
+  .sekce {
+    padding-block: var(--s-7);
+  }
+
+  .boxy {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-6);
+  }
+}

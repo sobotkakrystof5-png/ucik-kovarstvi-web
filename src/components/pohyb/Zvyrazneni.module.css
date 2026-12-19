@@ -1,0 +1,40 @@
+/* Věta v písmu nadpisů, velikost h2; bez JS a při omezeném pohybu celá v inkoustu */
+.text {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--t-h2);
+  line-height: 1.16;
+  letter-spacing: var(--display-tracking);
+  max-width: 24ch;
+  text-wrap: pretty;
+}
+
+.strong {
+  font-weight: inherit;
+}
+
+.zive .w {
+  /* Poloviční inkoust na ploše --surface: zhruba 4:1, čitelné i v klidu */
+  color: color-mix(in oklab, var(--ink) 50%, var(--surface));
+  transition: color 160ms ease;
+}
+
+.zive .w.on {
+  color: var(--ink);
+}
+
+/* Klíčové slovo zůstává v barvě textu (pravidlo 01: žádná jiná barva části nadpisu), žár nese jen podtržení */
+.zive .w.on.akcent {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zive .w {
+    color: var(--ink);
+    transition: none;
+  }
+}

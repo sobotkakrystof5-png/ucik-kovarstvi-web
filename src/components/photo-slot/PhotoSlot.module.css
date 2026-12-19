@@ -1,18 +1,31 @@
+/*
+ * Rámeček fotky: pevný poměr stran, rádius --r-lg, obsah ořízne rámeček
+ * (zoom při najetí i vstup hera se dějí uvnitř).
+ * Placeholder: plocha popela s vlasovým rámečkem. V tmavé sekci (.tma, .surface-inv) ho zespodu
+ * slabě osvětluje žár. Skutečná fotka záři i rámeček překryje.
+ */
 .slot {
   position: relative;
-  width: 100%;
-  aspect-ratio: var(--slot-ratio-mobile);
+  aspect-ratio: var(--slot-ratio);
   overflow: hidden;
-  background: var(--paper-shade);
-  /* Jemný tenký obrys, odsazený dovnitř jako paspartá */
-  outline: 1px solid var(--rule);
-  outline-offset: -0.6rem;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
-@media (min-width: 48rem) {
+@media (max-width: 639px) {
   .slot {
-    aspect-ratio: var(--slot-ratio);
+    aspect-ratio: var(--slot-ratio-mobile);
   }
+}
+
+:global(.tma) .slot,
+.dark {
+  background:
+    radial-gradient(90% 55% at 50% 112%, color-mix(in oklab, var(--zar-tmava) 45%, transparent), transparent 72%),
+    var(--surface);
+  color: var(--inv-ink);
 }
 
 .img {
@@ -25,44 +38,45 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: var(--space-3);
-  padding: var(--space-6);
+  gap: var(--s-2);
+  padding: var(--s-6);
   text-align: center;
-  color: var(--iron);
-}
-
-.mark {
-  width: 3.25rem;
-  opacity: 0.55;
 }
 
 .label {
-  max-width: 26ch;
-  font-size: var(--text-sm);
-  line-height: 1.4;
+  max-width: 30ch;
+  font-size: var(--t-small);
+  line-height: 1.45;
+  opacity: 0.86;
 }
 
 .kind {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-weight: 500;
 }
 
-/* ID slotu, aby šlo fotky přiřadit podle seznamu. Drobně do rohu. */
 .id {
   position: absolute;
-  left: 1rem;
-  top: 0.85rem;
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
+  left: var(--s-4);
+  top: var(--s-3);
+  font-size: var(--t-label);
   font-variant-numeric: tabular-nums;
+  opacity: 0.7;
 }
 
-/* Na tmavé ploše (hero, dílna) */
-.dark {
-  background: color-mix(in srgb, var(--paper) 7%, var(--coal));
-  outline-color: var(--rule-dark);
+/* Fotka v odkazu nebo tlačítku galerie: zvětší se o 2 % uvnitř rámečku, rámeček neroste (motion.md) */
+.img,
+.inner {
+  transition: transform var(--m-image-out) var(--ease);
 }
 
-.dark .inner {
-  color: var(--paper-dim);
+@media (hover: hover) and (pointer: fine) {
+  :global(a):hover > .slot .img,
+  :global(a):hover > .slot .inner,
+  :global(a):hover .slot .img,
+  :global(a):hover .slot .inner,
+  :global(button):hover .slot .img,
+  :global(button):hover .slot .inner {
+    transform: scale(1.02);
+    transition-duration: var(--m-image);
+  }
 }
