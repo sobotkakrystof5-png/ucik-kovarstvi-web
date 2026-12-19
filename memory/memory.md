@@ -56,6 +56,7 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 
 ## Otevřené otázky
 
+- **Veřejná produkce `ucik-kovarstvi-web.vercel.app`** (zjištěno 2026-12-19): druhý Vercel projekt napojený na GitHub nasazuje `main` do produkce bez ochrany a bez noindex. Zapnout Vercel Authentication / odpojit Git / smazat projekt? Do rozhodnutí nesloučit PR #3.
 Čeká na uživatele nebo klienta. Po zodpovězení smazat a odpověď přesunout do Rozhodnutí/changelogu.
 
 - **Rozhovor s panem Učíkem** podle `podklady/rozhovor-a-foceni.md` (34 otázek + focení). Bez odpovědí nejde texty webu dotáhnout na úroveň vzoru kovarstvi-noha.cz, ta stojí na faktech z dílny.
@@ -100,6 +101,11 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Obraz skládačky na O mně je zatím fotka dílny** (`omne.skladacka`), ne portrét. Po focení se vymění za portrét pana Učíka na výšku (deska 2:3, ořez na střed) a upraví se `sirka`/`vyska`. Pak zvážit, jestli portrét nahoře na stránce nezdvojuje obraz skládačky.
 
 ## Changelog
+
+### 2026-12-19 — Zjištění: veřejná produkce v druhém Vercel projektu, PR #3 nesloučen
+- **Co:** PR #3 (`redesign` → `main`) otevřen, CI zelené, **nesloučen**. Vedle projektu `kovarstvi-ucik` (ruční `vercel deploy`, jen preview) existuje projekt `sobotkakrystof5-pngs-projects/ucik-kovarstvi-web` (založen 2026-10-13, napojený na GitHub): každý push dělá preview, každé sloučení do `main` **produkční deploy**. Poslední produkce z merge PR #2 (2026-12-19). https://ucik-kovarstvi-web.vercel.app vrací 200 **bez přihlášení a bez `x-robots-tag: noindex`**, robots.txt `Allow: /`, canonical `https://kovarstviucik.cz`. Web ve fázi návrhu (placeholdery, `[DOPLNÍ KLIENT]`) je tedy veřejně dostupný a indexovatelný; tvrzení „produkční deploy žádný“ v paměti neplatilo.
+- **Proč nesloučeno:** sloučení by okamžitě publikovalo novou verzi na veřejnou adresu. Rozhodne uživatel (ochrana/odpojení projektu, nebo vědomě sloučit).
+- **Neověřeno:** zda je adresa už v indexu Google, kdo projekt založil.
 
 ### 2026-12-19 — main sloučen do redesign (Next.js 16.5.3), nové preview
 - **Co:** `origin/main` (PR #2, `next` 16.5.3, `eslint-config-next` ^16.5.3) sloučen do `redesign` (merge b905385, bez konfliktů, jen package.json a lock), `npm install`, push. Preview z čistého worktree: https://kovarstvi-ucik-al4d8bda8-sobotkakrystof5-pngs-projects.vercel.app. Větev `redesign` je 11 commitů před `main`, nic z ní od PR #1 v `main` není.
