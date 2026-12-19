@@ -49,6 +49,7 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 - **2026-12-19** — Ruční nákresy kroků se přesouvají do sekce Jak pracuji na Úvodu (u textu kroku, na mobilu vedle fotky z dílny). Rozhodl uživatel.
 - **2026-12-19** — **Web se staví na osobě pana Učíka**, ne na řemesle obecně: jeho tvář a jméno na první obrazovce, jeho příběh, hlas v první osobě, on „provází“ zákazníka webem. Struktura rout, stack ani design systém se nemění. Příběh a fotky jen od klienta, nic se nedomýšlí. Rozhodl uživatel.
 
+- **2026-12-19** — **Delší texty výrobků v sekcích na `/vyrobky`**, ne v lightboxu a zatím ne na vlastních stránkách. Po fázi 0 se rozhodne, zda 2–3 nejhledanější skupiny dostanou zpět vlastní stránku. Texty vzniknou až z odpovědí klienta, do té doby se sekce nenafukují placeholdery. Rozhodl uživatel (souhlas s doporučením).
 - **2026-12-19** — **Copywriting podle kovarstvi-noha.cz** (klient označil za příkladný). Přebírá se metoda (řemeslný detail, odpovědi na otázky zákazníků, faktory ceny, postup, výzva s instrukcí, důvěra z faktů), ne věty ani reklamní povrch reference. Zakotveno ve skillu `copywriting-ucik`, brief §1 a DoD v `AGENTS.md`. Rozhodl uživatel.
 
 - **2026-12-19** — **3D skládačka příběhu na O mně** (CSS 3D, skládá se scrollováním). Vědomá výjimka z pravidla „pohyb jen ve třech prvcích“ (brief §2) a z `design-taste-frontend` (3D scény jen na tech webech). Bez nové knihovny kvůli rychlosti na mobilu, Three.js uživatel odmítl. Rozhodl uživatel.
@@ -58,7 +59,6 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 Čeká na uživatele nebo klienta. Po zodpovězení smazat a odpověď přesunout do Rozhodnutí/changelogu.
 
 - **Rozhovor s panem Učíkem** podle `podklady/rozhovor-a-foceni.md` (34 otázek + focení). Bez odpovědí nejde texty webu dotáhnout na úroveň vzoru kovarstvi-noha.cz, ta stojí na faktech z dílny.
-- **Kam s delšími texty výrobků** (rozhoduje uživatel): (a) delší text skupiny + časté dotazy přímo v sekcích na `/vyrobky`, struktura beze změny; (b) po fázi 0 vyčlenit 2–3 skupiny s největší hledaností zpět na vlastní stránky (cesta, kterou získává reference). Doporučení: teď (a), po keyword researchu případně (b). Text v lightboxu se pro SEO nepočítá.
 
 - **Reference zákazníků:** pan Učík dodá 3–5 skutečných referencí (slova zákazníka se souhlasem, jméno nebo iniciály, obec, zakázka). Bez nich sekce na Úvodu nemůže jít ven, ukazuje `[DOPLNÍ KLIENT]`.
 - **Schválí uživatel vzhled „Výheň na světle“** (větev `redesign`, 2026-12-19)? Před commitem a nasazením na preview. Kobaltová verze leží v `git stash`, po schválení ji jde zahodit.
@@ -101,6 +101,17 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 ## Changelog
 
+### 2026-12-19 — Odstraněny všechny eyebrows
+- **Co:** Smazány poslední štítky nad nadpisy: „Chyba 404“ na stránce 404 a „Dílek X z 5“ nad kapitolami 3D skládačky na O mně. Zrušena nepoužívaná globální třída `.stitek` a `.cislo` ve skládačce. Prop `stitek` v `HlavickaStranky` zůstává (slouží drobečkům, nad H1 se nezobrazuje).
+- **Proč:** pokyn uživatele „odstraň z webu veškeré eyebrows“. Web je nemá používat vůbec.
+- **Dopad:** pořadí kapitol skládačky už není napsané textem, ukazuje ho jen 3D scéna. Typecheck a lint prošly.
+- **Soubory:** `src/app/not-found.tsx`, `src/app/not-found.module.css`, `src/app/globals.css`, `src/components/skladacka/SkladackaPribehu.tsx`, `src/components/skladacka/SkladackaPribehu.module.css`, `web-project-brief.md` §3 (eyebrows mezi nepřebíranými prvky skillu), `AGENTS.md`
+
+### 2026-12-19 — Preview se 3D skládačkou
+- **Co:** Build prošel, nasazeno `vercel deploy` jako preview (ověřeno `vercel inspect`): https://kovarstvi-ucik-bofu7mxgi-sobotkakrystof5-pngs-projects.vercel.app, commit 92b6681. Review a audit bez nových nálezů (AUDIT-LOG).
+- **Neověřeno:** skládačka na skutečném telefonu a v Safari. Preview je za Vercel Authentication.
+- **Dopad:** izolované.
+
 ### 2026-12-19 — Preview s fotkami ze starého webu
 - Nasazen commit d76339d na preview https://kovarstvi-ucik-oq2xzs9qm-sobotkakrystof5-pngs-projects.vercel.app.
 - Hlavičky, routy, fotky, `tel:`/`mailto:` a „Chci podobné“ ověřeny přes `vercel curl`, zápis v `.claude/security/AUDIT-LOG.md`. Patch varianty B (hashe) nenasazen, čeká na rozhodnutí uživatele.
@@ -134,6 +145,11 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Soubory:** `podklady/logo/*`
 
 Nejnovější nahoře.
+
+### 2026-12-19 — PR #1 sloučen do main
+- **Co:** větev `redesign` (commity 5cffbee redesign + Výrobky na jedné stránce, dddd5d8 fotky a texty) pushnuta a sloučena do `main` přes PR #1 (merge commit dd18904). Větev `redesign` zůstává. Necommitnuté změny souběžné session (mj. `next.config.ts`) v PR nejsou.
+- **CI:** kontrola `dependencies` padá, ale ne kvůli PR (na `main` padá od 2026-11-30): `next` 16.3.8 má kritické zranitelnosti (mj. RCE v Image Optimization API, GHSA-2464-fhr4-w9xw), oprava v next 16.5.3. Před nasazením na produkci nutné povýšit. Vercel preview prošel.
+- **Neověřeno:** mobil v prohlížeči, Vercel preview vizuálně.
 
 ### 2026-12-19 — Preview s logem
 - **Co:** Produkční build prošel (17 stránek). Nasazeno `vercel deploy` (preview, ne produkce): https://kovarstvi-ucik-r1zjlsb8t-sobotkakrystof5-pngs-projects.vercel.app. Logo, favicona a OG obrázek už byly v commitu 8279b94. Necommitnuté poznámky jiné session k měření výkonu (STATE.md, memory.md, `varianta-b-hashe.patch`) zůstaly mimo commit, deploy z pracovní složky je ale obsahuje (jen dokumentace, na web nemá vliv).
@@ -172,6 +188,12 @@ Nejnovější nahoře.
 - **Proč:** na pokyn uživatele, web má zákazníka provázet hlasem a tváří pana Učíka. Kreslený průvodce ani avatar záměrně ne (šablonovitost, výkon).
 - **Dopad:** O mně, Výrobky, závěr všech stránek, lightbox. Rozhodnuto: `slovo` u realizací se bez textu nezobrazuje (jinak by `[DOPLNÍ KLIENT]` viselo u desítek fotek). Ověřeno: typecheck, lint, desktop v prohlížeči (O mně, závěr, Výrobky, postup), konzole bez chyb. Neověřeno: mobil v prohlížeči (okno nešlo zmenšit), build.
 - **Soubory:** `src/content/{omne,vyrobky,realizace,fotky-realizaci}.ts`, `src/app/o-mne/*`, `src/components/stranka/ZavolejteMi.*`, `src/components/vyrobky/NabidkaVyrobku.*`, `src/components/galerie/{Lightbox.tsx,Galerie.module.css}`, `podklady/rozhovor-a-foceni.md`
+
+### 2026-12-19 — Umístění delších textů výrobků
+- **Co:** Rozhodnuto: delší texty a časté dotazy skupin patří do sekcí na `/vyrobky`, vlastní stránky až případně po fázi 0. Zapsáno do brief §4 a skillu `copywriting-ucik`, otevřená otázka smazána. Kód beze změny, texty čekají na odpovědi v `podklady/rozhovor-a-foceni.md`.
+- **Proč:** na pokyn uživatele.
+- **Dopad:** žádný na kód. Po fázi 0 se vrátit k otázce vlastních stránek pro nejhledanější skupiny.
+- **Soubory:** `web-project-brief.md`, `.claude/skills/copywriting-ucik/SKILL.md`, `memory/memory.md`
 
 ### 2026-12-19 — Copywriting podle vzoru kovarstvi-noha.cz
 - **Co:** Rozebrán celý web kovarstvi-noha.cz (úvod, 6 podstránek, 7 článků). Vznikl lokální skill `copywriting-ucik` (10 principů z reference, seznam zakázaného povrchu, hlas, postup, kostry podle typu textu, kontrolní seznam) a dotazník `podklady/rozhovor-a-foceni.md`, na který odkazoval `omne.ts`, ale chyběl. Skill zapsán do `AGENTS.md` §6 a DoD, vzor do brief §1. První běh na současné texty: bez nových faktů šlo uplatnit jen princip výzvy s instrukcí (závěr Úvodu, skupiny Brány a ploty, Mříže, Zábradlí). Audit ostatních textů: chybí řemeslné detaily, faktory ceny, časté dotazy a fakta pro O mně, všechno čeká na klienta.
@@ -215,7 +237,7 @@ Nejnovější nahoře.
 - **Neověřeno:** mobil v prohlížeči (headless Chrome neumí 390 px okno), podstránky vizuálně, `themeColor` (#15110e) nechán beze změny.
 - **Proč:** pokyn uživatele, chce do pozadí jemnou krémovost.
 - **Dopad:** jen barvy. Struktura, texty, SEO a CSP beze změny.
-- **Soubory:** `src/styles/tokens.css`, `src/app/globals.css`
+- **Soubory:** `src/styles/tokens.css`, `src/app/globals.css`, `web-project-brief.md` §2 (paleta, tmavé sekce, kontrasty), `CLAUDE.md` §4 (na pokyn uživatele „brief“)
 
 ### 2026-12-19 — „Výheň na světle“, nový Úvod s realizacemi, referencemi a průchodem postupem
 - **Co:** Tokeny přepnuty na světlý základ (vápno, popel, saze, `--accent-text`) a třídu `.tma`, která lokálně přepíše tokeny na tmavé (sdílí hodnoty se `.surface-inv`). Úvod přestavěn: hero s žárovou linkou, která se po načtení rozžhaví, a třemi fakty; 6 realizací hned pod herem (s názvem části galerie); nová sekce referencí (`src/content/reference.ts`, prázdná místa); „Jak pracuji“ jako tmavá sekce s novou komponentou `PrubehPostupu` (lepicí fotka kroku, lišta průběhu ve škále žáru, ztlumení neaktivních kroků, výzva k zavolání). Závěr `ZavolejteMi` tmavý se září na všech stránkách. Placeholdery mají záři jen v tmavých sekcích, hlavičky podstránek zase bez záře. `.vyhen` používá `overflow: clip` (s `hidden` nefungoval `position: sticky`). OG obrázek a `themeColor` světlé. Brief §2 a §4, `CLAUDE.md` §4, `AGENTS.md` aktualizovány.
