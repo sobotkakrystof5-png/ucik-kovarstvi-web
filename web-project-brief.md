@@ -98,26 +98,26 @@ Web je jednoduchý, lidský a klidný jako dobře udělaná dílna. Oheň se obj
 - Původní koncept (U se dvěma volutami, kovadlina, plamen, Cinzel) se nepoužije.
 - **Schváleno a nasazeno do kódu 2026-12-19:** hlavička `public/brand/logo-nazev.svg` (výška 30 px, vedle „umělecký kovář“), patička `public/brand/logo-svetle.svg`, favicona `src/app/icon.svg`, OG `public/og/og-vychozi.png`. Cesty a rozměry v `src/content/brand.ts`.
 
-> **Redesign 2026-12-19:** design systém „Světlo výhně“ (papír, uhel, měď, Fraunces, Source Sans 3, voluta) byl zrušen 2026-12-12. Paletu „Cobalt on sand“ zadavatel 2026-12-19 zamítl („modrá je příšerná“), tmavou „Výheň“ téhož dne taky („chci světlé, minimalistické pozadí“). Platí „Výheň na světle“ níže: světlý základ, žár jen jako akcent, tma jen v sekcích, kde dává smysl. Od „Světla výhně“ se liší tím, že plocha je neutrální šedobílá (ne krémová papír) a gradient je škála žáru oceli, ne ozdoba. Tokeny jsou v `src/styles/tokens.css`.
+> **Redesign 2026-12-19:** design systém „Světlo výhně“ (papír, uhel, měď, Fraunces, Source Sans 3, voluta) byl zrušen 2026-12-12. Paletu „Cobalt on sand“ zadavatel 2026-12-19 zamítl („modrá je příšerná“), tmavou „Výheň“ téhož dne taky („chci světlé, minimalistické pozadí“). Platí „Výheň na světle“ níže: světlý základ, žár jen jako akcent, tma jen v sekcích, kde dává smysl. Od „Světla výhně“ se liší tím, že gradient je škála žáru oceli, ne ozdoba, a že vedle krémové plochy není zlatá ani patkové písmo. Krémovou plochu (nebělené plátno) chtěl zadavatel 2026-12-19 místo původní neutrální šedobílé. Tokeny jsou v `src/styles/tokens.css`.
 
 ### Barvy (design tokeny), paleta „Výheň na světle“
 | Token | Hex | Použití |
 |---|---|---|
-| `--bg` | #EFEEEB | Vápno: hlavní plocha (neutrální, záměrně ne krémová) |
-| `--surface` | #E4E1DC | Popel: výplň fotek a placeholderů, plocha se vzorem podkov |
+| `--bg` | #F2E9D8 | Nebělené plátno: hlavní plocha (krémová, bez zlaté, pravidlo 06 `anti-ai-slop-web`) |
+| `--surface` | #E6DAC3 | Režné plátno: výplň fotek a placeholderů, plocha se vzorem podkov |
 | `--ink` | #1B1613 | Saze: text, linky |
 | `--muted` | #5D554E | Štítky, data, doplňky |
 | `--accent` | #E8662A | Oranžový žár: hlavní tlačítko (tmavé písmo), focus |
 | `--accent-hot` | #F08A3E | Hlavní tlačítko při najetí |
 | `--accent-text` | #B8411A | Žár jako barva textu na světlé ploše |
 
-**Tmavé sekce** (třída `.tma`, stejné hodnoty má `.surface-inv`): saze #15110E, okuj #211A15, text popel #E8E4DF. Použití: „Jak pracuji“ na Úvodu, závěr „Ozvěte se“ na každé stránce, patička, mobilní menu, lightbox.
+**Tmavé sekce** (třída `.tma`, stejné hodnoty má `.surface-inv`): saze #15110E, okuj #211A15, text kost #EFE4CF, doplňky #A99F91. Použití: „Jak pracuji“ na Úvodu, závěr „Ozvěte se“ na každé stránce, patička, mobilní menu, lightbox.
 
 **Škála žáru oceli** (`--zar-*`, gradient `--zar`): temně červená #5C1A0E → třešňová #A3251A → oranžová #E05A1F → žlutá #F5A43A → bílý žár #FFE2B0. Kovář podle barvy žhavení odhaduje teplotu, proto je to jediný gradient webu.
 
 - Gradient jen takto: **žárová linka** (pod H1 se po načtení rozžhaví, dělí sekce, horní hrana patičky, `.zar-linka`), **lišta průběhu** v „Jak pracuji“, **světlo výhně** jen v tmavých sekcích (`.vyhen`) a slabá záře u dna placeholderů v tmavých sekcích. Žádný gradient v textu, žádná záře při najetí, žádný mesh/blob. Výjimka z pravidla 03 `anti-ai-slop-web` na výslovné přání zadavatele, v kódu `slop-exception: 03`.
 - Přes celou stránku jemné zrno (tmavý šum 4,5 %).
-- Kontrast WCAG (změřeno 2026-12-19): světlé ink/bg 15,46:1 · ink/surface 13,75:1 · muted/bg 6,30:1 · tlačítko 5,44:1 · accent-text/bg 4,75:1; tmavé ink/bg 14,84:1 · muted/bg 6,86:1 · žlutá/bg 9,17:1. Třešňová na tmě jen 2,54:1, nikdy na text.
+- Kontrast WCAG (změřeno 2026-12-19): světlé ink/bg 14,88:1 · ink/surface 12,97:1 · muted/bg 6,06:1 · muted/surface 5,28:1 · tlačítko 5,44:1 · accent-text/bg 4,57:1 (na surface jen 3,99:1, tam nikdy text); tmavé ink/bg 14,90:1 · muted/bg 7,20:1 · žlutá/bg 9,17:1. Třešňová na tmě jen 2,54:1, nikdy na text.
 
 ### Typografie
 - Jedno písmo na celý web: **Albert Sans** (OFL, ověřeno), řezy 400 (nadpisy i text) a 500 (tlačítka, štítky). Hierarchie kontrastem velikostí, ne tučností.
