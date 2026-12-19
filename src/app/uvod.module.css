@@ -422,7 +422,25 @@
   max-width: 46ch;
 }
 
-.krokFoto {
+/* Ruční nákres u kroku; fotka z dílny je tu jen na mobilu (na desktopu je v panelu) */
+.krokObrazy {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem);
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+.krokObraz {
+  margin: 0;
+}
+
+.krokPopisek {
+  margin-top: var(--s-2);
+  font-size: var(--t-label);
+  color: var(--muted);
+}
+
+.krokDilna {
   display: none;
 }
 
@@ -457,9 +475,12 @@
     opacity: 1;
   }
 
-  .krokFoto {
+  .krokObrazy {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .krokDilna {
     display: block;
-    margin-top: var(--s-5);
   }
 }
 

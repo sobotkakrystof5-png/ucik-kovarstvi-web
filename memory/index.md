@@ -16,13 +16,14 @@ Detail je vždy v `memory/memory.md` → „Aktuální stav“.
 | `memory/memory.md` | Stav, rozhodnutí, otevřené otázky, záměrně nehotové, changelog | Po každé změně projektu, ve stejném kroku |
 | `memory/activity.log` | Surový trail změn souborů (zapisuje hook) | Nikdy ručně. Destiluje se do changelogu |
 | `memory/keywords.md` | Schválená klíčová slova: Stránka \| Hlavní slovo \| Vedlejší slova \| Hledanost \| Obtížnost \| Datum schválení (**vznikne ve fázi 0**) | Po každém schváleném slově ve fázi 0; po spuštění jen na pokyn uživatele (slugy se nemění) |
+| `podklady/rozhovor-a-foceni.md` | Otázky pro pana Učíka a jeho odpovědi: jediný zdroj nových faktů pro texty (skill `copywriting-ucik`) a seznam focení | Když klient odpoví; texty se pak přepíšou podle odpovědí |
 | `memory/faze-3.md` | Checklist fáze 3 (kroky 17–19) a stav SEO auditu před spuštěním | Při plnění kroků 17–19, odškrtávat s datem |
 | `CLAUDE.md` | Chování, tón, povinný postup, řešení konfliktů | Zřídka, na výslovné rozhodnutí uživatele |
 | `AGENTS.md` | Technická fakta: stack, struktura, konvence, skilly, bezpečnostní pravidla, DoD | Při změně stacku, struktury, příkazů, konvencí nebo skillů |
 | `web-project-brief.md` | Úplné zadání: design, mapa rout, obsah stránek, SEO, bezpečnost, fakta o klientovi | Když klient/uživatel dodá nové vstupy nebo změní zadání |
 | `.claude/security/*` | Bezpečnostní paměť: STATE, DECISIONS, CSP-LOG, AUDIT-LOG, `security-check.sh` | Při každé bezpečnostní změně, podle skillu `web-security-memory` |
 | `.claude/settings.json` | Hook, který plní `activity.log` | Jen na výslovný pokyn uživatele |
-| `.claude/skills/` | 14 lokálních skillů, přehled v `AGENTS.md` §6 | Při přidání/odebrání skillu (zapsat i do `AGENTS.md`) |
+| `.claude/skills/` | 17 lokálních skillů, přehled v `AGENTS.md` §6 | Při přidání/odebrání skillu (zapsat i do `AGENTS.md`) |
 
 ## 3. Přednost při konfliktu dokumentů
 
@@ -56,12 +57,14 @@ UCIK - web /                 (pozor: mezera na konci názvu složky)
 │   ├── keywords.md          klíčová slova (vznikne ve fázi 0)
 │   ├── faze-3.md            checklist po spuštění
 │   └── activity.log         surový log (hook)
+├── podklady/
+│   └── rozhovor-a-foceni.md otázky pro pana Učíka (fakta pro texty, focení)
 ├── src/, public/, next.config.ts, package.json   Next.js projekt (detail: AGENTS.md §3)
 ├── .github/workflows/       security.yml
 └── .claude/
     ├── settings.json        PostToolUse hook → memory/activity.log
     ├── security/            bezpečnostní paměť
-    └── skills/              14 lokálních skillů
+    └── skills/              17 lokálních skillů
 ```
 
 ## 6. Rychlý start session

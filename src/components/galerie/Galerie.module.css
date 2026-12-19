@@ -161,6 +161,14 @@
   color: var(--inv-ink);
 }
 
+/* Věta kováře k zakázce: na vlastním řádku pod názvem */
+.lbSlovo {
+  flex-basis: 100%;
+  max-width: 62ch;
+  font-size: var(--t-body);
+  color: var(--inv-ink);
+}
+
 .arrows {
   display: flex;
   gap: var(--s-3);

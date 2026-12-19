@@ -3,7 +3,7 @@
 > Aktuální stav. Přepisuje se, historie je v ostatních souborech.
 > Číst na začátku každé session (CLAUDE.md §0).
 
-**Naposledy aktualizováno:** 2026-12-19, vzhled „Výheň na světle“ a nová klientská komponenta `PrubehPostupu` na větvi `redesign` (bez bezpečnostních změn: CSP, hlavičky a závislosti beze změny; komponenta je v bundlu Next.js, žádný inline skript, žádný nový hostname; zrno je SVG v data URI, `img-src data:` už povolené)
+**Naposledy aktualizováno:** 2026-12-19, fotky ze starého webu klienta v `public/foto/realizace/` (lokální soubory zmenšené a bez EXIF/GPS, `images.remotePatterns` zůstává prázdné, CSP, hlavičky ani závislosti beze změny). Předtím téhož dne vzhled „Výheň na světle“ a `PrubehPostupu`, také bez bezpečnostních změn.
 
 ## Projekt
 

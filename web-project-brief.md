@@ -36,7 +36,7 @@ Když si nejsi jistý, jestli prvek nepůsobí šablonovitě, zeptej se nebo nav
 
 **Klient:** Jiří Učík, Kovářství Jiří Učík (na webu též „UMĚLECKÉ KOVÁŘSTVÍ Jiří Učík“)
 **Obor:** zakázkové a umělecké kovářství, užitkové i dekorativní výrobky do interiéru i exteriéru
-**Na trhu od:** 1993 podle katalogu dodavatelů. **NEOVĚŘENO**, do potvrzení klientem tento rok na webu nepoužívej (viz sekce 11).
+**Na trhu od:** 1993 podle katalogu dodavatelů a podle stránky „O kovářství Učík“ na stávajícím webu klienta („působí na trhu kovařiny již od roku 1993“, ověřeno 2026-12-19). Do výslovného potvrzení tento rok na webu nepoužívej (viz sekce 11).
 **Adresa dílny:** Litoměřická 3, 411 41 Žitenice (u Litoměřic, Ústecký kraj)
 **IČO:** 11454571 (fyzická osoba podnikající dle živnostenského zákona)
 **Datová schránka:** a64xvi9
@@ -57,9 +57,27 @@ Když si nejsi jistý, jestli prvek nepůsobí šablonovitě, zeptej se nebo nav
 - Pojmenované vzory výrobků ze stávající galerie: Civitas, Ancient, Decent, Fort, Luční zvonce, Ornament, Stébla, Villa, Renesance, Bodce, Český lev. Další ukázky: domovní kovaný zvoneček „Drak“, plastika „strom“, kostelní kříž, klepadlo s nákresem.
 - Oblast působnosti: Litoměřice, Roudnice nad Labem, Praha, Ústí nad Labem, Štětí, Louny, Mělník, Lovosice, Úštěk, Budyně nad Ohří, Libochovice, Most, Bílina, Česká Lípa, Terezín, Teplice.
 
+**Další fakta ze stávajícího webu klienta** (kovarstviucik.cz, stránky Naše služby, O kovářství a úvody galerií, převzato 2026-12-19 na pokyn uživatele; na novém webu použitá v `src/content/vyrobky.ts`, `postup.ts`, `uvod.ts`):
+
+- Zaměření a vytvoření návrhu je zdarma. Ceny jsou smluvní, odvíjejí se od množství a náročnosti práce, spotřebovaného materiálu a dopravy. Před zakázkou se společně podívají na představu zákazníka. Raritní výrobek lze společně nakreslit a popsat.
+- Povrchová úprava žárovým i galvanickým zinkem, barva podle vzorníku. Montáž a doprava zajištěna. Na provedenou práci záruka kvality (délku klient neuvádí).
+- Návrh interiérových řešení pro restaurace, hotely apod. ve spolupráci s architektem. Dobové vybavení hospod, hradů, zámků i domácností.
+- Opravy, rekonstrukce a restaurování starých kovaných prvků: kovové prvky kostelů, historické meče, ručičky veřejných historických hodin. Doložené fotkami: restaurovaný meč z katovny v Litoměřicích, kříž na kostele v Litoměřicích, hodinové ručičky v Lovosicích.
+- Brány: i kované prvky k vjezdům (stylové ukazatele), motivy včetně kovaných symbolů a dekorací, dobový vzhled.
+- Mříže na okna, na dveře, do interiéru, k vnitřním vchodům a brankám. Dveře: dvířka od kamen a kamenných pecí, stylizované železné dveře (vstup do hradu, zámku, vily), výroba a renovace okenních rámů, mříží a parapetů.
+- Kliky na míru, ve stejném stylu i panty a zašupovací (zasouvací) zámky; klepadla, madla, panty.
+- Zábradlí pro domovní schodiště, vchod a vchodové schodiště, balkon, jiné hrazení.
+- Krby: dýmníky, odtahy a odvod kouře, digestoře, kryté krby, pícky a pece, dvířka, okování, mřížování před rošty. Krbové nářadí: lopatka, košťátko (smetáček), pohrabáč, stojan, koš na dřevo, motiv draka.
+- Nábytek se navrhuje od vhodného motivu pro danou místnost. Interiér: věšáky, svícny jedno- i víceramenné, nástěnné, na motiv nebo filmovou předlohu, popelníky, lampičky, plastiky, stojany na víno, rámy zrcadel a obrazů (i podle filmových motivů).
+- Zahrada a exteriér: držáky na pochodně a louče, zahradní stolky a židle, lavičky, odpočívadla, doplňky k zahradnímu nábytku, terasám, můstkům a plotům, kování na studny, venkovní dekorace a plastiky.
+- Ostatní: poštovní schránky, domovní jmenovky, zvonce a zvonečky, stojan na noty / jídelní lístek, kované hračky pro děti, podkovy, okování nábytku, kancelářské doplňky, kované květiny.
+- Další názvy vzorů z názvů souborů galerie: Keř, Otepy, Špice, Větve, Oblouk, Elipsy.
+
 **Cíl webu:** ukázat práci, vzbudit důvěru v člověka a přivést poptávky telefonem a e-mailem. Web **nemá poptávkový formulář** (rozhodnutí klienta). Každá stránka musí vést k jedné akci: zavolat nebo napsat.
 
 **Tón:** lidský, osobní, přirozený. Mluví sám kovář v první osobě („vykovu“, „přijedu namontovat“), zákazníka oslovuje „Vy“. Krátké věty, žádná firemní fráze. Například „Vykovu Vám bránu, která vydrží generace“, ne „Nabízíme komplexní služby v oblasti kovovýroby“.
+
+**Vzor copywritingu (klient, 2026-12-19):** texty webu kovarstvi-noha.cz. Přebírá se metoda, ne věty: konkrétní řemeslný detail místo přívlastku, odpovědi na skutečné otázky zákazníků, z čeho se skládá cena, postup krok za krokem, výzva s instrukcí, co poslat, důvěra z ověřitelných faktů. Reklamní fráze, refrén klíčového slova a emoji z reference se nepřebírají. Postup a kontrolní seznam: skill `copywriting-ucik`. Fakta pro texty se sbírají v `podklady/rozhovor-a-foceni.md`.
 
 **Pravidla pro české texty** (podle skillu humanize-text-cs; pokud ho máš lokálně, použij ho na každý text před dokončením stránky):
 - Žádné dlouhé ani krátké pomlčky jako spojka uprostřed věty. Použij čárku, tečku nebo spojku.
@@ -171,7 +189,7 @@ Pořadí upraveno 2026-12-19 na pokyn zadavatele: realizace a reference hned nah
 2. **Vybrané realizace:** 6 fotek s názvem a částí galerie, odkaz na `/realizace`.
 3. **Co říkají zákazníci:** tři reference. **Jen skutečné**, se souhlasem zákazníka (slova, jméno nebo iniciály, obec, zakázka). Do dodání viditelné `[DOPLNÍ KLIENT]`, data v `src/content/reference.ts`. Bez hvězdiček.
 4. **Co vykovu:** tři fotodlaždice (Brány a ploty, Mříže a zábradlí, Nábytek a interiér) s odkazy na skupiny, ostatní skupiny jako odkazy v úvodu sekce.
-5. **Jak pracuji:** tmavá sekce, průchod pěti kroky (nápad, návrh a nákres, kování, povrchová úprava, doprava a montáž) s fotkou ke každému kroku a výzvou k zavolání na konci.
+5. **Jak pracuji:** tmavá sekce, průchod pěti kroky (nápad, návrh a nákres, kování, povrchová úprava, doprava a montáž) s ručním nákresem a fotkou z dílny ke každému kroku a výzvou k zavolání na konci.
 6. **O kováři:** portrét u výhně, krátký osobní text v první osobě a podpis. Odkaz na `/o-mne`.
 7. **Kde pracuji:** SVG mapa ČR po krajích, dílna v Žitenicích, rozbalovací seznam krajů s městy; rozbalený kraj se na mapě rozsvítí. (Změna 2026-10-13.)
 8. **Ozvěte se:** tmavý pás, velké telefonní číslo a e-mail, věta „Pošlete mi fotku místa nebo nákres a domluvíme se“. Žádný formulář.
@@ -250,7 +268,7 @@ Počty a umístění:
 | Úvod: úvodní scéna | 1 | Výheň nebo rozžhavené železo na kovadlině, tmavé teplé světlo | 16:9 (mobil 4:5) |
 | Úvod: Co vykovu | 3 | Brána a plot; mříž nebo zábradlí; interiérový výrobek | 4:5, 1:1, 3:2 |
 | Úvod: Vybrané realizace | 6 | Hotové realizace z různých skupin | 3:2 |
-| Úvod: Jak pracuji | 5 | Nápad, nákres, kování, povrchová úprava, montáž | 1:1 |
+| Úvod: Jak pracuji | 10 | Ke každému z 5 kroků (nápad, nákres, kování, povrchová úprava, montáž) ruční nákres a fotka z dílny | 1:1 |
 | Úvod: O kováři | 2 | Portrét u výhně; detail rukou s kladivem | 4:5, 3:2 |
 | Úvod: Ozvěte se | 1 | Detail kovaného prvku (volitelné) | 4:5 |
 | Stránka skupiny (6×) | 1 + 6 | Úvodní fotka; výběr realizací | 21:9; 3:2 |

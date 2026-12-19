@@ -91,7 +91,7 @@ Závazný postup krok po kroku je v brief §12, tady jen přehled fází. Po ka�
 | 2, ověření a spuštění (14–16) | Review kódu, preview, audit, přesměrování, přepnutí domény | `web-security-review`, `web-security-audit` | produkce, záznam v `AUDIT-LOG.md` |
 | 3, po spuštění (17–19) | Search Console, Bing, GBP, Firmy.cz, HSTS preload, měsíční audit, doplňování fotek a textů | `seo-new-site-audit`, `web-security-audit` | — |
 
-## 6. Lokální skilly (16) a kdy je použít
+## 6. Lokální skilly (17) a kdy je použít
 
 Když je v rozporu skill a zadání, platí zadání (`CLAUDE.md` §6).
 
@@ -100,6 +100,7 @@ Když je v rozporu skill a zadání, platí zadání (`CLAUDE.md` §6).
 | `web-project-brief` | Úprava `web-project-brief.md`. Změnu struktury propsat do všech dotčených míst (brief, `AGENTS.md`, `CLAUDE.md` §4). | Needitovat přes šablony, jen cílené úpravy. |
 | `project-memory-system` | Údržba nebo rozšíření `memory/`. | — |
 | `craftsman-site-layout` | Rozvržení stránek a opakujících se komponent. Bere se jen struktura a rytmus. | **Nepřebírat:** formuláře (web nemá formulář), ceník, pás statistik/počítadel (zakázaná vymyšlená čísla), (menu bez rozbalování skill i brief od 2026-12-19 shodně chtějí). Ani barvy, texty a fotky šablony. |
+| `copywriting-ucik` (přidán 2026-12-19) | Každý text webu: psaní, přepis, kontrola, výzvy, meta. Metoda podle kovarstvi-noha.cz, kterou klient označil za vzor. Pořadí: karta faktů → kostra → psaní → kontrola → `humanize-text-cs`. | Z reference jen metoda, žádná převzatá věta. Tvrzení o práci pana Učíka jen z brief §1 nebo z odpovědí v `podklady/rozhovor-a-foceni.md`, jinak `[DOPLNÍ KLIENT]`. |
 | `humanize-text-cs` | Každý český text před dokončením stránky. | — |
 | `seo-ai-risk-guard` | Po inicializaci a na konci každé nové stránky/routy. | — |
 | `seo-complete-optimization` | Jakýkoli SEO úkol: texty, meta, schema, lokální SEO. | — |
@@ -148,7 +149,7 @@ Když je v rozporu skill a zadání, platí zadání (`CLAUDE.md` §6).
 - Přístupnost: kontrast WCAG AA u každé kombinace tokenů, klávesnice (menu, dropdown Výrobky, lightbox), viditelný focus, `prefers-reduced-motion`.
 - SEO podle brief §8: title, description, canonical, OG, jeden H1, JSON-LD `LocalBusiness` + `BreadcrumbList`, `sitemap.ts`, `robots.ts`, přesměrování 301. Slug, title, H1 a meta odpovídají `memory/keywords.md`.
 - Stránka prošla `seo-ai-risk-guard`.
-- Texty prošly `humanize-text-cs`. Žádný vymyšlený fakt, chybějící obsah je `[DOPLNÍ KLIENT: ...]` nebo `PhotoSlot`.
+- Texty prošly `copywriting-ucik` (kontrolní seznam §6) a `humanize-text-cs`. Žádný vymyšlený fakt, chybějící obsah je `[DOPLNÍ KLIENT: ...]` nebo `PhotoSlot`.
 - Kontrola „vypadá to jako šablona?“ podle brief §0.
 - Hlavičky ověřené na preview URL, výsledek `web-security-audit` v `AUDIT-LOG.md`.
 - Změna zapsaná v `memory/memory.md`.

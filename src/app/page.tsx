@@ -6,7 +6,8 @@
  *   3 Reference zákazníků (zatím [DOPLNÍ KLIENT], nevymýšlí se)
  *   4 Co vykovu: tři skupiny s fotkou
  *   5 Jak pracuji: tmavá sekce u výhně, průchod pěti kroky při scrollu (PrubehPostupu),
- *     fotka kroku se mění, žárová lišta se plní, jak „železo“ prochází postupem
+ *     fotka kroku se mění, žárová lišta se plní, jak „železo“ prochází postupem;
+ *     u každého kroku ruční nákres (samostatná stránka Jak pracuji zrušena 2026-12-19)
  *   6 Kovář: plocha se vzorem podkov, moment „word-highlight“, portrét
  *   7 Kde pracuji: mapa krajů a seznam měst
  *   8 Závěr (tmavý, se září výhně) a patička
@@ -285,16 +286,31 @@ export default function UvodPage() {
                       <em className="todo-klient">[DOPLNÍ KLIENT: {k.doplni}]</em>
                     </p>
                   )}
-                  {/* Na mobilu je fotka u kroku, lepicí panel tam není */}
-                  <div className={styles.krokFoto}>
-                    <PhotoSlot
-                      id={`uvod-postup-0${k.cislo}-m`}
-                      popis={k.dilna.popis}
-                      alt={k.dilna.alt}
-                      src={k.dilna.src}
-                      pomer="4:3"
-                      sizes="100vw"
-                    />
+                  {/* Ruční nákres pana Učíka (brief §0). Na desktopu je fotka z dílny
+                      vlevo v lepicím panelu, na mobilu (bez panelu) leží vedle nákresu. */}
+                  <div className={styles.krokObrazy}>
+                    <figure className={styles.krokObraz}>
+                      <PhotoSlot
+                        id={`uvod-postup-nakres-0${k.cislo}`}
+                        popis={k.nakres.popis}
+                        alt={k.nakres.alt}
+                        src={k.nakres.src}
+                        pomer="1:1"
+                        sizes="(min-width: 1024px) 240px, 50vw"
+                      />
+                      <figcaption className={styles.krokPopisek}>Ruční nákres</figcaption>
+                    </figure>
+                    <figure className={`${styles.krokObraz} ${styles.krokDilna}`}>
+                      <PhotoSlot
+                        id={`uvod-postup-0${k.cislo}-m`}
+                        popis={k.dilna.popis}
+                        alt={k.dilna.alt}
+                        src={k.dilna.src}
+                        pomer="1:1"
+                        sizes="50vw"
+                      />
+                      <figcaption className={styles.krokPopisek}>V dílně</figcaption>
+                    </figure>
                   </div>
                 </li>
               ))}

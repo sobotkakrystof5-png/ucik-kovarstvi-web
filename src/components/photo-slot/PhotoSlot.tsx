@@ -10,7 +10,7 @@
 import Image from 'next/image';
 import styles from './PhotoSlot.module.css';
 
-export type Pomer = '3:2' | '4:3' | '4:5' | '1:1' | '16:9' | '21:9';
+export type Pomer = '3:2' | '4:3' | '3:4' | '4:5' | '1:1' | '16:9' | '21:9';
 
 export type PhotoSlotProps = {
   /** ID podle vzoru `stranka-sekce-01`, např. `uvod-hero-01`. */

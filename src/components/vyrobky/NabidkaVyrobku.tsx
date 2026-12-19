@@ -31,6 +31,19 @@ export function NabidkaVyrobku({ sekce }: { sekce: SekceVyrobku[] }) {
                 {p}
               </p>
             ))}
+            {/* Slovo kováře: jeho vlastní věta k sekci, podepsaná (osobní směr webu) */}
+            <figure className={styles.slovo}>
+              <blockquote>
+                {s.slovo.text ? (
+                  <p>„{s.slovo.text}“</p>
+                ) : (
+                  <p>
+                    <em className="todo-klient">[DOPLNÍ KLIENT: {s.slovo.doplni}]</em>
+                  </p>
+                )}
+              </blockquote>
+              <figcaption>Jiří Učík</figcaption>
+            </figure>
           </div>
 
           <ul className={`${styles.boxy} ${s.boxy.length === 1 ? styles.jeden : ''}`}>

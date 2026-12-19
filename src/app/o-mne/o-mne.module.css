@@ -1,42 +1,53 @@
-/* O mně: portrét na levé lince, příběh od dělicí linky (sloupec 7); dílna obráceně. */
+/*
+ * O mně jako příběh: portrét na levé lince, pak kapitoly. Text začíná na levé
+ * lince (sloupce 1–5), fotka od dělicí linky (sloupec 7); každá druhá kapitola
+ * obráceně, ať stránka čte jako listování, ne jako šablona.
+ */
+.portret {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-5);
+  padding-bottom: var(--s-9);
+}
 
-.story,
-.dilna {
+.portret > * {
+  grid-column: 1 / span 5;
+}
+
+.kapitola {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--s-5);
   row-gap: var(--s-6);
-}
-
-.story {
-  padding-bottom: var(--s-9);
-}
-
-.portrait {
-  grid-column: 1 / span 5;
+  align-items: end;
+  padding-block: var(--s-9);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--nav);
 }
 
 .text {
-  grid-column: 7 / span 6;
-  align-self: end;
+  grid-column: 1 / span 5;
+  grid-row: 1;
+}
+
+.text > p {
+  margin-top: var(--s-4);
+  max-width: 46ch;
   font-size: var(--t-lead);
   line-height: 1.55;
 }
 
-.dilna {
-  padding-block: var(--s-9);
-  border-top: 1px solid var(--line);
-  align-items: end;
-}
-
-.dilnaText {
-  grid-column: 1 / span 5;
-  grid-row: 1;
-}
-
-.dilnaPhoto {
+.foto {
   grid-column: 7 / span 6;
   grid-row: 1;
+}
+
+.obracene .text {
+  grid-column: 8 / span 5;
+}
+
+.obracene .foto {
+  grid-column: 1 / span 6;
 }
 
 .details {
@@ -45,7 +56,8 @@
   column-gap: var(--s-5);
   row-gap: var(--s-5);
   list-style: none;
-  padding: 0 0 var(--s-9);
+  padding: var(--s-9) 0;
+  border-top: 1px solid var(--line);
 }
 
 .details li {
@@ -53,10 +65,11 @@
 }
 
 @media (max-width: 1023px) {
-  .portrait,
+  .portret > *,
   .text,
-  .dilnaText,
-  .dilnaPhoto {
+  .foto,
+  .obracene .text,
+  .obracene .foto {
     grid-column: 1 / -1;
     grid-row: auto;
   }
@@ -71,12 +84,12 @@
 }
 
 @media (max-width: 639px) {
-  .story,
-  .details {
+  .portret {
     padding-bottom: var(--s-8);
   }
 
-  .dilna {
+  .kapitola,
+  .details {
     padding-block: var(--s-8);
   }
 

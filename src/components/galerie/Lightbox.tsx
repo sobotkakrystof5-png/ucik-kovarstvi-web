@@ -24,9 +24,11 @@ export type GalerieFoto = {
   pomer: Pomer;
   /** Absolutní odkaz na fotku do těla e-mailu „Chci podobné“. */
   odkaz: string;
+  /** Věta pana Učíka k zakázce, jen když ji dodal. */
+  slovo?: string;
 };
 
-const POMER_CISLO: Record<Pomer, number> = { '3:2': 1.5, '4:3': 4 / 3, '4:5': 0.8, '1:1': 1, '16:9': 16 / 9, '21:9': 21 / 9 };
+const POMER_CISLO: Record<Pomer, number> = { '3:2': 1.5, '4:3': 4 / 3, '3:4': 3 / 4, '4:5': 0.8, '1:1': 1, '16:9': 16 / 9, '21:9': 21 / 9 };
 
 /** Stav lightboxu: ref na dialog, aktuální fotka a otevření od konkrétního prvku. */
 export function useLightbox() {
@@ -125,6 +127,11 @@ export function Lightbox({ lb, fotky }: Props) {
             <figcaption className={styles.lbCaption}>
               <span className={styles.lbTitle}>{aktualni.popisek}</span>
               {aktualni.vzor && <span className="muted">Vzor {aktualni.vzor}</span>}
+              {aktualni.slovo && (
+                <span className={styles.lbSlovo}>
+                  „{aktualni.slovo}“ <span className="muted">Jiří Učík</span>
+                </span>
+              )}
             </figcaption>
           </figure>
 

@@ -17,6 +17,39 @@
   grid-column: 1 / span 5;
 }
 
+/* Malý portrét nad nadpisem, jméno vedle: podpis člověka, ne loga */
+.kovar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin: 0 0 var(--s-6);
+}
+
+.portret {
+  flex: none;
+  width: 6rem;
+  border-radius: var(--r-md, 12px);
+}
+
+/* Placeholder v malém rámečku: menší odsazení a písmo, bez ID slotu (to je v datech) */
+.portret :global([aria-hidden='true']) {
+  padding: var(--s-2);
+}
+
+.portret :global([aria-hidden='true']) > span:first-child {
+  font-size: var(--t-label);
+}
+
+.portret :global([aria-hidden='true']) > span:last-child {
+  display: none;
+}
+
+.kovarJmeno {
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--muted);
+}
+
 .title {
   font-size: var(--t-h2);
 }

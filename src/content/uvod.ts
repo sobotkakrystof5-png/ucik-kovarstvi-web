@@ -14,7 +14,8 @@ type Dlazdice = {
   foto: Foto;
 };
 
-const f = (id: string, popis: string, alt: string): Foto => ({ id, popis, alt, src: null });
+// Fotky dlaždic jsou ze stávajícího webu klienta (fotky-realizaci.ts, 2026-12-19).
+const f = (id: string, popis: string, alt: string, src: string | null = null): Foto => ({ id, popis, alt, src });
 
 export const uvod = {
   seo: {
@@ -30,7 +31,7 @@ export const uvod = {
     // 2026-12-19: web stojí na člověku, jméno kováře hned na první obrazovce
     lead: 'Jsem Jiří Učík a v dílně v Žitenicích u Litoměřic kovám na zakázku brány, ploty, zábradlí, mříže i nábytek. Hotový výrobek Vám přivezu a namontuji.',
     // Tři fakta pod tlačítky (brief §1 a oblast.ts), nic odhadem
-    fakta: ['Dílna v Žitenicích u Litoměřic', 'Návrh, kování, doprava i montáž', 'Ústecký, Liberecký a Středočeský kraj, Praha'],
+    fakta: ['Dílna v Žitenicích u Litoměřic', 'Zaměření a návrh zdarma, kování, doprava i montáž', 'Ústecký, Liberecký a Středočeský kraj, Praha'],
     foto: f(
       'uvod-hero-01',
       'Jiří Učík při práci u výhně nebo kovadliny, tvář dobře vidět, teplé světlo z výhně',
@@ -44,20 +45,20 @@ export const uvod = {
         skupina: 'brany-a-ploty',
         nazev: 'Brány a ploty',
         veta: 'Vyrábím vrata, brány, branky i ploty, a to podle Vašeho návrhu nebo podle mých vzorů.',
-        foto: f('uvod-vyrobky-01', 'kovaná brána a plot za denního světla', 'Kovaná brána s plotem'),
+        foto: f('uvod-vyrobky-01', 'kovaná brána a plot za denního světla', 'Kovaná brána a plot Fort', '/foto/realizace/brany-a-ploty/kovana-brana-a-plot-fort.jpg'),
       },
       {
         skupina: 'mrize-dvere-kovani',
         nazev: 'Mříže a zábradlí',
         veta: 'Kovám okenní mříže pro nové i historické domy a také',
         odkaz: { text: 'zábradlí na schody a balkony', skupina: 'zabradli-a-balkony' },
-        foto: f('uvod-vyrobky-02', 'kovaná mříž nebo schodišťové zábradlí, detail', 'Kované zábradlí a mříž'),
+        foto: f('uvod-vyrobky-02', 'kované zábradlí balkonu, detail', 'Kované zábradlí balkonu se zlacenými květy', '/foto/realizace/zabradli-a-balkony/zabradli-balkonu-se-zlacenymi-kvety.jpg'),
       },
       {
         skupina: 'nabytek-a-interier',
         nazev: 'Nábytek a interiér',
         veta: 'Do domu kovám postele, stoly, police i svícny, vždy na míru Vaší místnosti.',
-        foto: f('uvod-vyrobky-03', 'kovaný stůl, postel nebo svícen v interiéru', 'Kovaný nábytek v interiéru'),
+        foto: f('uvod-vyrobky-03', 'kovaný konferenční stůl v interiéru', 'Kovaný konferenční stůl s dřevěnou deskou', '/foto/realizace/nabytek-a-interier/konferencni-stul-s-drevenou-deskou.jpg'),
       },
     ],
   },
@@ -95,6 +96,6 @@ export const uvod = {
   },
   ozvete: {
     nadpis: 'Ozvěte se',
-    veta: 'Pošlete mi fotku místa nebo nákres a domluvíme se.',
+    veta: 'Pošlete mi fotku místa a přibližné rozměry, nebo rovnou nákres, a domluvíme se.',
   },
 };

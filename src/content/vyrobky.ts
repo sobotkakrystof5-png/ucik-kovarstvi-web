@@ -8,9 +8,10 @@
  * Texty jen z faktů v brief §1, nic nedoplňovat.
  */
 import type { GalerieFoto } from '@/components/galerie/Lightbox';
+import { fotkyRealizaci } from './fotky-realizaci';
 import { kontakt } from './kontakt';
 import { doGalerie, realizaceCasti, realizaceKategorie, type CastGalerie } from './realizace';
-import type { Foto } from './typy';
+import type { Foto, Pomer } from './typy';
 
 export type Vzor = {
   nazev: string;
@@ -42,32 +43,41 @@ export type Skupina = {
   vzory?: Vzor[];
 };
 
-const hero = (id: string, popis: string, alt: string): Foto => ({ id, popis, alt, src: null });
+// Fotky boxů a vzorů jsou ze stávajícího webu klienta (fotky-realizaci.ts, 2026-12-19).
+const hero = (id: string, popis: string, alt: string, src: string | null = null): Foto => ({ id, popis, alt, src });
 
-const vzor = (nazev: string, druh: Vzor['druh'], n: number): Vzor => ({
+const vzor = (nazev: string, druh: Vzor['druh'], n: number, src: string | null): Vzor => ({
   nazev,
   druh,
   foto: {
     id: `brany-vzory-${String(n).padStart(2, '0')}`,
     popis: `${druh} ${nazev}`,
     alt: `Kovaná ${druh} ${nazev} od Kovářství Jiří Učík`,
-    src: null,
+    src,
   },
 });
 
 // Vzory podle brief §4: brány a branky ze stávající galerie
-const vzoryBran: Vzor[] = [
-  'Civitas',
-  'Fort',
-  'Decent',
-  'Villa',
-  'Ornament',
-  'Stébla',
-  'Renesance',
-  'Luční zvonce',
-  'Ancient',
-].map((n, i) => vzor(n, 'brána', i + 1));
-const vzoryBranek: Vzor[] = ['Bodce', 'Český lev'].map((n, i) => vzor(n, 'branka', i + 10));
+const B = '/foto/realizace/brany-a-ploty/';
+const vzoryBran: Vzor[] = (
+  [
+    ['Civitas', 'vjezdova-vrata-civitas'],
+    ['Fort', 'kovana-brana-fort'],
+    ['Decent', 'kovana-brana-decent'],
+    ['Villa', 'kovana-brana-villa'],
+    ['Ornament', 'vjezdova-brana-ornament'],
+    ['Stébla', 'kovana-brana-stebla'],
+    ['Renesance', 'branka-renesance'],
+    ['Luční zvonce', 'kovana-brana-lucni-zvonce'],
+    ['Ancient', 'kovana-brana-ancient'],
+  ] as const
+).map(([n, f], i) => vzor(n, 'brána', i + 1, `${B}${f}.jpg`));
+const vzoryBranek: Vzor[] = (
+  [
+    ['Bodce', 'branka-bodce'],
+    ['Český lev', 'branka-cesky-lev'],
+  ] as const
+).map(([n, f], i) => vzor(n, 'branka', i + 10, `${B}${f}.jpg`));
 
 export const skupiny: Skupina[] = [
   {
@@ -77,8 +87,10 @@ export const skupiny: Skupina[] = [
     text: [
       'Kovanou bránu, branku nebo plot Vám vykovu podle Vašeho návrhu nebo podle některého z mých vzorů. Kované železo dlouho vydrží, dobře snáší počasí a nevyžaduje mnoho údržby.',
       'Mohu udělat vjezdová vrata i branku k nim, a pokud chcete, tak i celý plot kolem pozemku ve stejném stylu. Hotové dílo Vám přivezu a namontuji.',
+      'Na začátek mi stačí fotka vjezdu a jeho přibližná šířka. Podle toho Vám navrhnu, jak by brána mohla vypadat.',
+      'Do výplně můžu vykovat symbol nebo jinou ozdobu podle Vás a bráně dát i dobový vzhled. K vjezdu dělám i drobnější kované prvky, například stylové ukazatele.',
     ],
-    hero: hero('brany-hero-01', 'kovaná brána u domu za denního světla, celkový pohled', 'Kovaná brána a plot u rodinného domu'),
+    hero: hero('brany-hero-01', 'kovaná vjezdová vrata u domu, celkový pohled', 'Kovaná vjezdová vrata Špice u rodinného domu', '/foto/realizace/brany-a-ploty/vjezdova-vrata-spice.jpg'),
     kategorie: [],
     vzory: [...vzoryBran, ...vzoryBranek],
   },
@@ -88,25 +100,28 @@ export const skupiny: Skupina[] = [
     kratce: 'Okenní a vstupní mříže, kované dveře a také kování, jako jsou kliky, klepadla a panty.',
     text: [
       'Mříže kovám pro novostavby i pro historické domy. Mohu k nim vyrobit také dveře, dvířka a okenní prvky a nakonec i kování, které budete mít každý den v ruce.',
+      'U mříže mi pošlete rozměry okna a fotku celé fasády, ať vidím, k jakému domu se má hodit.',
+      'Mříž udělám na okno, na dveře, k vnitřnímu vchodu i jako ozdobu do interiéru. Železné dveře kovám třeba ke vstupu do sklepa, na hrad, zámek nebo do vily, dvířka zase ke kamnům a kamenným pecím ve starých domech. Vyrobím nebo opravím i okenní rámy a parapety.',
+      'Ke klice můžu vykovat panty nebo zasouvací zámek ve stejném stylu, takže celé dveře budou mít jednotné kování. Dělám také klepadla a madla.',
     ],
     kategorie: [
       {
         slug: 'mrize',
         nazev: 'Mříže',
         kratce: 'Okenní i vstupní mříže pro novostavby i pro staré domy.',
-        hero: hero('mrize-mrize-hero-01', 'kovaná okenní mříž na historickém domě', 'Kovaná okenní mříž na historickém domě'),
+        hero: hero('mrize-mrize-hero-01', 'kovaná okenní mříž na historickém domě', 'Kovaná mříž na okně kamenného domu', '/foto/realizace/mrize-dvere-kovani/mriz-na-okno-kamenneho-domu.jpg'),
       },
       {
         slug: 'dvere-dvirka-okna',
         nazev: 'Dveře, dvířka, okna',
         kratce: 'Kované dveře a dvířka vyrobené na míru Vašemu otvoru.',
-        hero: hero('mrize-dvere-hero-01', 'kované vstupní dveře, celkový pohled', 'Kované vstupní dveře'),
+        hero: hero('mrize-dvere-hero-01', 'kované železné dveře, celkový pohled', 'Kované železné dveře', '/foto/realizace/mrize-dvere-kovani/kovane-zelezne-dvere.jpg'),
       },
       {
         slug: 'kliky-madla-klepadla-panty',
         nazev: 'Kliky, madla, klepadla, panty',
         kratce: 'Kování jako jednotlivý kus nebo jako celá sada ke dveřím.',
-        hero: hero('mrize-kovani-hero-01', 'kované klepadlo na dřevěných dveřích, detail', 'Kované klepadlo na dveřích'),
+        hero: hero('mrize-kovani-hero-01', 'kované klepadlo na dřevěných dveřích, detail', 'Kruhové kované klepadlo na dveře', '/foto/realizace/mrize-dvere-kovani/kruhove-klepadlo-na-dvere.jpg'),
       },
     ],
   },
@@ -116,9 +131,10 @@ export const skupiny: Skupina[] = [
     kratce: 'Zábradlí na schody a také balkony a balkónky.',
     text: [
       'Zábradlí dělám na míru konkrétnímu schodišti, balkonu nebo balkónku, a to uvnitř domu i venku. Navrhnu ho sám, nebo podle Vašeho nákresu.',
-      'Hotové zábradlí Vám přivezu a na místě namontuji.',
+      'Kovám zábradlí ke schodišti v domě, ke vchodu a vstupním schodům, na balkon i jako hrazení terasy.',
+      'Pošlete mi fotku schodiště nebo balkonu a přibližnou délku zábradlí. Hotové zábradlí Vám pak přivezu a na místě namontuji.',
     ],
-    hero: hero('zabradli-hero-01', 'kované schodišťové zábradlí v interiéru', 'Kované schodišťové zábradlí v interiéru'),
+    hero: hero('zabradli-hero-01', 'kované schodišťové zábradlí v interiéru', 'Kované schodiště se zábradlím v interiéru', '/foto/realizace/zabradli-a-balkony/kovane-schodiste-v-interieru.jpg'),
     kategorie: [],
   },
   {
@@ -127,19 +143,20 @@ export const skupiny: Skupina[] = [
     kratce: 'Vyrábím dýmníky, rošty i krbové nářadí.',
     text: [
       'Ke krbu vykovu dýmník, rošt i soupravu nářadí. Když je všechno z jedné dílny, jednotlivé kusy k sobě dobře pasují.',
+      'Dělám odtahy kouře a digestoře, kryté krby, pícky a pece, kovaná dvířka i mřížování před rošt. K tomu koš na dřevo a nářadí, tedy lopatku, smetáček a pohrabáč na stojanu nebo na zeď. Na krbovém nářadí vynikne vlastní motiv, třeba drak.',
     ],
     kategorie: [
       {
         slug: 'dymniky-a-rosty',
         nazev: 'Dýmníky a rošty',
         kratce: 'Vyrobené na rozměr Vašeho krbu.',
-        hero: hero('krby-dymniky-hero-01', 'kovaný dýmník nad otevřeným krbem', 'Kovaný dýmník nad krbem'),
+        hero: hero('krby-dymniky-hero-01', 'kovaný dýmník nad otevřeným krbem', 'Kovaný dýmník nad krbem', '/foto/realizace/krby/kovany-dymnik-nad-krbem.jpg'),
       },
       {
         slug: 'krbove-naradi',
         nazev: 'Krbové nářadí',
         kratce: 'Krbové soupravy včetně stojanu.',
-        hero: hero('krby-naradi-hero-01', 'kovaná krbová souprava na stojanu vedle krbu', 'Kovaná krbová souprava se stojanem'),
+        hero: hero('krby-naradi-hero-01', 'kovaná krbová souprava na stojanu vedle krbu', 'Kované krbové nářadí na stojanu', '/foto/realizace/krby/krbove-naradi-na-stojanu.jpg'),
       },
     ],
   },
@@ -149,37 +166,39 @@ export const skupiny: Skupina[] = [
     kratce: 'Kovaný nábytek a doplňky do domu, třeba postele, stoly, židle, police, svícny nebo zrcadla.',
     text: [
       'Kovaný nábytek a doplňky do interiéru dělám na zakázku. Postel, stůl nebo police tak mají přesně ten rozměr a tvar, který potřebujete.',
+      'Začínám motivem, který se do místnosti hodí, a nábytek podle něj navrhnu. Kovám také věšáky, garnýže, svícny s jedním i více rameny na stůl i na zeď, lampičky, plastiky a stojany na víno. Rám zrcadla nebo obrazu udělám i podle Vaší předlohy, třeba podle motivu z filmu.',
+      'Interiér restaurace nebo hotelu navrhnu spolu s architektem.',
     ],
     kategorie: [
       {
         slug: 'zidle-stoly-postele',
         nazev: 'Židle, stoly, postele',
         kratce: 'Kovaný nábytek, který se vejde do Vaší místnosti.',
-        hero: hero('nabytek-nabytek-hero-01', 'kovaná postel v ložnici', 'Kovaná postel v ložnici'),
+        hero: hero('nabytek-nabytek-hero-01', 'kovaná postel v ložnici', 'Kovaná postel s motivem motýla v ložnici', '/foto/realizace/nabytek-a-interier/postel-s-motivem-motyla.jpg'),
       },
       {
         slug: 'regaly-police-drzaky',
         nazev: 'Regály, police, držáky',
         kratce: 'Vyrobené na míru místu, kam mají přijít.',
-        hero: hero('nabytek-police-hero-01', 'kovaná police na zdi s knihami', 'Kovaná nástěnná police'),
+        hero: hero('nabytek-police-hero-01', 'kovaný držák police pod trámem', 'Kovaný držák dřevěné police', '/foto/realizace/nabytek-a-interier/kovany-drzak-police.jpg'),
       },
       {
         slug: 'svicny',
         nazev: 'Svícny',
         kratce: 'Svícny na stůl i na zeď.',
-        hero: hero('nabytek-svicny-hero-01', 'kovaný svícen se zapálenou svíčkou', 'Kovaný svícen'),
+        hero: hero('nabytek-svicny-hero-01', 'kovaný svícen ve tvaru stromu', 'Kovaný svícen ve tvaru stromu', '/foto/realizace/nabytek-a-interier/svicen-ve-tvaru-stromu.jpg'),
       },
       {
         slug: 'zrcadla-a-ramy',
         nazev: 'Zrcadla a rámy',
         kratce: 'Kovaný rám v takovém rozměru a tvaru, jaký chcete.',
-        hero: hero('nabytek-zrcadla-hero-01', 'zrcadlo v kovaném rámu na zdi', 'Zrcadlo v kovaném rámu'),
+        hero: hero('nabytek-zrcadla-hero-01', 'zrcadlo v kovaném rámu na zdi', 'Zrcadlo v kovaném rámu', '/foto/realizace/nabytek-a-interier/zrcadlo-v-kovanem-ramu.jpg'),
       },
       {
         slug: 'lampicky-plastiky-stojany-na-vino',
         nazev: 'Lampičky, plastiky, stojany na víno',
         kratce: 'Menší kusy do interiéru.',
-        hero: hero('nabytek-plastiky-hero-01', 'kovaná plastika stromu', 'Kovaná plastika stromu'),
+        hero: hero('nabytek-plastiky-hero-01', 'kovaná plastika stromu', 'Kovaná plastika stromu', '/foto/realizace/nabytek-a-interier/plastika-stromu.jpg'),
       },
     ],
   },
@@ -189,32 +208,34 @@ export const skupiny: Skupina[] = [
     kratce: 'Vývěsní štíty, kostelní kříže, meče i další kusy, které nepatří do ostatních skupin.',
     text: [
       'Dělám i zakázky, které nepatří k branám ani k nábytku. Jsou to třeba vývěsní štíty, kostelní kříže a jejich renovace, kované meče nebo zahradní stolky a židle. Vyrobím také historické předměty, například číše, poháry, mísy nebo makety.',
-      'Když máte nápad a nevíte, jestli se dá vykovat, zavolejte mi a spolu to probereme.',
+      'Na zahradu kovám lavičky, lávky, kryty a kování na studny, držáky na pochodně a louče nebo doplňky k terasám a plotům. K domu pak poštovní schránky, domovní jmenovky a zvonky.',
+      'Opravuji a restauruji staré kované věci, například prvky kostelů, historické meče nebo ručičky veřejných hodin. Hospodu, hrad nebo zámek, ale i obyčejný dům umím vybavit kováním v dobovém stylu.',
+      'Když máte nápad a nevíte, jestli se dá vykovat, zavolejte mi. Můžeme ho spolu nakreslit a popsat.',
     ],
     kategorie: [
       {
         slug: 'vyvesni-stity-krize-mece',
         nazev: 'Vývěsní štíty, kříže, meče',
         kratce: 'Vývěsní štíty, kostelní kříže včetně renovací a kované meče.',
-        hero: hero('zakazky-stity-hero-01', 'kostelní kříž nebo vývěsní štít, celkový pohled', 'Kovaný kostelní kříž'),
+        hero: hero('zakazky-stity-hero-01', 'kovaný vývěsní štít vinařství', 'Kovaný vývěsní štít vinařství', '/foto/realizace/zakazky-na-prani/vyvesni-stit-vinarstvi.jpg'),
       },
       {
         slug: 'zahrada',
         nazev: 'Zahrada',
-        kratce: 'Zahradní stolky, židle a další kované prvky do zahrady.',
-        hero: hero('zakazky-zahrada-hero-01', 'kovaný zahradní stolek se židlemi v zahradě', 'Kovaný zahradní stolek a židle'),
+        kratce: 'Lavičky, lávky, kryty studní, zahradní stolky a židle i další kované prvky.',
+        hero: hero('zakazky-zahrada-hero-01', 'kovaná zahradní lavička', 'Kovaná zahradní lavička', '/foto/realizace/zakazky-na-prani/zahradni-lavicka.jpg'),
       },
       {
         slug: 'ostatni',
         nazev: 'Ostatní',
         kratce: 'Zvonečky, poštovní schránky a historické předměty.',
-        hero: hero('zakazky-ostatni-hero-01', 'kovaný domovní zvoneček Drak', 'Kovaný domovní zvoneček Drak'),
+        hero: hero('zakazky-ostatni-hero-01', 'kovaný domovní zvoneček Drak', 'Kovaný domovní zvoneček Drak', '/foto/realizace/zakazky-na-prani/domovni-zvonecek-drak.jpg'),
       },
       {
         slug: 'nakresy-a-vzorky',
         nazev: 'Nákresy a vzorky',
         kratce: 'Ruční nákresy a vzorky, podle kterých výrobky vznikají.',
-        hero: hero('zakazky-nakresy-hero-01', 'ruční perokresba výrobku vedle hotového kusu', 'Ruční nákres kovaného výrobku'),
+        hero: hero('zakazky-nakresy-hero-01', 'ruční nákres klepadla', 'Ruční nákres kovaného klepadla', '/foto/realizace/zakazky-na-prani/rucni-nakres-klepadla.jpg'),
       },
     ],
   },
@@ -238,8 +259,27 @@ export type SekceVyrobku = {
   slug: string;
   nazev: string;
   text: string[];
+  /** Slovo kováře k sekci; `null` = ještě nedodal, zobrazí se [DOPLNÍ KLIENT]. */
+  slovo: { text: string | null; doplni: string };
   boxy: BoxVyrobku[];
 };
+
+/**
+ * „Slovo kováře“: dvě věty pana Učíka ke každé skupině (osobní směr webu, 2026-12-19).
+ * Jen jeho skutečná slova z rozhovoru (podklady/rozhovor-a-foceni.md), nic nevymýšlet.
+ */
+const slovaKovare: Record<string, { text: string | null; doplni: string }> = {
+  'brany-a-ploty': { text: null, doplni: 'dvě věty o tom, jak dělá brány a ploty a na co si u nich dává pozor' },
+  'mrize-dvere-kovani': { text: null, doplni: 'dvě věty o mřížích a kování, třeba u historických domů' },
+  'zabradli-a-balkony': { text: null, doplni: 'dvě věty o zábradlí: bezpečnost, zaměření, montáž' },
+  krby: { text: null, doplni: 'dvě věty o krbovém nářadí a roštech' },
+  'nabytek-a-interier': { text: null, doplni: 'dvě věty o kovaném nábytku a věcech do domu' },
+  'zakazky-na-prani': { text: null, doplni: 'dvě věty o zakázkách na přání, třeba nejneobvyklejší, kterou dělal' },
+};
+
+/** Poměr stran skutečné fotky, aby ji lightbox neořízl; bez fotky výchozí poměr slotu. */
+const pomerFotky = (src: string | null, vychozi: Pomer): Pomer =>
+  fotkyRealizaci.find((f) => f.src === src)?.pomer ?? vychozi;
 
 const fotkaBoxu = (slug: string, nazev: string, f: Foto): GalerieFoto => ({
   id: f.id,
@@ -247,7 +287,7 @@ const fotkaBoxu = (slug: string, nazev: string, f: Foto): GalerieFoto => ({
   popisek: f.alt,
   alt: f.alt,
   src: f.src,
-  pomer: '3:2',
+  pomer: pomerFotky(f.src, '3:2'),
   odkaz: `${kontakt.web}${skupinaKotva(slug)}`,
 });
 
@@ -258,7 +298,7 @@ const fotkaVzoru = (slug: string, v: Vzor): GalerieFoto => ({
   popisek: `Kovaná ${v.druh} ${v.nazev}`,
   alt: v.foto.alt,
   src: v.foto.src,
-  pomer: '4:5',
+  pomer: pomerFotky(v.foto.src, '4:5'),
   odkaz: `${kontakt.web}${skupinaKotva(slug)}`,
 });
 
@@ -270,13 +310,19 @@ function boxySkupiny(s: Skupina): BoxVyrobku[] {
       nazev: k.nazev,
       kratce: k.kratce,
       foto: k.hero,
-      fotky: [fotkaBoxu(s.slug, k.nazev, k.hero), ...realizaceKategorie(cast, k.slug).map(doGalerie)],
+      fotky: [
+        fotkaBoxu(s.slug, k.nazev, k.hero),
+        ...realizaceKategorie(cast, k.slug)
+          .filter((r) => !r.src || r.src !== k.hero.src)
+          .map(doGalerie),
+      ],
     }));
   }
   if (!s.hero) return [];
-  // Realizace s pojmenovaným vzorem už jsou mezi vzory, nezdvojovat.
+  // Fotka vzoru je jedna z realizací, v lightboxu ji nezdvojovat (ani fotku boxu).
   const vzory = s.vzory ?? [];
-  const realizace = realizaceCasti(cast).filter((r) => !vzory.some((v) => v.nazev === r.vzor));
+  const uzVyrazene = new Set([s.hero.src, ...vzory.map((v) => v.foto.src)].filter(Boolean));
+  const realizace = realizaceCasti(cast).filter((r) => !r.src || !uzVyrazene.has(r.src));
   return [
     {
       klic: s.slug,
@@ -293,4 +339,10 @@ function boxySkupiny(s: Skupina): BoxVyrobku[] {
 }
 
 export const sekceVyrobku = (): SekceVyrobku[] =>
-  skupiny.map((s) => ({ slug: s.slug, nazev: s.nazev, text: s.text, boxy: boxySkupiny(s) }));
+  skupiny.map((s) => ({
+    slug: s.slug,
+    nazev: s.nazev,
+    text: s.text,
+    slovo: slovaKovare[s.slug] ?? { text: null, doplni: 'dvě věty pana Učíka k této skupině' },
+    boxy: boxySkupiny(s),
+  }));
