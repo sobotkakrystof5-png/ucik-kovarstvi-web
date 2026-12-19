@@ -30,7 +30,7 @@ export const mailtoHref = `mailto:${kontakt.email}`;
  */
 export function mailtoPodobne(nazev: string, odkaz: string) {
   const subject = `Poptávka: podobné jako ${nazev}`;
-  const body = `Dobrý den,\n\nchtěl/a bych něco podobného jako tuto realizaci:\n${odkaz}\n\n`;
+  const body = `Dobrý den,\n\nchtěl/a bych něco podobného jako tuto realizaci:\n${odkaz}\n\nKam to má přijít (obec, místo):\nPřibližné rozměry:\nFotku místa přikládám.\n\n`;
   return `${mailtoHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 

@@ -46,6 +46,7 @@ export const omne = {
       nadpis: 'Jak přemýšlím o práci',
       text: [
         'Navazuji na tradice klasické kovařiny. Kde to práci pomůže, používám i nové technologie a postupy.',
+        'Ke kovařině patří i opravy starých kusů. Restauroval jsem meč z litoměřické katovny a kříž na kostele v Litoměřicích. V Lovosicích prošly mou dílnou ručičky veřejných hodin.',
       ],
       doplni: ['co ho na řemesle baví, čím se v práci řídí a čemu se dnes věnuje nejvíc'],
       foto: f('omne-remeslo-01', 'ruce s kladivem nad rozžhaveným kusem', 'Ruce kováře s kladivem nad rozžhaveným železem'),

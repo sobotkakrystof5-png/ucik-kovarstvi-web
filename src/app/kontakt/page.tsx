@@ -24,7 +24,7 @@ export default function KontaktPage() {
       <HlavickaStranky
         stitek="Kontakt"
         nadpis="Zavolejte, nebo napište"
-        uvod={<p>Pošlete mi fotku místa nebo nákres a domluvíme se. Formulář tu schválně není, protože si radši rovnou zavoláme.</p>}
+        uvod={<p>Napište mi, co potřebujete a kam to má přijít, a přiložte fotku místa s přibližnými rozměry, nebo nákres. Formulář tu schválně není, protože si radši rovnou zavoláme.</p>}
         drobky={[{ nazev: 'Kontakt', href: '/kontakt' }]}
       />
 

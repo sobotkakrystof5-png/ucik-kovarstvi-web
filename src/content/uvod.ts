@@ -83,7 +83,7 @@ export const uvod = {
     },
     text: [
       // Jméno a dílna jsou už v heru, tady se neopakují
-      'Navazuji na klasickou kovařinu, ale když práci pomůže nový postup, použiji ho.',
+      'Navazuji na klasickou kovařinu, ale když práci pomůže nový postup, použiji ho. Opravuji i staré kusy, restauroval jsem třeba meč z litoměřické katovny nebo ručičky veřejných hodin v Lovosicích.',
       'Kovám věci, které mají vydržet a které se Vám budou líbit, ať už jde o bránu před domem, nebo o svícen na stole.',
     ],
     podpis: 'Jiří Učík',
