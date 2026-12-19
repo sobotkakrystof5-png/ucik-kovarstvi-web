@@ -183,7 +183,7 @@ Celkem 16 kategorií jako na původním webu, seskupených do 6 skupin.
 
 ## 4. OBSAH STRÁNEK (V POŘADÍ)
 
-Skill `craftsman-site-layout` slouží jen jako kontrolní seznam struktury podstránek: hlavička stránky (krátký štítek nad H1), patička, závěrečný pás s výzvou k zavolání. Kompozice jednotlivých sekcí se řídí touto sekcí a sekcí 0. Ze skillu se **nepřebírá**: kontaktní formulář, formulář pro reference, ceník, pás se statistikami a počítadly (čísla nemáme a nevymýšlíme), opakované stejné mřížky karet.
+Skill `craftsman-site-layout` slouží jen jako kontrolní seznam struktury podstránek: hlavička stránky, patička, závěrečný pás s výzvou k zavolání. Kompozice jednotlivých sekcí se řídí touto sekcí a sekcí 0. Ze skillu se **nepřebírá**: štítky nad nadpisy (eyebrows, na webu nejsou nikde), kontaktní formulář, formulář pro reference, ceník, pás se statistikami a počítadly (čísla nemáme a nevymýšlíme), opakované stejné mřížky karet.
 
 ### Úvod `/`
 Pořadí upraveno 2026-12-19 na pokyn zadavatele: realizace a reference hned nahoře, postup jako průchod.

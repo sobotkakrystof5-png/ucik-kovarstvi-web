@@ -105,7 +105,7 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Co:** Smazány poslední štítky nad nadpisy: „Chyba 404“ na stránce 404 a „Dílek X z 5“ nad kapitolami 3D skládačky na O mně. Zrušena nepoužívaná globální třída `.stitek` a `.cislo` ve skládačce. Prop `stitek` v `HlavickaStranky` zůstává (slouží drobečkům, nad H1 se nezobrazuje).
 - **Proč:** pokyn uživatele „odstraň z webu veškeré eyebrows“. Web je nemá používat vůbec.
 - **Dopad:** pořadí kapitol skládačky už není napsané textem, ukazuje ho jen 3D scéna. Typecheck a lint prošly.
-- **Soubory:** `src/app/not-found.tsx`, `src/app/not-found.module.css`, `src/app/globals.css`, `src/components/skladacka/SkladackaPribehu.tsx`, `src/components/skladacka/SkladackaPribehu.module.css`, `web-project-brief.md` §3 (eyebrows mezi nepřebíranými prvky skillu), `AGENTS.md`
+- **Soubory:** `src/app/not-found.tsx`, `src/app/not-found.module.css`, `src/app/globals.css`, `src/components/skladacka/SkladackaPribehu.tsx`, `src/components/skladacka/SkladackaPribehu.module.css`, `web-project-brief.md` §4 (eyebrows mezi nepřebíranými prvky skillu), `AGENTS.md`
 
 ### 2026-12-19 — Preview se 3D skládačkou
 - **Co:** Build prošel, nasazeno `vercel deploy` jako preview (ověřeno `vercel inspect`): https://kovarstvi-ucik-bofu7mxgi-sobotkakrystof5-pngs-projects.vercel.app, commit 92b6681. Review a audit bez nových nálezů (AUDIT-LOG).

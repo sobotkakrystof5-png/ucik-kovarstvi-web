@@ -35,16 +35,6 @@
   border-top: 1px solid var(--line);
 }
 
-.cislo {
-  margin-bottom: var(--s-4);
-  font-variant-numeric: tabular-nums;
-  transition: color var(--m-in) var(--ease);
-}
-
-.krok[data-on] .cislo {
-  color: var(--accent-text);
-}
-
 .odstavec {
   margin-top: var(--s-4);
   max-width: 46ch;

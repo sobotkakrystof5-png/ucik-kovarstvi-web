@@ -48,11 +48,8 @@ export function SkladackaPribehu({ kroky, obraz }: Props) {
   return (
     <PrubehSkladacky className={`wrap ${styles.pribeh}`}>
       <div className={styles.kroky}>
-        {kroky.map((k, i) => (
+        {kroky.map((k) => (
           <article key={k.id} id={k.id} data-krok="" className={styles.krok} aria-labelledby={`${k.id}-nadpis`}>
-            <p className={`stitek ${styles.cislo}`}>
-              Dílek {i + 1} z {n}
-            </p>
             <h2 id={`${k.id}-nadpis`}>{k.nadpis}</h2>
             {k.text.map((p) => (
               <p key={p} className={styles.odstavec}>
