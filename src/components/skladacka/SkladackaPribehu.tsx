@@ -80,7 +80,7 @@ export function SkladackaPribehu({ kroky, obraz }: Props) {
       <div className={styles.scena} data-scena="" aria-hidden="true" style={{ '--n': n } as React.CSSProperties}>
         <div className={styles.svet}>
           <div className={styles.ponk}>
-            <div className={`vzor-podkovy ${styles.stul}`} />
+            <div className={styles.stul} />
             <div className={styles.deska}>
               <svg className={styles.obrysy} viewBox="0 0 2 3" preserveAspectRatio="none">
                 {DILKY.map((d, i) => (

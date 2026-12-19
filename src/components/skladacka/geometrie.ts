@@ -43,13 +43,17 @@ export type Dilek = {
   rx: number;
 };
 
-/** Pořadí = pořadí kapitol: začátky, řemeslo, nákresy, zakázka, dílna. */
+/**
+ * Pořadí = pořadí kapitol: začátky, řemeslo, nákresy, zakázka, dílna.
+ * Na ponku leží dílky těsně kolem desky (přesah nanejvýš ~0,85 políčka), aby zůstaly
+ * uvnitř tmavého panelu scény a nelétaly až k okrajům stránky (pokyn uživatele 2026-12-19).
+ */
 export const DILKY: Dilek[] = [
-  { x: 0, y: 0, w: 1, h: 1, ponk: [-1.55, 2.95], rz: 24, ry: 180, rx: 22 },
-  { x: 1, y: 0, w: 1, h: 1, ponk: [2.6, 2.3], rz: -37, ry: 0, rx: -18 },
-  { x: 0, y: 1, w: 1, h: 1, ponk: [2.65, -0.45], rz: 58, ry: 180, rx: 16 },
-  { x: 1, y: 1, w: 1, h: 1, ponk: [-1.65, -0.35], rz: -19, ry: 0, rx: -20 },
-  { x: 0, y: 2, w: 2, h: 1, ponk: [-0.35, 4.05], rz: 8, ry: 0, rx: 12 },
+  { x: 0, y: 0, w: 1, h: 1, ponk: [-0.8, 2.25], rz: 24, ry: 180, rx: 22 },
+  { x: 1, y: 0, w: 1, h: 1, ponk: [1.8, 1.95], rz: -37, ry: 0, rx: -18 },
+  { x: 0, y: 1, w: 1, h: 1, ponk: [1.75, -0.3], rz: 58, ry: 180, rx: 16 },
+  { x: 1, y: 1, w: 1, h: 1, ponk: [-0.85, 0.15], rz: -19, ry: 0, rx: -20 },
+  { x: 0, y: 2, w: 2, h: 1, ponk: [-0.25, 2.62], rz: 7, ry: 0, rx: 12 },
 ];
 
 const f = (n: number) => Number(n.toFixed(4));
