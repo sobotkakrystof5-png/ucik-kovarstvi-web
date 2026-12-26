@@ -9,7 +9,7 @@ Co se skutečně stalo, kde projekt je a proč. Pravidla formátu: `memory/pravi
 - **Stack:** Next.js 16.5.3 (App Router, Turbopack) + React 19.3 + TypeScript 5.9, CSS Modules + tokeny v `src/styles/tokens.css`, Vercel (projekt `kovarstvi-ucik`, zatím jen preview). Bez backendu, databáze, API klíčů a formuláře.
 - **Skilly:** 17 lokálních v `.claude/skills/`, přehled v `AGENTS.md` §6.
 - **Copywriting:** od 2026-12-19 podle skillu `copywriting-ucik` (vzor kovarstvi-noha.cz). Plný přepis textů čeká na odpovědi pana Učíka v `podklady/rozhovor-a-foceni.md`.
-- **Redesign:** styl „Výheň na světle“ hotový v kódu na větvi `redesign` (2026-12-19), necommitnutý a nenasazený. Předchozí kobaltová verze je v `git stash` jako „zaloha: kobalt na pisku pred ohnivym redesignem 2026-12-19“. Čeká na posouzení uživatelem.
+- **Redesign:** styl „Výheň na světle“ na větvi `redesign`, commitnutý, poslední preview 2026-12-26 (viz changelog), do `main` nesloučený. Předchozí kobaltová verze je v `git stash` jako „zaloha: kobalt na pisku pred ohnivym redesignem 2026-12-19“. Čeká na posouzení uživatelem.
 - **Další krok:** kroky 14–15 hotové (2026-10-06). Fáze 3 je připravená předem (2026-10-06), checklist je v `memory/faze-3.md`. Ostře se spustí až po fázi 0 (keyword research) a kroku 16 (přesměrování, doména, produkce).
 
 ## Klíčová rozhodnutí
@@ -107,6 +107,11 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Obraz skládačky na O mně je zatím fotka dílny** (`omne.skladacka`), ne portrét. Po focení se vymění za portrét pana Učíka na výšku (deska 2:3, ořez na střed) a upraví se `sirka`/`vyska`. Pak zvážit, jestli portrét nahoře na stránce nezdvojuje obraz skládačky.
 
 ## Changelog
+
+### 2026-12-26 — Preview: vápenná omítka a SEO Úvodu
+- **Co:** na pokyn uživatele commit 278fca3 a preview z něj přes dočasný worktree: https://kovarstvi-ucik-a8algelzd-sobotkakrystof5-pngs-projects.vercel.app. Větev není pushnutá, PR #3 nesloučen, produkce beze změny.
+- **Ověřeno:** typecheck, lint, build, gitleaks, `npm audit` 0; preview stránky, robots a sitemap 200, `/neexistuje` a `/.env` 404, bezpečnostní hlavičky, noindex, bez přihlášení 302; `tel:`, `mailto:` a „Chci podobné“ v HTML; textura se načítá.
+- **Neověřeno:** Safari, Firefox, vzhled v prohlížeči přímo na preview (lokálně ano: desktop, tablet, mobil).
 
 ### 2026-12-26 — Jméno Jiří Učík v H1 a title Úvodu
 - **Co:** H1 „Jiří Učík, umělecké kovářství Litoměřice“, title „Jiří Učík | Umělecké kovářství Litoměřice“. Z podnadpisu hera vypuštěno „Jsem Jiří Učík“, aby se jméno neopakovalo.
