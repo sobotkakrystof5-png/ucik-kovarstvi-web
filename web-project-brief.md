@@ -133,7 +133,8 @@ Web je jednoduchý, lidský a klidný jako dobře udělaná dílna. Oheň se obj
 - Ornamenty: škála žáru a velmi tlumený vzor podkov (drobná vlasová kresba, 7,5 % sazí) na ploše sekce „Kovář“. Ostatní linky jen vlasové (1 px).
 
 ### Pohyb (přesně tyto, nic navíc)
-1. **Vstup hera:** nadpis se zvedne, žárová linka pod ním se rozžhaví zleva doprava, po ní text a tlačítka, fotka se usadí z 1,05 na 1. Jednou po načtení.
+0. **Intro při otevření webu** (2 s, od 2026-12-26 na přání zadavatele): znak se vytáhne jedním tahem jako prut, vedle něj „Umělecké kovářství / Jiří Učík“, pod nimi žárová linka, pak se plocha rozplyne do stránky. Znak zůstává v barvě sazí. Klik, klávesa nebo scroll intro přeskočí, při přechodech uvnitř webu se neopakuje.
+1. **Vstup hera** (po intru): nadpis se zvedne, žárová linka pod ním se rozžhaví zleva doprava, po ní text a tlačítka, fotka se usadí z 1,05 na 1. Jednou po načtení.
 2. **Průchod postupem** (`PrubehPostupu`, Úvod): vlevo se drží fotka aktivního kroku a lišta průběhu, která se plní škálou žáru; vpravo kroky, aktivní svítí, ostatní ztlumené. Na konci výzva k zavolání. Na mobilu a při omezeném pohybu jsou kroky pod sebou, každý se svou fotkou, nic se neztlumuje.
 3. **Při scrollu (čisté CSS, `animation-timeline: view()`):** žárové linky se rozžhaví, nadpisy, dlaždice a reference se zvednou o 20 px a rozsvítí. Prohlížeč bez podpory ukáže vše hned.
 4. **Doutnání:** jádro záře v tmavých sekcích pomalu dýchá (7 s).

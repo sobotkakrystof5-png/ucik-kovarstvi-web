@@ -19,7 +19,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .heroText .heroZar {
-    animation: zar-vstup 1600ms var(--ease-enter) 450ms both;
+    animation: zar-vstup 1600ms var(--ease-enter) both;
+    animation-delay: calc(var(--intro, 0ms) + 450ms);
     animation-timeline: auto;
   }
 }

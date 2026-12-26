@@ -295,17 +295,24 @@ main:focus {
  * Při omezeném pohybu nic, hero stojí, jak je napsané.
  */
 @media (prefers-reduced-motion: no-preference) {
+  /* Po otevření webu čeká hero na konec intra (src/components/intro/), při navigaci uvnitř webu ne */
+  body:has([data-intro='bezi']) {
+    --intro: 1600ms;
+  }
+
   [data-enter] h1 {
     animation: vstup-nadpis 700ms var(--ease-enter) both;
+    animation-delay: var(--intro, 0ms);
   }
 
   [data-enter] [data-enter-krok] {
     animation: vstup-krok 520ms var(--ease-enter) both;
-    animation-delay: calc(340ms + var(--i, 0) * 60ms);
+    animation-delay: calc(var(--intro, 0ms) + 340ms + var(--i, 0) * 60ms);
   }
 
   [data-enter] [data-enter-media] {
     animation: vstup-media 1100ms var(--ease-enter) both;
+    animation-delay: var(--intro, 0ms);
   }
 }
 

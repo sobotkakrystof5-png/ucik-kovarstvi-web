@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { connection } from 'next/server';
+import { Intro } from '@/components/intro/Intro';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { MobilniLista } from '@/components/layout/MobilniLista';
@@ -34,6 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="cs" className={albert.variable}>
       <body>
+        <Intro />
         <a href="#obsah" className="skip-link">
           Přeskočit na obsah
         </a>

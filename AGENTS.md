@@ -51,7 +51,7 @@ UCIK - web /                 (pozor: mezera na konci názvu složky, cesty vždy
 │   ├── lib/security.ts      jediný zdroj CSP a hlaviček
 │   ├── styles/tokens.css    design tokeny (brief §2 + odvozené kvůli kontrastu)
 │   ├── app/                 layout.tsx, fonts.ts, globals.css, page.tsx, not-found.tsx
-│   ├── components/          akce/, photo-slot/, pohyb/ (Zvyrazneni), layout/ (Header, HlavniNavigace, MobilniMenu, MobilniLista, Footer, Wordmark), galerie/ (Galerie, Lightbox), vyrobky/ (NabidkaVyrobku)
+│   ├── components/          akce/, photo-slot/, pohyb/ (Zvyrazneni), intro/ (Intro), layout/ (Header, HlavniNavigace, MobilniMenu, MobilniLista, Footer, Wordmark), galerie/ (Galerie, Lightbox), vyrobky/ (NabidkaVyrobku)
 │   └── content/             kontakt.ts, vyrobky.ts (pracovní slugy), navigace.ts, brand.ts
 ├── public/.well-known/security.txt
 ├── public/textura/          omitka.webp: pozadí stránky, generuje podklady/pozadi/generator.mjs (barva = token --bg)
@@ -75,7 +75,7 @@ Přibude: routy podle brief §3, `src/app/sitemap.ts`, `src/app/robots.ts`, `src
 - Chybějící text od klienta: `[DOPLNÍ KLIENT: co přesně]`.
 - Fotky: jen komponenta `PhotoSlot` s ID `stranka-sekce-01`, pevným `aspect-ratio` a popisným `alt` (brief §6). Výměna fotky = doplnění `src` v `src/content/`, žádný zásah do komponent.
 - Logo: SVG v `public/brand/`, cesty a rozměry v `src/content/brand.ts`, komponenta `Wordmark` (hlavička: název UČÍK, patička: celé světlé logo). Favicona `src/app/icon.svg` = znak na sazích. Zdroj, varianty a generátor: `podklady/logo/`.
-- Pohyb jen ve třech prvcích z brief §2 (vstup hera, zvýraznění slova, mikrointerakce). Při `prefers-reduced-motion: reduce` vše statické.
+- Pohyb jen podle seznamu v brief §2. Intro (`src/components/intro/`) je v root layoutu, časuje se v CSS; proměnná `--intro` v `globals.css` o něj posouvá vstup hera (`data-enter`). Data znaku `src/content/znak-intro.ts` generuje `podklady/logo/generator/intro.mjs`. Při `prefers-reduced-motion: reduce` vše statické.
 - „Chci podobné“: `mailto:kovarstvi.ucik@seznam.cz`, předmět „Poptávka: podobné jako [název realizace]“, v těle odkaz na fotku (brief §5).
 - Datový model realizace: `Realizace` v brief §5. Jeden zdroj dat pro galerii Realizací i lightboxy boxů na `/vyrobky` (`sekceVyrobku()` v `src/content/vyrobky.ts`).
 - Slugy v brief §3 jsou pracovní, finální vzniknou ve fázi 0 a zapíšou se do `memory/keywords.md`. Struktura (6 skupin a 16 kategorií jako sekce a boxy na `/vyrobky`, ostatní stránky) se nemění. Po spuštění se slugy nemění vůbec.

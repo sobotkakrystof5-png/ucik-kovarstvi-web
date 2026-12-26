@@ -3,7 +3,7 @@
 > Aktuální stav. Přepisuje se, historie je v ostatních souborech.
 > Číst na začátku každé session (CLAUDE.md §0).
 
-**Naposledy aktualizováno:** 2026-12-26, tlačítka v barvě sazí a kratší O mně (CSS a texty, CSP, hlavičky ani závislosti beze změny). Předtím 2026-12-26, nové pozadí (lokální textura `public/textura/omitka.webp`, CSP, hlavičky ani závislosti beze změny). Předtím 2026-12-19, 3D skládačka na O mně (čisté CSS a vlastní klientská komponenta bez knihovny, CSP, hlavičky ani závislosti beze změny). Předtím fotky ze starého webu klienta v `public/foto/realizace/` (lokální soubory zmenšené a bez EXIF/GPS, `images.remotePatterns` zůstává prázdné, CSP, hlavičky ani závislosti beze změny). Předtím téhož dne vzhled „Výheň na světle“ a `PrubehPostupu`, také bez bezpečnostních změn.
+**Naposledy aktualizováno:** 2026-12-26, intro animace (vlastní komponenta, žádný inline skript, nic neukládá, CSP, hlavičky ani závislosti beze změny). Předtím tlačítka v barvě sazí a kratší O mně (CSS a texty, CSP, hlavičky ani závislosti beze změny). Předtím 2026-12-26, nové pozadí (lokální textura `public/textura/omitka.webp`, CSP, hlavičky ani závislosti beze změny). Předtím 2026-12-19, 3D skládačka na O mně (čisté CSS a vlastní klientská komponenta bez knihovny, CSP, hlavičky ani závislosti beze změny). Předtím fotky ze starého webu klienta v `public/foto/realizace/` (lokální soubory zmenšené a bez EXIF/GPS, `images.remotePatterns` zůstává prázdné, CSP, hlavičky ani závislosti beze změny). Předtím téhož dne vzhled „Výheň na světle“ a `PrubehPostupu`, také bez bezpečnostních změn.
 
 ## Projekt
 

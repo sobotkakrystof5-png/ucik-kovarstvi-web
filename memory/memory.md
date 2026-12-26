@@ -59,6 +59,8 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 - **2026-12-26** — **Pozadí „vápenná omítka“**: `--bg` #f8f1e5 a `--surface` #efe4d4 s jemnou texturou tahů štětkou, tmavé sekce o stupeň teplejší a měkčí. Nahrazuje odstíny z „Krémová plocha“ (2026-12-19) a zrno přes stránku, krémový směr zůstává. Důvod: uživateli pozadí nesedělo, chtěl více „chic“ a příjemné. Konkrétní podobu navrhl Claude, čeká na posouzení uživatelem.
 - **2026-12-26** — **Hlavní tlačítka v barvě sazí** (#1B1613, písmo kost #EFE4CF), v tmavých sekcích obráceně. Oranžový žár na tlačítka nepatří, zůstává jen v detailech (žárová linka, záře, podtržení, mapa, focus). Vědomě přepisuje oranžové hlavní tlačítko z „Výhně“ (2026-12-19). Zvažovaly se i třešňová #8E2A1C a rez #9A4A2A. Rozhodl uživatel („oranžová je přehnaná“).
 
+- **2026-12-26** — **Intro animace při otevření webu**, 2 s, logo a „Umělecké kovářství / Jiří Učík“. Vědomá výjimka z pravidla „pohyb jen ve vyjmenovaných prvcích“ (doplněno do brief §2). Rozhodl uživatel.
+
 ## Otevřené otázky
 
 - **Ověřit v Collabimu „umělecké kovářství Litoměřice“** (hledanost, obtížnost) a porovnat s „kovářství Litoměřice“ a „umělecký kovář Litoměřice“. Do té doby je volba slova bez čísel.
@@ -108,6 +110,14 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Obraz skládačky na O mně je zatím fotka dílny** (`omne.skladacka`), ne portrét. Po focení se vymění za portrét pana Učíka na výšku (deska 2:3, ořez na střed) a upraví se `sirka`/`vyska`. Pak zvážit, jestli portrét nahoře na stránce nezdvojuje obraz skládačky.
 
 ## Changelog
+
+### 2026-12-26 — Intro animace při otevření webu
+- **Co:** dvousekundové intro: kované U se vytáhne jedním tahem, vedle něj „Umělecké kovářství / Jiří Učík“, pod nimi žárová linka, plocha se rozplyne do stránky a teprve pak nastupuje hero. Klik, klávesa nebo scroll ho přeskočí.
+- **Proč:** na pokyn uživatele.
+- **Dopad:** hraje při každém načtení stránky (i přímý vstup na podstránku a obnovení), při navigaci uvnitř webu ne. Nic neukládá (žádné cookies ani sessionStorage, kvůli rozhodnutí „bez cookie lišty“). Vstup hera se posouvá proměnnou `--intro`. Při omezeném pohybu se nezobrazí. CSP a závislosti beze změny. Při změně loga znovu spustit `podklady/logo/generator/intro.mjs`.
+- **Ověřeno:** typecheck, lint `src`, build; produkční build v Chrome 1440 a 375 px: 1991 ms, bez přetoku, bez JS skončí, přeskočení, omezený pohyb, návrat na Úvod bez opakování. Neověřeno: Safari, Firefox, skutečný telefon.
+- **Zjištěno:** `npm run lint` padá na souborech skillu v `.agents/` (ne na webu), v `eslint.config` chybí výjimka.
+- **Soubory:** `src/components/intro/`, `src/content/znak-intro.ts`, `podklady/logo/generator/intro.mjs`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/uvod.module.css`, `web-project-brief.md`, `AGENTS.md`
 
 ### 2026-12-26 — Preview: tlačítka v barvě sazí, O mně bez oblíbené zakázky
 - **Co:** na pokyn uživatele commit 3084ed8 a preview z něj přes dočasný worktree: https://kovarstvi-ucik-dv0av6eqo-sobotkakrystof5-pngs-projects.vercel.app. Rozdělané změny jiné session (intro, představení na O mně) v něm nejsou. Větev není pushnutá, PR #3 nesloučen, produkce beze změny.
