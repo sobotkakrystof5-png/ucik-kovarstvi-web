@@ -111,6 +111,11 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 ## Changelog
 
+### 2026-12-26 — Push větve redesign a preview s intro animací
+- **Co:** na pokyn uživatele commit 72a3fcd, push `redesign` na origin (2925c05..72a3fcd, včetně 7 starších commitů) a preview přes dočasný worktree: https://kovarstvi-ucik-ewh7iap04-sobotkakrystof5-pngs-projects.vercel.app. Rozdělané představení na O mně (jiná session) v něm není. PR #3 nesloučen, produkce beze změny.
+- **Ověřeno:** lint, build, gitleaks, `npm audit` 0; preview stránky, robots a sitemap 200, `/neexistuje` a `/.env` 404, bezpečnostní hlavičky, noindex, bez přihlášení 302, intro, `tel:` a `mailto:` v HTML.
+- **Neověřeno:** Safari, Firefox, skutečný telefon, vzhled v prohlížeči přímo na preview.
+
 ### 2026-12-26 — Intro animace při otevření webu
 - **Co:** dvousekundové intro: kované U se vytáhne jedním tahem, vedle něj „Umělecké kovářství / Jiří Učík“, pod nimi žárová linka, plocha se rozplyne do stránky a teprve pak nastupuje hero. Klik, klávesa nebo scroll ho přeskočí.
 - **Proč:** na pokyn uživatele.
