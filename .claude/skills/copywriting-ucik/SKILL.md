@@ -70,6 +70,8 @@ Obecné fakty o řemesle (co je žárové zinkování, proč se kotví do nosné
 
 Ne každá skupina potřebuje všech sedm bodů. Krátká skupina (Krby) může mít jen 1, 2, 3 a 7.
 
+Umístění: celý text včetně častých dotazů stojí v sekci skupiny na `/vyrobky`, ne v lightboxu. Vlastní stránka pro skupinu jen po rozhodnutí uživatele po fázi 0 (brief §4).
+
 **Kapitola O mně** (vzor: Nohův životopis na úvodu): kde a kdy se vyučil, u koho a kde získal praxi (jmenovitě), kdy začal sám a proč, čemu se dnes věnuje nejvíc, kde je dílna. Každá věta je fakt od klienta. Bez superlativů.
 
 **Popisek realizace:** co to je, kde (obec, pokud zákazník souhlasí), z čeho a jakou technikou, jedna zajímavost (jak vznikl motiv, čím byla zakázka těžká). Jen od klienta, jinak jen název a obec.

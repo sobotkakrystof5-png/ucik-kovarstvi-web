@@ -1,7 +1,7 @@
 /**
  * Úvod (web-project-brief.md §4), vzhled „Výheň na světle“ (2026-12-19).
  * Pořadí podle toho, co zákazník potřebuje vidět nejdřív (pokyn uživatele):
- *   1 Hero: nadpis, žárová linka, která se po načtení rozžhaví, tlačítka, tři fakta, fotka
+ *   1 Hero: nadpis, žárová linka, která se po načtení rozžhaví, tlačítka, fotka
  *   2 Vybrané realizace hned pod herem: šest dlaždic
  *   3 Reference zákazníků (zatím [DOPLNÍ KLIENT], nevymýšlí se)
  *   4 Co vykovu: tři skupiny s fotkou
@@ -18,6 +18,7 @@ import { Akce } from '@/components/akce/Akce';
 import { PhotoSlot } from '@/components/photo-slot/PhotoSlot';
 import { PrubehPostupu } from '@/components/pohyb/PrubehPostupu';
 import { Zvyrazneni } from '@/components/pohyb/Zvyrazneni';
+import { JsonLd } from '@/components/stranka/JsonLd';
 import { ZavolejteMi } from '@/components/stranka/ZavolejteMi';
 import { MapaOblasti } from '@/components/uvod/MapaOblasti';
 import { kontakt } from '@/content/kontakt';
@@ -27,7 +28,7 @@ import { castHref, najdiCast, vybraneRealizace } from '@/content/realizace';
 import { reference } from '@/content/reference';
 import { uvod } from '@/content/uvod';
 import { najdiSkupinu, skupinaKotva } from '@/content/vyrobky';
-import { metadataStranky } from '@/lib/seo';
+import { metadataStranky, webSiteLd } from '@/lib/seo';
 import styles from './uvod.module.css';
 
 export const metadata = metadataStranky({
@@ -42,6 +43,7 @@ export default function UvodPage() {
 
   return (
     <>
+      <JsonLd data={webSiteLd()} />
       {/* 1. Hero: vstoupí jednou po načtení (data-enter, globals.css) */}
       <section
         className={`screen ${styles.hero}`}
@@ -71,15 +73,6 @@ export default function UvodPage() {
                 </Akce>
               </span>
             </div>
-            <ul
-              className={styles.fakta}
-              data-enter-krok
-              style={{ '--i': 3 } as React.CSSProperties}
-            >
-              {hero.fakta.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
           </div>
           <div className={styles.heroMedia}>
             <PhotoSlot
@@ -298,7 +291,7 @@ export default function UvodPage() {
                         pomer="1:1"
                         sizes="(min-width: 1024px) 240px, 50vw"
                       />
-                      <figcaption className={styles.krokPopisek}>Ruční nákres</figcaption>
+                      <figcaption className={styles.krokPopisek}>{k.nakres.popis}</figcaption>
                     </figure>
                     <figure className={`${styles.krokObraz} ${styles.krokDilna}`}>
                       <PhotoSlot
@@ -309,7 +302,7 @@ export default function UvodPage() {
                         pomer="1:1"
                         sizes="50vw"
                       />
-                      <figcaption className={styles.krokPopisek}>V dílně</figcaption>
+                      <figcaption className={styles.krokPopisek}>{k.dilna.popis}</figcaption>
                     </figure>
                   </div>
                 </li>

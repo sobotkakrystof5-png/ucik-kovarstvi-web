@@ -1,14 +1,14 @@
 /*
  * Tlačítka: jeden pár.
- * plna = hlavní akce, plocha v oranžovém žáru s tmavým písmem (5,69:1).
+ * plna = hlavní akce, plocha sazí s písmem kosti, v tmavých sekcích obráceně (14,24:1).
  * linka = vedlejší, vlasový rámeček popela na tmavé ploše.
- * Najetí: hlavní se „rozžhaví“ o stupeň (oranžová → žlutooranžová), vedlejší dostane rámeček v žáru;
+ * Najetí: hlavní zesvětlá o stupeň, vedlejší dostane plný rámeček v barvě textu;
  * obojí s krokem o 1 px nahoru. Stisk: 1 px dolů a scale(.985). Žádná záře ani stín (pravidlo 09).
  */
 .akce {
-  --b-bg: var(--accent);
-  --b-ink: var(--accent-ink);
-  --b-hover: var(--accent-hot);
+  --b-bg: var(--cta);
+  --b-ink: var(--cta-ink);
+  --b-hover: var(--cta-hover);
   --b-line: transparent;
   --b-line-hover: transparent;
 
@@ -39,7 +39,7 @@
   --b-ink: var(--ink);
   --b-hover: color-mix(in oklab, var(--ink) 6%, transparent);
   --b-line: var(--line-strong);
-  --b-line-hover: var(--accent);
+  --b-line-hover: var(--ink);
 }
 
 .velka {

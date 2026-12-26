@@ -46,6 +46,7 @@ export const omne = {
       nadpis: 'Jak přemýšlím o práci',
       text: [
         'Navazuji na tradice klasické kovařiny. Kde to práci pomůže, používám i nové technologie a postupy.',
+        'Ke kovařině patří i opravy starých kusů. Restauroval jsem meč z litoměřické katovny a kříž na kostele v Litoměřicích. V Lovosicích prošly mou dílnou ručičky veřejných hodin.',
       ],
       doplni: ['co ho na řemesle baví, čím se v práci řídí a čemu se dnes věnuje nejvíc'],
       foto: f('omne-remeslo-01', 'ruce s kladivem nad rozžhaveným kusem', 'Ruce kováře s kladivem nad rozžhaveným železem'),
@@ -57,25 +58,29 @@ export const omne = {
         'Když máte vlastní návrh, vyjdu z něj. Když ne, nakreslím Vám ho sám. Na papíře se dá všechno upravit dřív, než rozpálím výheň.',
       ],
       doplni: ['jak kreslí návrhy (tužka, měřítko, kolik variant), jak dlouho to trvá'],
-      foto: f('omne-nakres-01', 'ruční nákres vedle hotového výrobku podle něj', 'Ruční nákres Jiřího Učíka vedle hotového výrobku'),
-    },
-    {
-      id: 'zakazka',
-      nadpis: 'Zakázka, na kterou rád vzpomínám',
-      text: [],
-      doplni: ['jedna konkrétní zakázka: co to bylo, pro koho (bez jména, pokud nesouhlasí) a proč si ji pamatuje'],
-      foto: f('omne-zakazka-01', 'ta konkrétní zakázka, hotová na místě', 'Oblíbená zakázka Jiřího Učíka'),
+      // Skutečné fotky ze stávajícího webu klienta (staženo 2026-12-19)
+      foto: { ...f('omne-nakres-01', 'ruční nákres mříže s ornamentem', 'Ruční nákres kované mříže s ornamentem'), src: '/foto/realizace/zakazky-na-prani/rucni-nakres-mrize-s-ornamentem.jpg' },
     },
   ],
   dilna: {
     nadpis: 'Dílna',
     text: 'Dílnu mám v Žitenicích na adrese Litoměřická 3, kousek od Litoměřic. Návštěvu si prosím domluvte předem po telefonu.',
     doplni: 'krátký popis dílny (výheň, vybavení, jak dlouho tam kove)',
-    foto: f('omne-dilna-01', 'dílna v Žitenicích zvenku', 'Kovářská dílna v Žitenicích zvenku'),
+    foto: { ...f('omne-dilna-01', 'restaurování kostelního kříže v dílně', 'Kostelní kříž při restaurování v dílně'), src: '/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize.jpg' },
+  },
+  /**
+   * Fotka, kterou na konci složí 3D skládačka příběhu (4 dílky = 3 kapitoly + Dílna).
+   * Zatím dílna (restaurování kříže), po focení se vymění za portrét pana Učíka na výšku
+   * (deska má poměr 2:3, fotka se ořízne na střed). `sirka`/`vyska` = skutečné rozměry souboru.
+   */
+  skladacka: {
+    src: '/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize.jpg',
+    sirka: 1500,
+    vyska: 2000,
   },
   detaily: [
-    f('omne-detail-01', 'detail práce: kladivo a kovadlina', 'Kladivo na kovadlině'),
-    f('omne-detail-02', 'detail práce: rozžhavený kus v kleštích', 'Rozžhavené železo v kovářských kleštích'),
+    { ...f('omne-detail-01', 'ruční kresba kladiva a kleští', 'Ruční kresba kovářského kladiva a kleští'), src: '/foto/realizace/zakazky-na-prani/rucni-kresba-kovarskeho-naradi.jpg' },
+    { ...f('omne-detail-02', 'detail kované výplně brány', 'Detail kované brány Luční zvonce'), src: '/foto/realizace/brany-a-ploty/detail-brany-lucni-zvonce.jpg' },
     // Skutečná fotka ze stávajícího webu klienta (staženo 2026-12-19)
     { ...f('omne-detail-03', 'detail práce: hotový ornament zblízka', 'Detail kované mříže s listovým ornamentem a volutami'), src: '/foto/realizace/mrize-dvere-kovani/mriz-s-ornamentem-detail-2.jpg' },
   ],

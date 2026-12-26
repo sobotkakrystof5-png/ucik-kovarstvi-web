@@ -14,7 +14,7 @@ Technická fakta pro jakéhokoli AI asistenta (Claude Code, Cursor, Codex, Copil
 
 | Oblast | Volba | Zdroj |
 |---|---|---|
-| Framework | Next.js 16.3, App Router, Turbopack; React 19.3 | brief §3 |
+| Framework | Next.js 16.5.3, App Router, Turbopack; React 19.3 | brief §3 |
 | Jazyk | TypeScript 5.9 (strict, `noUncheckedIndexedAccess`), alias `@/*` → `src/*` | brief §3 |
 | Hosting | Vercel | brief §3 |
 | Styly | CSS Modules + globální tokeny v `src/styles/tokens.css` (rozhodnuto 2026-10-05) | brief §3, `memory/memory.md` |
@@ -51,10 +51,11 @@ UCIK - web /                 (pozor: mezera na konci názvu složky, cesty vždy
 │   ├── lib/security.ts      jediný zdroj CSP a hlaviček
 │   ├── styles/tokens.css    design tokeny (brief §2 + odvozené kvůli kontrastu)
 │   ├── app/                 layout.tsx, fonts.ts, globals.css, page.tsx, not-found.tsx
-│   ├── components/          akce/, photo-slot/, pohyb/ (Zvyrazneni), layout/ (Header, HlavniNavigace, MobilniMenu, MobilniLista, Footer, Wordmark), galerie/ (Galerie, Lightbox), vyrobky/ (NabidkaVyrobku)
+│   ├── components/          akce/, photo-slot/, pohyb/ (Zvyrazneni), intro/ (Intro), layout/ (Header, HlavniNavigace, MobilniMenu, MobilniLista, Footer, Wordmark), galerie/ (Galerie, Lightbox), vyrobky/ (NabidkaVyrobku)
 │   └── content/             kontakt.ts, vyrobky.ts (pracovní slugy), navigace.ts, brand.ts
 ├── public/.well-known/security.txt
-├── public/brand/            slot pro finální logo.svg (zatím prázdné)
+├── public/textura/          omitka.webp: pozadí stránky, generuje podklady/pozadi/generator.mjs (barva = token --bg)
+├── public/brand/            logo: logo-nazev.svg (hlavička), logo-svetle.svg (patička), logo.svg, znak.svg; zdroj v podklady/logo/
 ├── .github/workflows/security.yml
 └── .claude/
     ├── settings.json        hook → memory/activity.log
@@ -69,12 +70,12 @@ Přibude: routy podle brief §3, `src/app/sitemap.ts`, `src/app/robots.ts`, `src
 ## 4. Konvence
 
 - Obsah webu a commit zprávy česky. Commity krátké a věcné („přidání sekce Galerie + lightbox“), jako v ostatních projektech uživatele.
-- Design tokeny přesně podle brief §2 v `src/styles/tokens.css`: barvy `--bg`, `--surface`, `--ink`, `--muted`, `--inv-*`, linky `--line`/`--line-strong`/`--inv-line`, velikosti `--t-*`, rozestupy `--s-1` až `--s-10`, rytmus `--nav`/`--padt`/`--padb`/`--gut`/`--wrap`, rádius `--r-*`, pohyb `--m-*` a `--ease`. Žádné jiné barvy ani hodnoty mimo tokeny.
-- Tmavá sekce = `.tma` (přepíše tokeny lokálně), nejtmavší plocha = `.surface-inv`, průchod kroky = `PrubehPostupu` (`src/components/pohyb/`, zapisuje `data-aktivni`, `data-on` a `--p`), reference = `src/content/reference.ts` (jen skutečné, jinak `[DOPLNÍ KLIENT]`), plocha se vzorem podkov = `.vzor-podkovy`, záře výhně = `.vyhen` (slabší `.vyhen-tlumena`, poloha jádra `--vx`/`--vy`), žárová linka = `.zar-linka`, odhalení při scrollu = `.odhal`, číslo ve škále žáru = `.zar-cislo` + `--zar-i`, mřížka = `.wrap` + `.grid` (12 sloupců), sekce na obrazovku = `.screen`. Štítek nad H1 se nepoužívá. Chybějící text = `<em className="todo-klient">[DOPLNÍ KLIENT: …]</em>`.
+- Design tokeny přesně podle brief §2 v `src/styles/tokens.css`: barvy `--bg`, `--surface`, `--ink`, `--muted`, `--cta*` (tlačítka, v `.tma` a `.surface-inv` obrácené), `--accent` (jen drobné detaily, ne tlačítka), `--inv-*`, linky `--line`/`--line-strong`/`--inv-line`, velikosti `--t-*`, rozestupy `--s-1` až `--s-10`, rytmus `--nav`/`--padt`/`--padb`/`--gut`/`--wrap`, rádius `--r-*`, pohyb `--m-*` a `--ease`. Žádné jiné barvy ani hodnoty mimo tokeny.
+- Tmavá sekce = `.tma` (přepíše tokeny lokálně), nejtmavší plocha = `.surface-inv`, průchod kroky = `PrubehPostupu` (`src/components/pohyb/`, zapisuje `data-aktivni`, `data-on` a `--p`), skládačka příběhu na O mně = `SkladackaPribehu` (`src/components/skladacka/`, CSS 3D řízené jedinou proměnnou `--p`, tvary dílků v `geometrie.ts`), reference = `src/content/reference.ts` (jen skutečné, jinak `[DOPLNÍ KLIENT]`), plocha se vzorem podkov = `.vzor-podkovy`, záře výhně = `.vyhen` (slabší `.vyhen-tlumena`, poloha jádra `--vx`/`--vy`), žárová linka = `.zar-linka`, odhalení při scrollu = `.odhal`, číslo ve škále žáru = `.zar-cislo` + `--zar-i`, mřížka = `.wrap` + `.grid` (12 sloupců), sekce na obrazovku = `.screen`. Štítky nad nadpisy (eyebrows) se nepoužívají nikde na webu. Chybějící text = `<em className="todo-klient">[DOPLNÍ KLIENT: …]</em>`.
 - Chybějící text od klienta: `[DOPLNÍ KLIENT: co přesně]`.
 - Fotky: jen komponenta `PhotoSlot` s ID `stranka-sekce-01`, pevným `aspect-ratio` a popisným `alt` (brief §6). Výměna fotky = doplnění `src` v `src/content/`, žádný zásah do komponent.
-- Logo: dočasný textový wordmark v Albert Sans, slot `public/brand/logo.svg`. Favicon `src/app/icon.svg` je dočasná podkova ze vzoru webu.
-- Pohyb jen ve třech prvcích z brief §2 (vstup hera, zvýraznění slova, mikrointerakce). Při `prefers-reduced-motion: reduce` vše statické.
+- Logo: SVG v `public/brand/`, cesty a rozměry v `src/content/brand.ts`, komponenta `Wordmark` (hlavička: název UČÍK, patička: celé světlé logo). Favicona `src/app/icon.svg` = znak na sazích. Zdroj, varianty a generátor: `podklady/logo/`.
+- Pohyb jen podle seznamu v brief §2. Intro (`src/components/intro/`) je v root layoutu, časuje se v CSS; proměnná `--intro` v `globals.css` o něj posouvá vstup hera (`data-enter`). Data znaku `src/content/znak-intro.ts` generuje `podklady/logo/generator/intro.mjs`. Při `prefers-reduced-motion: reduce` vše statické.
 - „Chci podobné“: `mailto:kovarstvi.ucik@seznam.cz`, předmět „Poptávka: podobné jako [název realizace]“, v těle odkaz na fotku (brief §5).
 - Datový model realizace: `Realizace` v brief §5. Jeden zdroj dat pro galerii Realizací i lightboxy boxů na `/vyrobky` (`sekceVyrobku()` v `src/content/vyrobky.ts`).
 - Slugy v brief §3 jsou pracovní, finální vzniknou ve fázi 0 a zapíšou se do `memory/keywords.md`. Struktura (6 skupin a 16 kategorií jako sekce a boxy na `/vyrobky`, ostatní stránky) se nemění. Po spuštění se slugy nemění vůbec.
@@ -160,10 +161,18 @@ Každá změna obsahu tohoto souboru jde ve stejném kroku i do changelogu v `me
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

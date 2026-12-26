@@ -1,7 +1,6 @@
 /*
- * O mně jako příběh: portrét na levé lince, pak kapitoly. Text začíná na levé
- * lince (sloupce 1–5), fotka od dělicí linky (sloupec 7); každá druhá kapitola
- * obráceně, ať stránka čte jako listování, ne jako šablona.
+ * O mně: portrét na levé lince, pak skládačka příběhu (vlastní styly v
+ * components/skladacka), nakonec detaily z práce.
  */
 .portret {
   display: grid;
@@ -12,42 +11,6 @@
 
 .portret > * {
   grid-column: 1 / span 5;
-}
-
-.kapitola {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--s-5);
-  row-gap: var(--s-6);
-  align-items: end;
-  padding-block: var(--s-9);
-  border-top: 1px solid var(--line);
-  scroll-margin-top: var(--nav);
-}
-
-.text {
-  grid-column: 1 / span 5;
-  grid-row: 1;
-}
-
-.text > p {
-  margin-top: var(--s-4);
-  max-width: 46ch;
-  font-size: var(--t-lead);
-  line-height: 1.55;
-}
-
-.foto {
-  grid-column: 7 / span 6;
-  grid-row: 1;
-}
-
-.obracene .text {
-  grid-column: 8 / span 5;
-}
-
-.obracene .foto {
-  grid-column: 1 / span 6;
 }
 
 .details {
@@ -65,13 +28,8 @@
 }
 
 @media (max-width: 1023px) {
-  .portret > *,
-  .text,
-  .foto,
-  .obracene .text,
-  .obracene .foto {
+  .portret > * {
     grid-column: 1 / -1;
-    grid-row: auto;
   }
 
   .details li {
@@ -88,7 +46,6 @@
     padding-bottom: var(--s-8);
   }
 
-  .kapitola,
   .details {
     padding-block: var(--s-8);
   }

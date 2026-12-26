@@ -19,7 +19,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .heroText .heroZar {
-    animation: zar-vstup 1600ms var(--ease-enter) 450ms both;
+    animation: zar-vstup 1600ms var(--ease-enter) both;
+    animation-delay: calc(var(--intro, 0ms) + 450ms);
     animation-timeline: auto;
   }
 }
@@ -35,31 +36,6 @@
   to {
     transform: scaleX(1);
     filter: none;
-  }
-}
-
-/* Tři fakta pod tlačítky: tři sloupce, každý pod vlasovou linkou */
-.fakta {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-4);
-  list-style: none;
-  padding: 0;
-  margin-top: var(--s-7);
-  font-size: var(--t-small);
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-.fakta li {
-  padding-top: var(--s-3);
-  border-top: 1px solid var(--line-strong);
-}
-
-@media (max-width: 639px) {
-  .fakta {
-    grid-template-columns: 1fr;
-    gap: var(--s-3);
   }
 }
 
@@ -438,6 +414,11 @@
   margin-top: var(--s-2);
   font-size: var(--t-label);
   color: var(--muted);
+}
+
+/* Popisek bere `popis` z postup.ts (malým písmenem), první písmeno zvětší CSS */
+.krokPopisek::first-letter {
+  text-transform: uppercase;
 }
 
 .krokDilna {

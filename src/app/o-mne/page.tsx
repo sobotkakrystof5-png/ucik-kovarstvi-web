@@ -1,5 +1,6 @@
 import { PhotoSlot } from '@/components/photo-slot/PhotoSlot';
 import { HlavickaStranky } from '@/components/stranka/HlavickaStranky';
+import { SkladackaPribehu } from '@/components/skladacka/SkladackaPribehu';
 import { ZavolejteMi } from '@/components/stranka/ZavolejteMi';
 import { omne } from '@/content/omne';
 import { metadataStranky } from '@/lib/seo';
@@ -8,8 +9,8 @@ import styles from './o-mne.module.css';
 export const metadata = metadataStranky({ ...omne.seo, cesta: '/o-mne' });
 
 /**
- * O mně jako příběh (osobní směr webu, 2026-12-19): portrét, pak kapitoly,
- * fotka a text se střídají stranou (levá linka / dělicí linka), dílna, detaily.
+ * O mně jako příběh (osobní směr webu, 2026-12-19): portrét, pak kapitoly jako 3D skládačka
+ * (každá kapitola = dílek, Dílna ji dokončí), nakonec detaily z práce.
  */
 export default function OMnePage() {
   const { portret, kapitoly, dilna, detaily } = omne;
@@ -34,58 +35,14 @@ export default function OMnePage() {
         />
       </div>
 
-      {kapitoly.map((k, i) => (
-        <section
-          key={k.id}
-          id={k.id}
-          className={`wrap ${styles.kapitola} ${i % 2 ? styles.obracene : ''}`}
-          aria-labelledby={`${k.id}-nadpis`}
-        >
-          <div className={styles.text}>
-            <h2 id={`${k.id}-nadpis`}>{k.nadpis}</h2>
-            {k.text.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            {k.doplni.map((d) => (
-              <p key={d}>
-                <em className="todo-klient">[DOPLNÍ KLIENT: {d}]</em>
-              </p>
-            ))}
-          </div>
-          {k.foto && (
-            <div className={styles.foto}>
-              <PhotoSlot
-                id={k.foto.id}
-                popis={k.foto.popis}
-                alt={k.foto.alt}
-                src={k.foto.src}
-                pomer="3:2"
-                sizes="(min-width: 64rem) 50vw, 100vw"
-              />
-            </div>
-          )}
-        </section>
-      ))}
-
-      <section className={`wrap ${styles.kapitola}`} aria-labelledby="dilna-nadpis">
-        <div className={styles.text}>
-          <h2 id="dilna-nadpis">{dilna.nadpis}</h2>
-          <p>{dilna.text}</p>
-          <p>
-            <em className="todo-klient">[DOPLNÍ KLIENT: {dilna.doplni}]</em>
-          </p>
-        </div>
-        <div className={styles.foto}>
-          <PhotoSlot
-            id={dilna.foto.id}
-            popis={dilna.foto.popis}
-            alt={dilna.foto.alt}
-            src={dilna.foto.src}
-            pomer="3:2"
-            sizes="(min-width: 64rem) 50vw, 100vw"
-          />
-        </div>
-      </section>
+      <SkladackaPribehu
+        kroky={[
+          ...kapitoly.map(({ id, nadpis, text, doplni, foto }) => ({ id, nadpis, text, doplni, foto })),
+          // Dílna bez vlastní fotky: tu na konci složí skládačka
+          { id: 'dilna', nadpis: dilna.nadpis, text: [dilna.text], doplni: [dilna.doplni] },
+        ]}
+        obraz={omne.skladacka}
+      />
 
       <ul className={`wrap ${styles.details}`} aria-label="Detaily z práce">
         {detaily.map((d) => (

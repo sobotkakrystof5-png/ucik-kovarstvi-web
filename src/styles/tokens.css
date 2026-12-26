@@ -1,35 +1,37 @@
 /*
  * Design tokeny: „Výheň na světle“ (2026-12-19, na pokyn uživatele: světlý, minimalistický základ).
  *
- * Plocha je nebělené plátno: světlá s náznakem krémové (na pokyn uživatele 2026-12-19). Sytost
- * je záměrně nízká a vedle ní není zlatá ani patkové písmo, aby nevznikla krémovo-zlatá paleta
- * z pravidla 06 anti-ai-slop-web. Ve tmě má text barvu kosti místo studeného popela. Text barvy sazí. Jediná barva navíc je ŠKÁLA ŽÁRU OCELI:
+ * Plocha je ručně natřená vápenná omítka: světlá, čistá krémová (od 2026-12-26 místo tmavšího plátna,
+ * které uživateli nesedělo). Vedle ní není zlatá ani patkové písmo, aby nevznikla krémovo-zlatá paleta
+ * z pravidla 06 anti-ai-slop-web. Ve tmě má text barvu kosti. Text barvy sazí. Jediná barva navíc je ŠKÁLA ŽÁRU OCELI:
  * kovář odhaduje teplotu podle barvy žhavení (temně červená ~650 °C → třešňová ~800 °C →
  * oranžová ~1000 °C → žlutá ~1100 °C → bílý žár). Gradienty na webu jsou jen tahle škála.
  * Tma je jen v sekcích, kde dává smysl (postup kování, závěr, patička): třída .tma níže.
  * slop-exception: 03, gradienty výslovně chtěl uživatel (2026-12-19); jen škála žáru, žádný mesh/blob ani fialová.
  *
- * Kontrast WCAG (změřeno 2026-12-19):
- *   světlé: ink/bg 14,88:1 · ink/surface 12,97:1 · muted/bg 6,06:1 · muted/surface 5,28:1
- *           accent-ink/accent (tlačítko) 5,44:1 · accent-text/bg 4,57:1 (na surface jen 3,99:1, tam ne malý text)
- *   tma:    ink/bg 14,90:1 · muted/bg 7,20:1 · muted/okuj 6,59:1 · zar-zluta/bg 9,17:1 · accent/bg 5,69:1
+ * Kontrast WCAG (změřeno 2026-12-26):
+ *   světlé: ink/bg 15,98:1 · ink/surface 14,28:1 · muted/bg 6,51:1 · muted/surface 5,82:1
+ *           cta-ink/cta (tlačítko) 14,24:1, při najetí 10,19:1 · accent-text/bg 4,91:1, v nejtmavším tahu omítky 4,66:1
+ *           (na surface jen 4,39:1, tam ne malý text)
+ *   tma:    ink/bg 13,94:1 · muted/bg 6,74:1 · muted/okuj 5,99:1 · zar-zluta/bg 8,57:1 · accent/bg 5,32:1
  *   zar-tresen na tmě jen 2,54:1: nikdy na text, jen plochy a linky.
  */
 
 :root {
   /* Plochy a text (světlý základ) */
-  --bg: #f2e9d8; /* nebělené plátno: hlavní plocha */
-  --surface: #e6dac3; /* režné plátno: výplň fotek a placeholderů, plocha Kováře */
+  --bg: #f8f1e5; /* vápenná omítka: hlavní plocha */
+  --surface: #efe4d4; /* omítka ve stínu: výplň fotek a placeholderů, plocha Kováře */
   --ink: #1b1613; /* saze: text, linky */
   --muted: #5d554e; /* štítky, data, doplňky */
-  --accent: #e8662a; /* oranžový žár: hlavní tlačítko */
-  --accent-hot: #f08a3e; /* tlačítko při najetí: kov se „rozžhaví“ o stupeň */
-  --accent-ink: #1b1613;
+  --cta: #1b1613; /* hlavní tlačítko: saze (od 2026-12-26 místo oranžového žáru, na pokyn uživatele) */
+  --cta-hover: #3a302a; /* tlačítko při najetí: o stupeň světlejší */
+  --cta-ink: #efe4cf; /* písmo tlačítka: kost */
+  --accent: #e8662a; /* oranžový žár: jen drobné detaily (focus, podtržení, mapa), ne tlačítka */
   --accent-text: #b8411a; /* žár jako barva textu na světlé ploše (čísla, štítky) */
 
   /* Tmavé plochy (patička, mobilní menu, lightbox: .surface-inv) */
-  --inv-bg: #120e0c;
-  --inv-surface: #1f1814;
+  --inv-bg: #19130f;
+  --inv-surface: #251d18;
   --inv-ink: #efe4cf;
   --inv-muted: #a99f91;
 
@@ -80,7 +82,7 @@
   --s-10: 128px;
 
   /* Rytmus (system.md, desktop) */
-  --nav: 72px;
+  --nav: 96px;
   --padt: 120px;
   --padb: 72px;
   --gut: 80px;
@@ -116,21 +118,24 @@
  */
 .tma,
 .surface-inv {
-  --bg: #15110e; /* saze */
-  --surface: #211a15; /* okuj */
+  --bg: #1e1814; /* saze */
+  --surface: #2a221c; /* okuj */
   --ink: #efe4cf; /* kost */
   --muted: #a99f91;
   --accent-text: #f5a43a;
-  --line: color-mix(in oklab, #efe4cf 12%, #15110e);
-  --line-strong: color-mix(in oklab, #efe4cf 36%, #15110e);
+  --cta: #efe4cf; /* ve tmě obráceně: kost s písmem sazí */
+  --cta-hover: #fff8ea;
+  --cta-ink: #1b1613;
+  --line: color-mix(in oklab, #efe4cf 12%, #1e1814);
+  --line-strong: color-mix(in oklab, #efe4cf 36%, #1e1814);
   background-color: var(--bg);
   color: var(--ink);
   color-scheme: dark;
 }
 
 .surface-inv {
-  --bg: #120e0c;
-  --surface: #1f1814;
+  --bg: #19130f;
+  --surface: #251d18;
 }
 
 @media (max-width: 1023px) {
@@ -141,7 +146,7 @@
 
 @media (max-width: 639px) {
   :root {
-    --nav: 56px;
+    --nav: 64px;
     --padt: 96px;
     --padb: 48px;
     --gut: 24px;

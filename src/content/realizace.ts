@@ -3,8 +3,8 @@
  * (web-project-brief.md §5).
  *
  * Od 2026-12-19 skutečné fotky ze stávajícího webu klienta (fotky-realizaci.ts).
- * Jen část „Z dílny“ zůstává ukázková (`ukazka: true`, `src: null`): fotky dílny
- * na starém webu nejsou, dodá je klient. `misto` a `rok` se nikdy nedoplňují odhadem.
+ * Část „Z dílny“ má nákresy, vzorky a restaurování v dílně a dvě ukázková místa
+ * (`ukazka: true`) pro pana Učíka při práci, ta dodá klient. `misto` a `rok` se nikdy nedoplňují odhadem.
  */
 import { fotkyRealizaci } from './fotky-realizaci';
 import { kontakt } from './kontakt';
@@ -112,11 +112,11 @@ export const casti: CastInfo[] = [
   {
     slug: 'z-dilny',
     nazev: 'Z dílny',
-    obsah: 'Najdete tu výheň, práci u kovadliny, rozpracované kusy a nákresy.',
+    obsah: 'Najdete tu ruční nákresy a vzorky výplní, podle kterých výrobky vznikají, a práci rozdělanou v dílně.',
     seo: {
       title: 'Z kovářské dílny v Žitenicích',
       description:
-        'Výheň, práce u kovadliny, rozpracované kusy a ruční nákresy. Nahlédněte do kovářské dílny Jiřího Učíka v Žitenicích u Litoměřic.',
+        'Ruční nákresy, vzorky kovaných výplní a restaurování kostelního kříže. Nahlédněte do kovářské dílny Jiřího Učíka v Žitenicích u Litoměřic.',
     },
   },
 ];
@@ -124,24 +124,13 @@ export const casti: CastInfo[] = [
 /** Střídání poměrů u ukázkových položek bez fotky (část „Z dílny“). */
 const POMERY: Pomer[] = ['3:2', '4:5', '1:1', '3:2', '4:5', '3:2', '1:1', '4:5', '3:2'];
 
-// Z dílny: místa pro fotky, které na starém webu nejsou (výheň, práce u kovadliny…)
-const zDilny = [
-  'Výheň',
-  'Práce u kovadliny',
-  'Rozpracovaný kus',
-  'Ruční nákres na ponku',
-  'Rozžhavené železo',
-  'Nářadí v dílně',
-  'Kování voluty',
-  'Dílna v Žitenicích',
-  'Hotový kus před povrchovou úpravou',
-];
+// Z dílny: místa pro fotky s panem Učíkem při práci, dodá je klient (focení).
+const zDilny = ['Práce u kovadliny', 'Kování voluty'];
 
 const cislo = (i: number) => String(i + 1).padStart(2, '0');
 
 export const realizace: Realizace[] = [
   ...casti
-    .filter((c) => c.slug !== 'z-dilny')
     .flatMap((c) =>
       fotkyRealizaci
         .filter((f) => f.cast === c.slug)
@@ -162,7 +151,7 @@ export const realizace: Realizace[] = [
     ),
   ...zDilny.map(
     (nazev, i): Realizace => ({
-      id: `realizace-z-dilny-${cislo(i)}`,
+      id: `realizace-z-dilny-${cislo(fotkyRealizaci.filter((f) => f.cast === 'z-dilny').length + i)}`,
       nazev,
       cast: 'z-dilny',
       alt: `${nazev}, Kovářství Jiří Učík`,

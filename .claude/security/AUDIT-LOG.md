@@ -41,7 +41,51 @@ Zůstává otevřené: ověření hlaviček na preview URL (krok 15), kontakt v 
 - Fixed: (1) `Mapa.module.css`, text odkazu v uhlu, měď jen v podtržení; (4) fallback na `gtimeout` / bez limitu.
 - Left open: (2) zmizí s fotkami; (3) výkon Úvodu, rozhodnutí na uživateli (nonce vs. statické renderování), preloady fontů; Safari a ruční průchod klávesnicí na preview; `security.txt` Contact.
 
+## 2026-12-19 — audit (preview s fotkami ze starého webu)
+- Target: https://kovarstvi-ucik-oq2xzs9qm-sobotkakrystof5-pngs-projects.vercel.app (preview za Vercel Authentication, ověřeno přes `vercel curl` s automatickým bypassem; token se nikam neukládá), commit d76339d.
+- Result: všech 10 hlaviček z brief §7 přítomno beze změny, CSP enforcing s nonce a `strict-dynamic`, bez `unsafe-eval`, bez wildcardů, `x-robots-tag: noindex`, bez cookies. Routy /, /vyrobky, /realizace, /realizace/[cast], /o-mne, /kontakt, robots.txt, sitemap.xml 200; /neexistuje, /.env, /.git/config 404. Fotky z `public/foto/realizace/` i přes `/_next/image` 200 image/jpeg. `tel:` a `mailto:` v HTML správně, „Chci podobné“ s předvyplněným předmětem i tělem.
+- Findings: žádné nové. `security-check.sh` (TLS, DNS) tentokrát nespuštěn, doména i platforma beze změny od auditu 2026-10-06. Konzole a responzivita ověřeny na lokálním buildu, ne v prohlížeči na preview (vyžaduje přihlášení do Vercelu).
+- Opraveno: nic. Necommitnutý `varianta-b-hashe.patch` (jiná session) nenasazen.
+
+## 2026-12-19 — review + audit (preview se 3D skládačkou na O mně)
+- Review (`web-security-review`): změny od dddd5d8 (skládačka `src/components/skladacka/*`, O mně, logo v hlavičce). Žádné nové vstupy, API, env proměnné, `dangerouslySetInnerHTML` ani externí skripty; logo statické SVG. Gitleaks: 9 commitů, bez nálezu.
+- Target: https://kovarstvi-ucik-bofu7mxgi-sobotkakrystof5-pngs-projects.vercel.app (`vercel inspect` → target preview), commit 92b6681.
+- Result: 10 hlaviček z brief §7 beze změny, CSP enforcing s nonce a `strict-dynamic`, `x-robots-tag: noindex`. /, /o-mne, /vyrobky, /realizace, /kontakt, robots.txt, sitemap.xml 200; /neexistuje, /.env, /.git/config 404. Na /o-mne všech 5 `clipPath` skládačky v HTML.
+- Findings: žádné nové. Trvá: `next` 16.3.8 s kritickými zranitelnostmi (CI, oprava v 16.5.3), povýšit před produkcí.
+- Opraveno: nic.
+
+## 2026-12-19 — upgrade Next.js 16.5.3 (PR #2)
+- Důvod: CI `dependencies` padal od 2026-11-30, `next` 16.3.8 měl kritické zranitelnosti (mj. RCE v Image Optimization API GHSA-2464-fhr4-w9xw) a `semver` středně závažnou.
+- Změna: `next` 16.5.3 (připnuto), `eslint-config-next` ^16.5.3, `npm audit fix` pro semver. Větev `upgrade-next` z `origin/main`, PR #2. Kód beze změny.
+- Ověřeno: `npm audit --omit=dev` 0 zranitelností, lint, typecheck, build. Lokální produkční server: stránky 200, /neexistuje 404, HSTS, X-Frame-Options, nosniff a CSP s nonce přítomné, `/_next/image` 200 image/jpeg. V prohlížeči hydratace bez chyb, lightbox funguje. CI na PR: dependencies, secrets a Vercel prošly.
+- Opraveno: zranitelnosti `next` a `semver`.
+
+## 2026-12-19 — audit (preview „Výheň na světle“, větší logo)
+- Target: https://kovarstvi-ucik-kne9ksrre-sobotkakrystof5-pngs-projects.vercel.app (`vercel inspect` → target preview), commit 1fafc04 z čistého worktree.
+- Review: gitleaks c6939f4..1fafc04 bez nálezu; změny jen CSS, logo a dokumentace, žádné nové vstupy, skripty ani hostname.
+- Result: 10 hlaviček z brief §7 beze změny, CSP s nonce, `x-robots-tag: noindex`. Stránky 200, /neexistuje a /.env 404.
+- Findings: žádné nové. Trvá: větev `redesign` na `next` 16.3.8 (kritické zranitelnosti), oprava 16.5.3 v `main`, sloučit před produkcí.
+- Opraveno: nic.
+
+## 2026-12-19 — audit (preview po sloučení main, Next.js 16.5.3)
+- Target: https://kovarstvi-ucik-al4d8bda8-sobotkakrystof5-pngs-projects.vercel.app (target preview), merge b905385 z čistého worktree.
+- Result: `npm audit --omit=dev` 0 zranitelností. Hlavičky z brief §7 beze změny, CSP s nonce, noindex. Stránky 200, /neexistuje a /.env 404, `/_next/image` 200.
+- Findings: žádné. Zranitelnosti `next` 16.3.8 na `redesign` odstraněny.
+- Opraveno: `next` 16.5.3 i na `redesign`.
+
 ## Incidenty
 
 ### 2026-10-06 — omylem veřejný produkční deploy
 První `vercel deploy --target=preview` nového projektu Vercel nasadil jako Production, `kovarstvi-ucik.vercel.app` byl asi 15 minut veřejný bez ochrany a bez noindex (nehotový obsah, žádná tajemství). Deploy smazán `vercel remove`, adresa vrací 404. Prevence: u nového projektu nejdřív `vercel link`, po každém deployi `vercel inspect` → target.
+
+## 2026-12-26 — review (před commitem a preview)
+Spouštěč: nové pozadí „vápenná omítka“ a SEO Úvodu (JSON-LD).
+Rozsah: změněné soubory, `dangerouslySetInnerHTML` (jen `JsonLd`, statická data, `<` escapované), `process.env`, tajemství, závislosti.
+Výsledek: bez nálezu. `npm audit --omit=dev` 0 zranitelností. Gitleaks: 12 nálezů jen v ignorované `.next/` (dočasné klíče buildu), v repu nic.
+Opraveno: nic, nebylo co. CSP, hlavičky ani závislosti beze změny.
+
+## 2026-12-26 — audit (preview, tlačítka v barvě sazí)
+- Target: https://kovarstvi-ucik-dv0av6eqo-sobotkakrystof5-pngs-projects.vercel.app (`vercel inspect` → target preview), commit 3084ed8 z čistého worktree.
+- Review: gitleaks e5d8a0d..3084ed8 bez nálezu, `npm audit --omit=dev` 0. Změny jen CSS, texty a tvary dílků skládačky, žádné nové vstupy, skripty ani hostname.
+- Result: hlavičky z brief §7 beze změny, CSP s nonce, `x-robots-tag: noindex`, bez přihlášení 302. Stránky 200, /neexistuje a /.env 404.
+- Findings: žádné. Opraveno: nic.

@@ -120,7 +120,7 @@ export function Lightbox({ lb, fotky }: Props) {
                 alt={aktualni.alt}
                 pomer={aktualni.pomer}
                 src={aktualni.src}
-                sizes="100vw"
+                sizes={`min(100vw, calc((100vh - 13rem) * ${POMER_CISLO[aktualni.pomer]}))`}
                 ton="uhel"
               />
             </div>

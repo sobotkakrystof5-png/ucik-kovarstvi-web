@@ -1,0 +1,128 @@
+/*
+ * Intro: 2000 ms celkem.
+ *   0–1050     znak se vytáhne jedním tahem (rovná noha → oblouk → voluta → kulička)
+ *   500–1100   dva řádky nápisu
+ *   750–1500   žárová linka
+ *   1500–1720  znak a nápis zmizí dřív než plocha, aby se nekřížily s nadpisem hera
+ *   1620–2000  plocha se rozplyne; pod ní už nastupuje hero (globals.css, --intro)
+ * Plocha je stejná omítka na stejném místě jako pozadí stránky, takže přechod nemá šev.
+ */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: var(--gut);
+  background: var(--bg) url('/textura/omitka.webp') 50% 0 / 1280px;
+  color: var(--ink);
+  animation: intro-odchod 380ms var(--ease) 1620ms both;
+}
+
+.intro[data-intro='preskoceno'] {
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+  transition:
+    opacity 180ms var(--ease),
+    visibility 0s 180ms;
+}
+
+.sestava {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: clamp(1.75rem, 3vw, 3rem);
+  row-gap: var(--s-6);
+  animation: intro-sestava 220ms var(--ease) 1500ms both;
+}
+
+.znak {
+  width: clamp(7.5rem, 13vw, 11.5rem);
+  height: auto;
+}
+
+.osa {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 100;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  animation: intro-tah 1050ms cubic-bezier(0.42, 0, 0.2, 1) both;
+}
+
+.napis {
+  max-width: none;
+  font-size: clamp(1.875rem, 1.2rem + 3vw, 3.75rem);
+  line-height: 1.12;
+  letter-spacing: var(--display-tracking-xl);
+  white-space: nowrap;
+}
+
+.napis span {
+  display: block;
+  animation: intro-napis 520ms var(--ease-enter) 500ms both;
+}
+
+.napis span + span {
+  color: var(--muted);
+  animation-delay: 580ms;
+}
+
+.linka {
+  grid-column: 1 / -1;
+  height: 3px;
+  background: var(--zar);
+  mask-image: linear-gradient(90deg, #000 60%, transparent);
+  transform-origin: left center;
+  animation: intro-linka 750ms var(--ease-enter) 750ms both;
+}
+
+/* Mobil: znak nad nápisem, obojí od levé linky jako hero */
+@media (max-width: 639px) {
+  .sestava {
+    grid-template-columns: auto;
+    row-gap: var(--s-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+@keyframes intro-tah {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes intro-napis {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+@keyframes intro-linka {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes intro-sestava {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-odchod {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

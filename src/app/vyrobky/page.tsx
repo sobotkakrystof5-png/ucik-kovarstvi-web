@@ -26,7 +26,8 @@ export default function VyrobkyPage() {
         uvod={
           <p>
             Všechno vyrábím na zakázku, podle Vašeho návrhu nebo podle svého. Když na výrobek kliknete,
-            otevřou se fotky, a u každé mi můžete rovnou napsat, že chcete něco podobného.
+            otevřou se fotky, a u každé mi můžete rovnou napsat, že chcete něco podobného. Zaměření i návrh
+            máte zdarma, cena se pak odvíjí od toho, kolik je na výrobku práce a materiálu a jak daleko ho vezu.
           </p>
         }
         drobky={[{ nazev: 'Výrobky', href: '/vyrobky' }]}
@@ -46,7 +47,7 @@ export default function VyrobkyPage() {
 
       <ZavolejteMi
         nadpis="Nevidíte, co hledáte?"
-        veta="Zavolejte mi a popište, co potřebujete. Dělám i zakázky na přání."
+        veta="Popište mi po telefonu, co potřebujete, nebo pošlete fotku místa a přibližné rozměry. Dělám i zakázky na přání."
       />
     </>
   );

@@ -29,7 +29,9 @@ html {
 
 body {
   min-height: 100svh;
-  background-color: var(--bg);
+  /* Ručně natřená vápenná omítka, dlaždice z podklady/pozadi/generator.mjs. Leží pod obsahem,
+     takže fotky a text zůstávají čisté. */
+  background: var(--bg) url('/textura/omitka.webp') 50% 0 / 1280px;
   color: var(--ink);
   font-family: var(--font-text);
   font-size: var(--t-body);
@@ -169,15 +171,14 @@ a {
 }
 
 /*
- * Plocha popela s jemným vzorem podkov (přání uživatele 2026-12-19).
- * Vlastní kresba: podkova s drážkou a otvory na hřebíky, ve dvou polohách, posunutý raport,
- * aby vzor nepůsobil jako mřížka. Kresba 4 % sazí na ploše popela, otvory v barvě plochy.
+ * Plocha s jemným vzorem podkov (přání uživatele 2026-12-19, překresleno 2026-12-26).
+ * Drobná podkova jen vlasovou linkou, půlený raport jako na jemné tapetě, aby nerušila text.
  * Pan Učík koně nepodkovává: podkova je motiv řemesla, ne nabízená služba.
  */
 .vzor-podkovy {
-  background-color: var(--surface);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168' viewBox='0 0 168 168'%3E%3Cdefs%3E%3Cg id='p'%3E%3Cpath d='M-11 -13 C-15.5 -3 -15.5 6 -11 12 C-6.5 17.5 6.5 17.5 11 12 C15.5 6 15.5 -3 11 -13' fill='none' stroke='%231b1613' stroke-opacity='.04' stroke-width='5.6' stroke-linecap='square'/%3E%3Cpath d='M-11 -13 C-15.5 -3 -15.5 6 -11 12 C-6.5 17.5 6.5 17.5 11 12 C15.5 6 15.5 -3 11 -13' fill='none' stroke='%23e6dac3' stroke-width='1.3' stroke-dasharray='1.6 4.2' stroke-dashoffset='1'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23p' transform='translate(42 44) rotate(-8)'/%3E%3Cuse href='%23p' transform='translate(126 128) rotate(172)'/%3E%3C/svg%3E");
-  background-size: 168px 168px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Cg fill='none' stroke='%231b1613' stroke-opacity='.075' stroke-linejoin='round'%3E%3Cpath d='M-7 -9 C-10.5 -2 -10 5 -6.6 8.6 C-3.4 11.8 3.4 11.8 6.6 8.6 C10 5 10.5 -2 7 -9 L4.2 -8.2 C6.6 -2 6.4 3 4 5.8 C2 7.9 -2 7.9 -4 5.8 C-6.4 3 -6.6 -2 -4.2 -8.2 Z' transform='translate(28 28)'/%3E%3Cpath d='M-7 -9 C-10.5 -2 -10 5 -6.6 8.6 C-3.4 11.8 3.4 11.8 6.6 8.6 C10 5 10.5 -2 7 -9 L4.2 -8.2 C6.6 -2 6.4 3 4 5.8 C2 7.9 -2 7.9 -4 5.8 C-6.4 3 -6.6 -2 -4.2 -8.2 Z' transform='translate(84 84)'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 112px,
+    var(--surface);
 }
 
 /* ---------- Mřížka a sekce ---------- */
@@ -245,18 +246,6 @@ a {
   color: var(--inv-muted);
 }
 
-.stitek {
-  display: block;
-  font-size: var(--t-label);
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--muted);
-}
-
-.surface-inv .stitek {
-  color: var(--inv-muted);
-}
-
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -276,8 +265,8 @@ a {
   top: var(--s-3);
   z-index: 100;
   padding: var(--s-3) var(--s-5);
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--cta);
+  color: var(--cta-ink);
   font-weight: 500;
   border-radius: var(--r-btn);
   transform: translateY(-200%);
@@ -306,17 +295,24 @@ main:focus {
  * Při omezeném pohybu nic, hero stojí, jak je napsané.
  */
 @media (prefers-reduced-motion: no-preference) {
+  /* Po otevření webu čeká hero na konec intra (src/components/intro/), při navigaci uvnitř webu ne */
+  body:has([data-intro='bezi']) {
+    --intro: 1600ms;
+  }
+
   [data-enter] h1 {
     animation: vstup-nadpis 700ms var(--ease-enter) both;
+    animation-delay: var(--intro, 0ms);
   }
 
   [data-enter] [data-enter-krok] {
     animation: vstup-krok 520ms var(--ease-enter) both;
-    animation-delay: calc(340ms + var(--i, 0) * 60ms);
+    animation-delay: calc(var(--intro, 0ms) + 340ms + var(--i, 0) * 60ms);
   }
 
   [data-enter] [data-enter-media] {
     animation: vstup-media 1100ms var(--ease-enter) both;
+    animation-delay: var(--intro, 0ms);
   }
 }
 
@@ -348,20 +344,6 @@ main:focus {
  * ========================================================================== */
 
 /*
- * Jemný šum přes celou stránku, aby plochy nepůsobily jako digitálně čisté (vápno, okuj).
- * Zrno: SVG feTurbulence v data URI (CSP img-src data: je povolené), tmavý šum 4,5 % krytí, neklikatelné.
- */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .06 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/*
  * Světlo výhně: plocha, kterou zespodu osvětluje žár. Dvě vrstvy:
  * ::before stálá záře (třešňová do oranžové, eliptická, u spodní hrany),
  * ::after jasnější jádro, které pomalu doutná (dýchá jako uhlíky po přiložení měchu).
@@ -378,7 +360,9 @@ body::before {
 .vyhen::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: auto 0 0;
+  /* Záře drží u spodní hrany i ve velmi vysoké sekci (Jak pracuji), jinak se rozlije do hněda */
+  height: min(100%, 30rem);
   z-index: -1;
   pointer-events: none;
 }
