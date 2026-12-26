@@ -3,12 +3,12 @@
 > Aktuální stav. Přepisuje se, historie je v ostatních souborech.
 > Číst na začátku každé session (CLAUDE.md §0).
 
-**Naposledy aktualizováno:** 2026-12-26, nové pozadí (lokální textura `public/textura/omitka.webp`, CSP, hlavičky ani závislosti beze změny). Předtím 2026-12-19, 3D skládačka na O mně (čisté CSS a vlastní klientská komponenta bez knihovny, CSP, hlavičky ani závislosti beze změny). Předtím fotky ze starého webu klienta v `public/foto/realizace/` (lokální soubory zmenšené a bez EXIF/GPS, `images.remotePatterns` zůstává prázdné, CSP, hlavičky ani závislosti beze změny). Předtím téhož dne vzhled „Výheň na světle“ a `PrubehPostupu`, také bez bezpečnostních změn.
+**Naposledy aktualizováno:** 2026-12-26, tlačítka v barvě sazí a kratší O mně (CSS a texty, CSP, hlavičky ani závislosti beze změny). Předtím 2026-12-26, nové pozadí (lokální textura `public/textura/omitka.webp`, CSP, hlavičky ani závislosti beze změny). Předtím 2026-12-19, 3D skládačka na O mně (čisté CSS a vlastní klientská komponenta bez knihovny, CSP, hlavičky ani závislosti beze změny). Předtím fotky ze starého webu klienta v `public/foto/realizace/` (lokální soubory zmenšené a bez EXIF/GPS, `images.remotePatterns` zůstává prázdné, CSP, hlavičky ani závislosti beze změny). Předtím téhož dne vzhled „Výheň na světle“ a `PrubehPostupu`, také bez bezpečnostních změn.
 
 ## Projekt
 
 - Web: https://kovarstviucik.cz (zatím nenasazeno, doména nepřepnuta)
-- Hosting: Vercel, projekt `sobotkakrystof5-pngs-projects/kovarstvi-ucik`, jen preview deploye (Vercel Authentication `all_except_custom_domains`, noindex). Produkční deploy žádný. Poslední preview: https://kovarstvi-ucik-a8algelzd-sobotkakrystof5-pngs-projects.vercel.app (2026-12-26, commit 278fca3). Funkce v regionu `iad1` (výchozí, bez `vercel.json`)
+- Hosting: Vercel, projekt `sobotkakrystof5-pngs-projects/kovarstvi-ucik`, jen preview deploye (Vercel Authentication `all_except_custom_domains`, noindex). Produkční deploy žádný. Poslední preview: https://kovarstvi-ucik-dv0av6eqo-sobotkakrystof5-pngs-projects.vercel.app (2026-12-26, `redesign`, commit 3084ed8, Next.js 16.5.3). Funkce v regionu `iad1` (výchozí, bez `vercel.json`)
 - **POZOR (2026-12-19):** druhý projekt `ucik-kovarstvi-web` (Git integrace) má veřejnou produkci https://ucik-kovarstvi-web.vercel.app bez ochrany a bez noindex, nasazuje se každým sloučením do `main`. Čeká na rozhodnutí uživatele.
 - Audit preview: přes automation bypass token (`vercel curl` ho vygeneroval), token se nikam neukládá do repa
 - Framework: Next.js 16.5.3 App Router (v `main` i `redesign` od 2026-12-19), TypeScript, React 19.3

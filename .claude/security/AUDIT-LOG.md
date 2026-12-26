@@ -83,3 +83,9 @@ Spouštěč: nové pozadí „vápenná omítka“ a SEO Úvodu (JSON-LD).
 Rozsah: změněné soubory, `dangerouslySetInnerHTML` (jen `JsonLd`, statická data, `<` escapované), `process.env`, tajemství, závislosti.
 Výsledek: bez nálezu. `npm audit --omit=dev` 0 zranitelností. Gitleaks: 12 nálezů jen v ignorované `.next/` (dočasné klíče buildu), v repu nic.
 Opraveno: nic, nebylo co. CSP, hlavičky ani závislosti beze změny.
+
+## 2026-12-26 — audit (preview, tlačítka v barvě sazí)
+- Target: https://kovarstvi-ucik-dv0av6eqo-sobotkakrystof5-pngs-projects.vercel.app (`vercel inspect` → target preview), commit 3084ed8 z čistého worktree.
+- Review: gitleaks e5d8a0d..3084ed8 bez nálezu, `npm audit --omit=dev` 0. Změny jen CSS, texty a tvary dílků skládačky, žádné nové vstupy, skripty ani hostname.
+- Result: hlavičky z brief §7 beze změny, CSP s nonce, `x-robots-tag: noindex`, bez přihlášení 302. Stránky 200, /neexistuje a /.env 404.
+- Findings: žádné. Opraveno: nic.

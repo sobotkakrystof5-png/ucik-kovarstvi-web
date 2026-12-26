@@ -109,6 +109,11 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 ## Changelog
 
+### 2026-12-26 — Preview: tlačítka v barvě sazí, O mně bez oblíbené zakázky
+- **Co:** na pokyn uživatele commit 3084ed8 a preview z něj přes dočasný worktree: https://kovarstvi-ucik-dv0av6eqo-sobotkakrystof5-pngs-projects.vercel.app. Rozdělané změny jiné session (intro, představení na O mně) v něm nejsou. Větev není pushnutá, PR #3 nesloučen, produkce beze změny.
+- **Ověřeno:** lint, build, gitleaks, `npm audit` 0; preview stránky, robots a sitemap 200, `/neexistuje` a `/.env` 404, bezpečnostní hlavičky, noindex, bez přihlášení 302, `tel:` a `mailto:` v HTML.
+- **Neověřeno:** Safari, Firefox, skutečný telefon.
+
 ### 2026-12-26 — O mně: zrušena kapitola „Zakázka, na kterou rád vzpomínám“
 - **Co:** kapitola i její místo pro fotku `omne-zakazka-01` smazány. 3D skládačka má 4 dílky místo 5: pravý dílek (Jak přemýšlím o práci) je nově vysoký přes dva řádky, Dílna zůstává široká dole.
 - **Proč:** na pokyn uživatele. Nevracet.
