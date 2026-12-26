@@ -87,7 +87,7 @@ Web provází zákazníka hlasem pana Učíka. U každé skupiny výrobků a u v
 
 ### Přesný seznam záběrů podle míst na webu (stav 2026-12-19)
 
-Místa, kde na webu dosud chybí fotka (10, skoro ve všech je pan Učík). ID je vidět v šedém rámečku na webu, fotku stačí pojmenovat podle něj. Jedno focení v dílně (půl dne, denní světlo plus světlo výhně) pokryje skoro všechno. Fotky realizací ze stávajícího webu už jsou na webu, tady nejsou.
+Místa, kde na webu dosud chybí fotka (9, skoro ve všech je pan Učík). ID je vidět v šedém rámečku na webu, fotku stačí pojmenovat podle něj. Jedno focení v dílně (půl dne, denní světlo plus světlo výhně) pokryje skoro všechno. Fotky realizací ze stávajícího webu už jsou na webu, tady nejsou.
 
 | ID místa | Co má fotka ukazovat | Kde na webu | Formát |
 |---|---|---|---|
@@ -98,7 +98,6 @@ Místa, kde na webu dosud chybí fotka (10, skoro ve všech je pan Učík). ID j
 | `omne-portret-01` | portrét v dílně, dívá se do objektivu | O mně, nahoře | na výšku 4:5 |
 | `omne-zacatky-01` | starší fotka z učení nebo z prvních let, pokud existuje | O mně, Jak jsem začínal | na šířku 3:2 |
 | `omne-remeslo-01` | ruce s kladivem nad rozžhaveným kusem | O mně, Jak přemýšlím o práci | na šířku 3:2 |
-| `omne-zakazka-01` | oblíbená zakázka (otázka 6), hotová na místě | O mně | na šířku 3:2 |
 | `realizace-z-dilny-11` | pan Učík při práci u kovadliny | Realizace, část Z dílny | různé |
 | `realizace-z-dilny-12` | pan Učík při kování voluty | Realizace, část Z dílny | různé |
 

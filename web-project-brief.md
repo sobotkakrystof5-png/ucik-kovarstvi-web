@@ -107,8 +107,8 @@ Web je jednoduchý, lidský a klidný jako dobře udělaná dílna. Oheň se obj
 | `--surface` | #EFE4D4 | Omítka ve stínu: výplň fotek a placeholderů, plocha se vzorem podkov |
 | `--ink` | #1B1613 | Saze: text, linky |
 | `--muted` | #5D554E | Štítky, data, doplňky |
-| `--accent` | #E8662A | Oranžový žár: hlavní tlačítko (tmavé písmo), focus |
-| `--accent-hot` | #F08A3E | Hlavní tlačítko při najetí |
+| `--cta` | #1B1613 | Hlavní tlačítko: saze, písmo kost `--cta-ink` #EFE4CF, při najetí `--cta-hover` #3A302A. V tmavých sekcích obráceně: kost, písmo saze, při najetí #FFF8EA. Oranžovou na tlačítkách zadavatel 2026-12-26 zamítl („přehnaná“) |
+| `--accent` | #E8662A | Oranžový žár: jen drobné detaily (focus, podtržení, mapa), nikdy plocha tlačítka |
 | `--accent-text` | #B8411A | Žár jako barva textu na světlé ploše |
 
 **Tmavé sekce** (třída `.tma`, o stupeň tmavší `.surface-inv`): saze #1E1814, okuj #2A221C (patička, menu a lightbox #19130F / #251D18), text kost #EFE4CF, doplňky #A99F91. Použití: „Jak pracuji“ na Úvodu, závěr „Ozvěte se“ na každé stránce, patička, mobilní menu, lightbox a panel 3D skládačky na O mně (od 2026-12-19, se září výhně zespodu, jen v pravé polovině obsahu).
@@ -118,7 +118,7 @@ Web je jednoduchý, lidský a klidný jako dobře udělaná dílna. Oheň se obj
 - Gradient jen takto: **žárová linka** (pod H1 se po načtení rozžhaví, dělí sekce, horní hrana patičky, `.zar-linka`), **lišta průběhu** v „Jak pracuji“, **světlo výhně** jen v tmavých sekcích (`.vyhen`) a slabá záře u dna placeholderů v tmavých sekcích. Žádný gradient v textu, žádná záře při najetí, žádný mesh/blob. Výjimka z pravidla 03 `anti-ai-slop-web` na výslovné přání zadavatele, v kódu `slop-exception: 03`.
 - Světlo výhně drží nejvýš 30rem od spodní hrany sekce, aby se ve vysoké sekci nerozlilo do hněda.
 - Pod obsahem sotva znatelné tahy štětkou (vápenná omítka, generátor `podklady/pozadi/generator.mjs`). Zrno přes celou stránku zrušeno 2026-12-26, špinilo fotky i barvu plochy.
-- Kontrast WCAG (změřeno 2026-12-26): světlé ink/bg 15,98:1 · ink/surface 14,28:1 · muted/bg 6,51:1 · muted/surface 5,82:1 · tlačítko 5,44:1 · accent-text/bg 4,91:1 (na surface jen 4,39:1, tam nikdy malý text); tmavé ink/bg 13,94:1 · muted/bg 6,74:1 · žlutá/bg 8,57:1. Třešňová na tmě nikdy na text.
+- Kontrast WCAG (změřeno 2026-12-26): světlé ink/bg 15,98:1 · ink/surface 14,28:1 · muted/bg 6,51:1 · muted/surface 5,82:1 · tlačítko 14,24:1 (písmo), při najetí nejméně 10:1 · accent-text/bg 4,91:1 (na surface jen 4,39:1, tam nikdy malý text); tmavé ink/bg 13,94:1 · muted/bg 6,74:1 · žlutá/bg 8,57:1. Třešňová na tmě nikdy na text.
 
 ### Typografie
 - Jedno písmo na celý web: **Albert Sans** (OFL, ověřeno), řezy 400 (nadpisy i text) a 500 (tlačítka, štítky). Hierarchie kontrastem velikostí, ne tučností.
@@ -138,7 +138,7 @@ Web je jednoduchý, lidský a klidný jako dobře udělaná dílna. Oheň se obj
 3. **Při scrollu (čisté CSS, `animation-timeline: view()`):** žárové linky se rozžhaví, nadpisy, dlaždice a reference se zvednou o 20 px a rozsvítí. Prohlížeč bez podpory ukáže vše hned.
 4. **Doutnání:** jádro záře v tmavých sekcích pomalu dýchá (7 s).
 5. **Zvýraznění slova** v sekci „Kovář“: věta se dopisuje slovo po slovu, „vydržet“ má podtržení v žáru.
-6. **Mikrointerakce:** tlačítko se při najetí „rozžhaví“ o stupeň a posune o 1 px, stisk 1 px dolů a scale 0,985; odkaz dotáhne linku; fotka v odkazu zoom 1,02; mega menu se otevře se 150ms záměrem.
+6. **Mikrointerakce:** tlačítko při najetí o stupeň zesvětlá a posune se o 1 px, stisk 1 px dolů a scale 0,985; odkaz dotáhne linku; fotka v odkazu zoom 1,02; mega menu se otevře se 150ms záměrem.
 
 Při `prefers-reduced-motion: reduce` je všechno statické a přechody okamžité.
 

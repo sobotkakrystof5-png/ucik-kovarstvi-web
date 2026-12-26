@@ -61,13 +61,6 @@ export const omne = {
       // Skutečné fotky ze stávajícího webu klienta (staženo 2026-12-19)
       foto: { ...f('omne-nakres-01', 'ruční nákres mříže s ornamentem', 'Ruční nákres kované mříže s ornamentem'), src: '/foto/realizace/zakazky-na-prani/rucni-nakres-mrize-s-ornamentem.jpg' },
     },
-    {
-      id: 'zakazka',
-      nadpis: 'Zakázka, na kterou rád vzpomínám',
-      text: [],
-      doplni: ['jedna konkrétní zakázka: co to bylo, pro koho (bez jména, pokud nesouhlasí) a proč si ji pamatuje'],
-      foto: f('omne-zakazka-01', 'ta konkrétní zakázka, hotová na místě', 'Oblíbená zakázka Jiřího Učíka'),
-    },
   ],
   dilna: {
     nadpis: 'Dílna',
@@ -76,7 +69,7 @@ export const omne = {
     foto: { ...f('omne-dilna-01', 'restaurování kostelního kříže v dílně', 'Kostelní kříž při restaurování v dílně'), src: '/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize.jpg' },
   },
   /**
-   * Fotka, kterou na konci složí 3D skládačka příběhu (5 dílků = 4 kapitoly + Dílna).
+   * Fotka, kterou na konci složí 3D skládačka příběhu (4 dílky = 3 kapitoly + Dílna).
    * Zatím dílna (restaurování kříže), po focení se vymění za portrét pana Učíka na výšku
    * (deska má poměr 2:3, fotka se ořízne na střed). `sirka`/`vyska` = skutečné rozměry souboru.
    */

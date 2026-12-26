@@ -57,6 +57,7 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 - **2026-12-26** — **Hlavní klíčové slovo Úvodu je „umělecké kovářství Litoměřice“** (`memory/keywords.md`), v H1 i title před ním stojí jméno Jiří Učík (osobní značka). Vědomě přepisuje H1 „Vykovu Vám bránu, která vydrží generace.“ (tón schválený klientem), věta je teď první v podnadpisu hera. Hledanost v Collabimu neověřena. Rozhodl uživatel.
 
 - **2026-12-26** — **Pozadí „vápenná omítka“**: `--bg` #f8f1e5 a `--surface` #efe4d4 s jemnou texturou tahů štětkou, tmavé sekce o stupeň teplejší a měkčí. Nahrazuje odstíny z „Krémová plocha“ (2026-12-19) a zrno přes stránku, krémový směr zůstává. Důvod: uživateli pozadí nesedělo, chtěl více „chic“ a příjemné. Konkrétní podobu navrhl Claude, čeká na posouzení uživatelem.
+- **2026-12-26** — **Hlavní tlačítka v barvě sazí** (#1B1613, písmo kost #EFE4CF), v tmavých sekcích obráceně. Oranžový žár na tlačítka nepatří, zůstává jen v detailech (žárová linka, záře, podtržení, mapa, focus). Vědomě přepisuje oranžové hlavní tlačítko z „Výhně“ (2026-12-19). Zvažovaly se i třešňová #8E2A1C a rez #9A4A2A. Rozhodl uživatel („oranžová je přehnaná“).
 
 ## Otevřené otázky
 
@@ -87,7 +88,7 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 
 Aby to budoucí session „neopravila“ jako chybu.
 
-- **Fotky jsou zčásti placeholdery.** Od 2026-12-19 mají fotky klienta všechna místa kromě těch s panem Učíkem (hero Úvodu, portréty, O mně: začátky a ruce, dvě místa v části Z dílny) a `omne-zakazka-01` (oblíbenou zakázku vybere on). Ta doplní klient focením, nenahrazovat fotkami výrobků.
+- **Fotky jsou zčásti placeholdery.** Od 2026-12-19 mají fotky klienta všechna místa kromě těch s panem Učíkem (hero Úvodu, portréty, O mně: začátky a ruce, dvě místa v části Z dílny). Ta doplní klient focením, nenahrazovat fotkami výrobků.
 - **Reference na Úvodu jsou `[DOPLNÍ KLIENT]`** (`src/content/reference.ts`), protože klient žádné nedodal. Nevymýšlet.
 - **Texty O mně, „slovo kováře“ na Výrobkách a věty k realizacím jsou `[DOPLNÍ KLIENT]` / prázdné**, protože chybí rozhovor s panem Učíkem (`podklady/rozhovor-a-foceni.md`). Nevymýšlet.
 - **Rok 1993 se na webu nepoužívá**, dokud ho klient nepotvrdí.
@@ -107,6 +108,18 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Obraz skládačky na O mně je zatím fotka dílny** (`omne.skladacka`), ne portrét. Po focení se vymění za portrét pana Učíka na výšku (deska 2:3, ořez na střed) a upraví se `sirka`/`vyska`. Pak zvážit, jestli portrét nahoře na stránce nezdvojuje obraz skládačky.
 
 ## Changelog
+
+### 2026-12-26 — O mně: zrušena kapitola „Zakázka, na kterou rád vzpomínám“
+- **Co:** kapitola i její místo pro fotku `omne-zakazka-01` smazány. 3D skládačka má 4 dílky místo 5: pravý dílek (Jak přemýšlím o práci) je nově vysoký přes dva řádky, Dílna zůstává široká dole.
+- **Proč:** na pokyn uživatele. Nevracet.
+- **Dopad:** počet kapitol v `omne.kapitoly` + Dílna musí sedět s `DILKY`. Otázka 6 v rozhovoru zůstává jako možný podklad pro popisky realizací.
+- **Soubory:** `src/content/omne.ts`, `src/components/skladacka/geometrie.ts`, `src/components/skladacka/SkladackaPribehu.tsx`, `podklady/rozhovor-a-foceni.md`
+
+### 2026-12-26 — Tlačítka: saze místo oranžové
+- **Co:** nové tokeny `--cta`, `--cta-hover`, `--cta-ink` (v `.tma` a `.surface-inv` obrácené) nahradily `--accent-hot` a `--accent-ink`. Platí pro hlavní tlačítka, mobilní lištu, aktivní filtr v Realizacích a „Přeskočit na obsah“. Vedlejší tlačítko má při najetí rámeček v barvě textu místo oranžového.
+- **Proč:** na pokyn uživatele, oranžová byla přehnaná.
+- **Dopad:** všechny stránky. Kontrast písma tlačítek 14,24:1. Brief §2 a `AGENTS.md` §4 srovnány. Bez bezpečnostních změn.
+- **Soubory:** `src/styles/tokens.css`, `src/components/akce/Akce.module.css`, `src/components/akce/Akce.tsx`, `src/components/realizace/StrankaRealizaci.module.css`, `src/app/globals.css`, `web-project-brief.md`, `AGENTS.md`
 
 ### 2026-12-26 — Preview: vápenná omítka a SEO Úvodu
 - **Co:** na pokyn uživatele commit 278fca3 a preview z něj přes dočasný worktree: https://kovarstvi-ucik-a8algelzd-sobotkakrystof5-pngs-projects.vercel.app. Větev není pushnutá, PR #3 nesloučen, produkce beze změny.

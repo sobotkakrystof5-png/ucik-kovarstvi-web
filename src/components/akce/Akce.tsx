@@ -1,8 +1,7 @@
 /**
- * Akce: tlačítko nebo odkaz s „rozžhavením“ (web-project-brief.md §2, prvek ohně 2).
+ * Akce: hlavní a vedlejší tlačítko (web-project-brief.md §2).
  *
- * Při najetí projde plocha škálou žáru oceli, od uhlu přes třešňovou
- * do žhavé oranžové, a rozsvítí se jemná záře. Bez scale-105.
+ * Barvy jsou v tokenech --cta*, v tmavých sekcích se samy obrátí.
  * Interní odkazy jdou přes next/link, `tel:` a `mailto:` jako obyčejné <a>.
  */
 import Link from 'next/link';

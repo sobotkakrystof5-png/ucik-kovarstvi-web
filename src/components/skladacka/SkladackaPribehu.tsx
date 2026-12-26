@@ -1,6 +1,6 @@
 /**
  * Skládačka příběhu (O mně, na pokyn uživatele 2026-12-19): vlevo kapitoly, vpravo přilepená
- * 3D scéna. Pět železných dílků leží rozházených na ponku; jak návštěvník čte, dílek kapitoly
+ * 3D scéna. Čtyři železné dílky leží rozházené na ponku; jak návštěvník čte, dílek kapitoly
  * se zvedne, cestou se otočí lícem nahoru, hrany mu prohřeje žár a zapadne do desky.
  * Po poslední kapitole se ponk srovná čelem k divákovi a dílky dají jednu fotku.
  *
@@ -24,7 +24,7 @@ export type KrokPribehu = {
 };
 
 type Props = {
-  /** Přesně tolik kapitol, kolik je dílků (5). */
+  /** Přesně tolik kapitol, kolik je dílků (4). */
   kroky: KrokPribehu[];
   /** Fotka, kterou dílky složí. Rozměry jsou skutečné rozměry souboru. */
   obraz: { src: string; sirka: number; vyska: number };
@@ -42,7 +42,7 @@ export function SkladackaPribehu({ kroky, obraz }: Props) {
     sizes: '(min-width: 64rem) 34vw, 70vw',
   });
   // Poloha a rozměr fotky v dílku jsou v CSS, z next/image se bere jen zdroj.
-  // Všech pět dílků má stejné src/srcSet/sizes, prohlížeč fotku stáhne jednou.
+  // Všechny čtyři dílky mají stejné src/srcSet/sizes, prohlížeč fotku stáhne jednou.
   const imgProps = { src: img.src, srcSet: img.srcSet, sizes: img.sizes };
 
   return (

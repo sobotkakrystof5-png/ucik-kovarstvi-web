@@ -1,6 +1,6 @@
 /**
- * Geometrie skládačky příběhu (O mně): pět dílků na desce 2 × 3 políčka.
- * Spodní dílek (Dílna) je široký přes oba sloupce, takže dílků je přesně tolik jako kapitol.
+ * Geometrie skládačky příběhu (O mně): čtyři dílky na desce 2 × 3 políčka.
+ * Pravý dílek (řemeslo) je vysoký přes dva řádky a spodní (Dílna) široký přes oba sloupce, takže dílků je přesně tolik jako kapitol.
  *
  * Všechno se počítá v jednotkách políček (deska x 0–2, y 0–3) a na serveru.
  * Tvar zámku je souměrný, takže dva sousední dílky dostanou na společné hraně
@@ -27,7 +27,7 @@ const ZAMEK: Bod[][] = [
  * Svislé hrany: klíč `x,y` = hrana na x mezi řádky y a y+1. Vodorovné: `y,x`.
  */
 const SVISLE: Record<string, 1 | -1> = { '1,0': 1, '1,1': -1 };
-const VODOROVNE: Record<string, 1 | -1> = { '1,0': 1, '1,1': -1, '2,0': -1, '2,1': 1 };
+const VODOROVNE: Record<string, 1 | -1> = { '1,0': 1, '2,0': -1, '2,1': 1 };
 
 export type Dilek = {
   /** Levý horní roh a rozměr v políčkách. */
@@ -44,15 +44,14 @@ export type Dilek = {
 };
 
 /**
- * Pořadí = pořadí kapitol: začátky, řemeslo, nákresy, zakázka, dílna.
+ * Pořadí = pořadí kapitol: začátky, řemeslo, nákresy, dílna.
  * Na ponku leží dílky těsně kolem desky (přesah nanejvýš ~0,85 políčka), aby zůstaly
  * uvnitř tmavého panelu scény a nelétaly až k okrajům stránky (pokyn uživatele 2026-12-19).
  */
 export const DILKY: Dilek[] = [
   { x: 0, y: 0, w: 1, h: 1, ponk: [-0.8, 2.25], rz: 24, ry: 180, rx: 22 },
-  { x: 1, y: 0, w: 1, h: 1, ponk: [1.8, 1.95], rz: -37, ry: 0, rx: -18 },
-  { x: 0, y: 1, w: 1, h: 1, ponk: [1.75, -0.3], rz: 58, ry: 180, rx: 16 },
-  { x: 1, y: 1, w: 1, h: 1, ponk: [-0.85, 0.15], rz: -19, ry: 0, rx: -20 },
+  { x: 1, y: 0, w: 1, h: 2, ponk: [1.5, 0.3], rz: -10, ry: 0, rx: -18 },
+  { x: 0, y: 1, w: 1, h: 1, ponk: [-0.68, 0.2], rz: -19, ry: 180, rx: 16 },
   { x: 0, y: 2, w: 2, h: 1, ponk: [-0.25, 2.62], rz: 7, ry: 0, rx: 12 },
 ];
 

@@ -11,7 +11,7 @@
  *
  * Kontrast WCAG (změřeno 2026-12-26):
  *   světlé: ink/bg 15,98:1 · ink/surface 14,28:1 · muted/bg 6,51:1 · muted/surface 5,82:1
- *           accent-ink/accent (tlačítko) 5,44:1 · accent-text/bg 4,91:1, v nejtmavším tahu omítky 4,66:1
+ *           cta-ink/cta (tlačítko) 14,24:1, při najetí 10,19:1 · accent-text/bg 4,91:1, v nejtmavším tahu omítky 4,66:1
  *           (na surface jen 4,39:1, tam ne malý text)
  *   tma:    ink/bg 13,94:1 · muted/bg 6,74:1 · muted/okuj 5,99:1 · zar-zluta/bg 8,57:1 · accent/bg 5,32:1
  *   zar-tresen na tmě jen 2,54:1: nikdy na text, jen plochy a linky.
@@ -23,9 +23,10 @@
   --surface: #efe4d4; /* omítka ve stínu: výplň fotek a placeholderů, plocha Kováře */
   --ink: #1b1613; /* saze: text, linky */
   --muted: #5d554e; /* štítky, data, doplňky */
-  --accent: #e8662a; /* oranžový žár: hlavní tlačítko */
-  --accent-hot: #f08a3e; /* tlačítko při najetí: kov se „rozžhaví“ o stupeň */
-  --accent-ink: #1b1613;
+  --cta: #1b1613; /* hlavní tlačítko: saze (od 2026-12-26 místo oranžového žáru, na pokyn uživatele) */
+  --cta-hover: #3a302a; /* tlačítko při najetí: o stupeň světlejší */
+  --cta-ink: #efe4cf; /* písmo tlačítka: kost */
+  --accent: #e8662a; /* oranžový žár: jen drobné detaily (focus, podtržení, mapa), ne tlačítka */
   --accent-text: #b8411a; /* žár jako barva textu na světlé ploše (čísla, štítky) */
 
   /* Tmavé plochy (patička, mobilní menu, lightbox: .surface-inv) */
@@ -122,6 +123,9 @@
   --ink: #efe4cf; /* kost */
   --muted: #a99f91;
   --accent-text: #f5a43a;
+  --cta: #efe4cf; /* ve tmě obráceně: kost s písmem sazí */
+  --cta-hover: #fff8ea;
+  --cta-ink: #1b1613;
   --line: color-mix(in oklab, #efe4cf 12%, #1e1814);
   --line-strong: color-mix(in oklab, #efe4cf 36%, #1e1814);
   background-color: var(--bg);
