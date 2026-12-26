@@ -56,6 +56,8 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 
 - **2026-12-26** — **Hlavní klíčové slovo Úvodu je „umělecké kovářství Litoměřice“** (`memory/keywords.md`), v H1 i title před ním stojí jméno Jiří Učík (osobní značka). Vědomě přepisuje H1 „Vykovu Vám bránu, která vydrží generace.“ (tón schválený klientem), věta je teď první v podnadpisu hera. Hledanost v Collabimu neověřena. Rozhodl uživatel.
 
+- **2026-12-26** — **Pozadí „vápenná omítka“**: `--bg` #f8f1e5 a `--surface` #efe4d4 s jemnou texturou tahů štětkou, tmavé sekce o stupeň teplejší a měkčí. Nahrazuje odstíny z „Krémová plocha“ (2026-12-19) a zrno přes stránku, krémový směr zůstává. Důvod: uživateli pozadí nesedělo, chtěl více „chic“ a příjemné. Konkrétní podobu navrhl Claude, čeká na posouzení uživatelem.
+
 ## Otevřené otázky
 
 - **Ověřit v Collabimu „umělecké kovářství Litoměřice“** (hledanost, obtížnost) a porovnat s „kovářství Litoměřice“ a „umělecký kovář Litoměřice“. Do té doby je volba slova bez čísel.
@@ -111,6 +113,13 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Proč:** na pokyn uživatele, web je osobní značka.
 - **Dopad:** přepisuje znění z předchozího záznamu téhož dne. Izolované na Úvod.
 - **Soubory:** `src/content/uvod.ts`, `web-project-brief.md`
+
+### 2026-12-26 — Pozadí: vápenná omítka místo ploché béžové
+- **Co:** Světlejší a čistší krémová, pod obsahem bezešvá textura natřené omítky (počítaná skriptem, žádná fotka ani AI obrázek). Zrušeno zrno přes celou stránku (šedilo plochu i fotky). Podkovy v sekci Kovář překresleny na drobnou vlasovou linku. Tmavé plochy měkčí, záře výhně omezena na 30rem od spodní hrany (v „Jak pracuji“ se rozlévala do hněda). `themeColor` srovnán s plochou.
+- **Proč:** pokyn uživatele: pozadí nesedí, má být více chic a příjemné.
+- **Nefungovalo:** výrazné mraky v textuře (vypadaly jako skvrny), silné tahy štětin (škrábance), textura spolu s podkovami (dva vzory se bily).
+- **Dopad:** všechny stránky, jen vzhled. CSP beze změny (lokální soubor). OG obrázek a `podklady/logo/index.html` mají starší odstíny.
+- **Soubory:** `src/styles/tokens.css`, `src/app/globals.css`, `src/app/layout.tsx`, `public/textura/omitka.webp`, `podklady/pozadi/generator.mjs`, `web-project-brief.md`, `AGENTS.md`
 
 ### 2026-12-26 — SEO Úvodu na „umělecké kovářství Litoměřice“
 - **Co:** Nové H1, title „Umělecké kovářství Litoměřice | Kovář Jiří Učík“ a description (dílna v Žitenicích, zaměření a návrh zdarma, kování, doprava i montáž, kraje a Praha; telefon se do ní nevešel). Původní H1 je první věta podnadpisu. Text „Kde pracuji“ jmenuje kraje. JSON-LD `LocalBusiness`: nový popis, `areaServed` = 3 kraje + 16 měst, `hasOfferCatalog` (6 skupin výrobků jako `Service`, zaměření a návrh za 0 Kč, doprava a montáž bez ceny). Na Úvodu nově `WebSite`.

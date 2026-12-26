@@ -77,3 +77,9 @@ Zůstává otevřené: ověření hlaviček na preview URL (krok 15), kontakt v 
 
 ### 2026-10-06 — omylem veřejný produkční deploy
 První `vercel deploy --target=preview` nového projektu Vercel nasadil jako Production, `kovarstvi-ucik.vercel.app` byl asi 15 minut veřejný bez ochrany a bez noindex (nehotový obsah, žádná tajemství). Deploy smazán `vercel remove`, adresa vrací 404. Prevence: u nového projektu nejdřív `vercel link`, po každém deployi `vercel inspect` → target.
+
+## 2026-12-26 — review (před commitem a preview)
+Spouštěč: nové pozadí „vápenná omítka“ a SEO Úvodu (JSON-LD).
+Rozsah: změněné soubory, `dangerouslySetInnerHTML` (jen `JsonLd`, statická data, `<` escapované), `process.env`, tajemství, závislosti.
+Výsledek: bez nálezu. `npm audit --omit=dev` 0 zranitelností. Gitleaks: 12 nálezů jen v ignorované `.next/` (dočasné klíče buildu), v repu nic.
+Opraveno: nic, nebylo co. CSP, hlavičky ani závislosti beze změny.

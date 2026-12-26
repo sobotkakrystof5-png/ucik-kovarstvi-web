@@ -103,21 +103,22 @@ Web je jednoduchý, lidský a klidný jako dobře udělaná dílna. Oheň se obj
 ### Barvy (design tokeny), paleta „Výheň na světle“
 | Token | Hex | Použití |
 |---|---|---|
-| `--bg` | #F2E9D8 | Nebělené plátno: hlavní plocha (krémová, bez zlaté, pravidlo 06 `anti-ai-slop-web`) |
-| `--surface` | #E6DAC3 | Režné plátno: výplň fotek a placeholderů, plocha se vzorem podkov |
+| `--bg` | #F8F1E5 | Vápenná omítka: hlavní plocha (světlá krémová, bez zlaté, pravidlo 06 `anti-ai-slop-web`), s texturou `public/textura/omitka.webp` |
+| `--surface` | #EFE4D4 | Omítka ve stínu: výplň fotek a placeholderů, plocha se vzorem podkov |
 | `--ink` | #1B1613 | Saze: text, linky |
 | `--muted` | #5D554E | Štítky, data, doplňky |
 | `--accent` | #E8662A | Oranžový žár: hlavní tlačítko (tmavé písmo), focus |
 | `--accent-hot` | #F08A3E | Hlavní tlačítko při najetí |
 | `--accent-text` | #B8411A | Žár jako barva textu na světlé ploše |
 
-**Tmavé sekce** (třída `.tma`, stejné hodnoty má `.surface-inv`): saze #15110E, okuj #211A15, text kost #EFE4CF, doplňky #A99F91. Použití: „Jak pracuji“ na Úvodu, závěr „Ozvěte se“ na každé stránce, patička, mobilní menu, lightbox a panel 3D skládačky na O mně (od 2026-12-19, se září výhně zespodu, jen v pravé polovině obsahu).
+**Tmavé sekce** (třída `.tma`, o stupeň tmavší `.surface-inv`): saze #1E1814, okuj #2A221C (patička, menu a lightbox #19130F / #251D18), text kost #EFE4CF, doplňky #A99F91. Použití: „Jak pracuji“ na Úvodu, závěr „Ozvěte se“ na každé stránce, patička, mobilní menu, lightbox a panel 3D skládačky na O mně (od 2026-12-19, se září výhně zespodu, jen v pravé polovině obsahu).
 
 **Škála žáru oceli** (`--zar-*`, gradient `--zar`): temně červená #5C1A0E → třešňová #A3251A → oranžová #E05A1F → žlutá #F5A43A → bílý žár #FFE2B0. Kovář podle barvy žhavení odhaduje teplotu, proto je to jediný gradient webu.
 
 - Gradient jen takto: **žárová linka** (pod H1 se po načtení rozžhaví, dělí sekce, horní hrana patičky, `.zar-linka`), **lišta průběhu** v „Jak pracuji“, **světlo výhně** jen v tmavých sekcích (`.vyhen`) a slabá záře u dna placeholderů v tmavých sekcích. Žádný gradient v textu, žádná záře při najetí, žádný mesh/blob. Výjimka z pravidla 03 `anti-ai-slop-web` na výslovné přání zadavatele, v kódu `slop-exception: 03`.
-- Přes celou stránku jemné zrno (tmavý šum 4,5 %).
-- Kontrast WCAG (změřeno 2026-12-19): světlé ink/bg 14,88:1 · ink/surface 12,97:1 · muted/bg 6,06:1 · muted/surface 5,28:1 · tlačítko 5,44:1 · accent-text/bg 4,57:1 (na surface jen 3,99:1, tam nikdy text); tmavé ink/bg 14,90:1 · muted/bg 7,20:1 · žlutá/bg 9,17:1. Třešňová na tmě jen 2,54:1, nikdy na text.
+- Světlo výhně drží nejvýš 30rem od spodní hrany sekce, aby se ve vysoké sekci nerozlilo do hněda.
+- Pod obsahem sotva znatelné tahy štětkou (vápenná omítka, generátor `podklady/pozadi/generator.mjs`). Zrno přes celou stránku zrušeno 2026-12-26, špinilo fotky i barvu plochy.
+- Kontrast WCAG (změřeno 2026-12-26): světlé ink/bg 15,98:1 · ink/surface 14,28:1 · muted/bg 6,51:1 · muted/surface 5,82:1 · tlačítko 5,44:1 · accent-text/bg 4,91:1 (na surface jen 4,39:1, tam nikdy malý text); tmavé ink/bg 13,94:1 · muted/bg 6,74:1 · žlutá/bg 8,57:1. Třešňová na tmě nikdy na text.
 
 ### Typografie
 - Jedno písmo na celý web: **Albert Sans** (OFL, ověřeno), řezy 400 (nadpisy i text) a 500 (tlačítka, štítky). Hierarchie kontrastem velikostí, ne tučností.
@@ -129,7 +130,7 @@ Web je jednoduchý, lidský a klidný jako dobře udělaná dílna. Oheň se obj
 - Fotky jsou hlavní hrdina. Rámečky fotek se zaobleným rohem 20 px a vlasovým rámečkem.
 - 12sloupcová mřížka (mezera 24 px), obsah max. 1280 px, okraje 80 / 48 / 24 px. Levá linka = sloupec 1, dělicí linka = sloupec 7.
 - Rytmus Úvodu: světlé sekce, jedna tmavá „u výhně“ (postup) uprostřed a tmavý konec (závěr + patička).
-- Ornamenty: škála žáru a velmi tlumený vzor podkov (4 % sazí) na ploše sekce „Kovář“. Ostatní linky jen vlasové (1 px).
+- Ornamenty: škála žáru a velmi tlumený vzor podkov (drobná vlasová kresba, 7,5 % sazí) na ploše sekce „Kovář“. Ostatní linky jen vlasové (1 px).
 
 ### Pohyb (přesně tyto, nic navíc)
 1. **Vstup hera:** nadpis se zvedne, žárová linka pod ním se rozžhaví zleva doprava, po ní text a tlačítka, fotka se usadí z 1,05 na 1. Jednou po načtení.
