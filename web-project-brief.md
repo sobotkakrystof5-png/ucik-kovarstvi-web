@@ -132,7 +132,7 @@ Web je jednoduchý, lidský a klidný jako dobře udělaná dílna. Oheň se obj
 - Ornamenty: škála žáru a velmi tlumený vzor podkov (4 % sazí) na ploše sekce „Kovář“. Ostatní linky jen vlasové (1 px).
 
 ### Pohyb (přesně tyto, nic navíc)
-1. **Vstup hera:** nadpis se zvedne, žárová linka pod ním se rozžhaví zleva doprava, po ní text, tlačítka a fakta, fotka se usadí z 1,05 na 1. Jednou po načtení.
+1. **Vstup hera:** nadpis se zvedne, žárová linka pod ním se rozžhaví zleva doprava, po ní text a tlačítka, fotka se usadí z 1,05 na 1. Jednou po načtení.
 2. **Průchod postupem** (`PrubehPostupu`, Úvod): vlevo se drží fotka aktivního kroku a lišta průběhu, která se plní škálou žáru; vpravo kroky, aktivní svítí, ostatní ztlumené. Na konci výzva k zavolání. Na mobilu a při omezeném pohybu jsou kroky pod sebou, každý se svou fotkou, nic se neztlumuje.
 3. **Při scrollu (čisté CSS, `animation-timeline: view()`):** žárové linky se rozžhaví, nadpisy, dlaždice a reference se zvednou o 20 px a rozsvítí. Prohlížeč bez podpory ukáže vše hned.
 4. **Doutnání:** jádro záře v tmavých sekcích pomalu dýchá (7 s).
@@ -187,7 +187,7 @@ Skill `craftsman-site-layout` slouží jen jako kontrolní seznam struktury pods
 
 ### Úvod `/`
 Pořadí upraveno 2026-12-19 na pokyn zadavatele: realizace a reference hned nahoře, postup jako průchod.
-1. **Úvodní scéna:** nadpis H1 vlevo (konkrétní, v hlasu kováře, bez roku do ověření), pod ním žárová linka, podnadpis s oborem a místem, dvě akce: **Zavolat 603 582 254** a **Prohlédnout realizace**, a tři fakta (dílna v Žitenicích, návrh až montáž, kraje). Vpravo fotka pana Učíka při práci (u výhně nebo kovadliny, tvář vidět); v podnadpisu se představí jménem. (Změna 2026-12-19: web se staví na osobě kováře, ne na řemesle obecně.)
+1. **Úvodní scéna:** nadpis H1 vlevo „Jiří Učík, umělecké kovářství Litoměřice“ (osobní značka + hlavní klíčové slovo, uživatel 2026-12-26), pod ním žárová linka, podnadpis v hlasu kováře („Vykovu Vám bránu, která vydrží generace.“, obor a místo), dvě akce: **Zavolat 603 582 254** a **Prohlédnout realizace**. Řádek tří faktů pod tlačítky uživatel zrušil 2026-12-26. Vpravo fotka pana Učíka při práci (u výhně nebo kovadliny, tvář vidět); jméno je v H1. (Změna 2026-12-19: web se staví na osobě kováře, ne na řemesle obecně.)
 2. **Vybrané realizace:** 6 fotek s názvem a částí galerie, odkaz na `/realizace`.
 3. **Co říkají zákazníci:** tři reference. **Jen skutečné**, se souhlasem zákazníka (slova, jméno nebo iniciály, obec, zakázka). Do dodání viditelné `[DOPLNÍ KLIENT]`, data v `src/content/reference.ts`. Bez hvězdiček.
 4. **Co vykovu:** tři fotodlaždice (Brány a ploty, Mříže a zábradlí, Nábytek a interiér) s odkazy na skupiny, ostatní skupiny jako odkazy v úvodu sekce.
@@ -348,7 +348,7 @@ upgrade-insecure-requests;
 
 - Každá stránka: vlastní `title`, `description`, canonical, OpenGraph (s placeholder OG obrázkem), `lang="cs"`.
 - Jeden H1 na stránku, správná hierarchie nadpisů, sémantické HTML.
-- JSON-LD `LocalBusiness` (název, adresa, telefon, e-mail, `areaServed` = města ze sekce 1, `openingHours` neuvádět, protože je „dle domluvy“), `BreadcrumbList` na podstránkách.
+- JSON-LD `LocalBusiness` (název, adresa, telefon, e-mail, `areaServed` = kraje a města ze sekce 1, `hasOfferCatalog` = skupiny výrobků a služby, `openingHours` neuvádět, protože je „dle domluvy“), `BreadcrumbList` na podstránkách.
 - `app/sitemap.ts` a `app/robots.ts`.
 - Lokální klíčová slova přirozeně v textech a titulcích: kovářství Litoměřice, umělecký kovář Ústecký kraj, kované brány, kované ploty, kované zábradlí, kované mříže, krbové nářadí, kovaný nábytek. Bez keyword stuffingu.
 - Popisné alt texty u všech fotek a placeholderů.

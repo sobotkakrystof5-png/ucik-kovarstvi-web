@@ -38,31 +38,6 @@
   }
 }
 
-/* Tři fakta pod tlačítky: tři sloupce, každý pod vlasovou linkou */
-.fakta {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-4);
-  list-style: none;
-  padding: 0;
-  margin-top: var(--s-7);
-  font-size: var(--t-small);
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-.fakta li {
-  padding-top: var(--s-3);
-  border-top: 1px solid var(--line-strong);
-}
-
-@media (max-width: 639px) {
-  .fakta {
-    grid-template-columns: 1fr;
-    gap: var(--s-3);
-  }
-}
-
 .heroGrid {
   height: 100%;
   row-gap: var(--s-6);

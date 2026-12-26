@@ -54,7 +54,11 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 
 - **2026-12-19** — **3D skládačka příběhu na O mně** (CSS 3D, skládá se scrollováním). Vědomá výjimka z pravidla „pohyb jen ve třech prvcích“ (brief §2) a z `design-taste-frontend` (3D scény jen na tech webech). Bez nové knihovny kvůli rychlosti na mobilu, Three.js uživatel odmítl. Rozhodl uživatel.
 
+- **2026-12-26** — **Hlavní klíčové slovo Úvodu je „umělecké kovářství Litoměřice“** (`memory/keywords.md`), v H1 i title před ním stojí jméno Jiří Učík (osobní značka). Vědomě přepisuje H1 „Vykovu Vám bránu, která vydrží generace.“ (tón schválený klientem), věta je teď první v podnadpisu hera. Hledanost v Collabimu neověřena. Rozhodl uživatel.
+
 ## Otevřené otázky
+
+- **Ověřit v Collabimu „umělecké kovářství Litoměřice“** (hledanost, obtížnost) a porovnat s „kovářství Litoměřice“ a „umělecký kovář Litoměřice“. Do té doby je volba slova bez čísel.
 
 - **Veřejná produkce `ucik-kovarstvi-web.vercel.app`** (zjištěno 2026-12-19): druhý Vercel projekt napojený na GitHub nasazuje `main` do produkce bez ochrany a bez noindex. Zapnout Vercel Authentication / odpojit Git / smazat projekt? Do rozhodnutí nesloučit PR #3.
 Čeká na uživatele nebo klienta. Po zodpovězení smazat a odpověď přesunout do Rozhodnutí/changelogu.
@@ -93,14 +97,32 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Přesměrování 301 v `next.config.ts` jsou jen pro 5 známých starých URL a míří na pracovní slugy.** Po fázi 0 zkontrolovat cíle, zbylé staré URL dodá uživatel.
 - **Úvod ukazuje jen 4 ze 6 vybraných realizací a jen jednu fotku postupu a jeden portrét** (redesign 2026-12-19, jedna sekce na obrazovku). Sloty `uvod-kovar-02` a `uvod-postup-01/02/04/05` na úvodu nejsou, data v `src/content/` zůstávají.
 - **Druhý „moment“ ze skillu (`picture-develops`) není použit**, potřebuje skutečné fotky. Doplní se po dodání fotek.
-- **Title, H1 a meta description jsou pracovní** (z brief §3). Přepíšou se po fázi 0 v `src/content/`.
+- **Title, H1 a meta description jsou kromě Úvodu pracovní** (z brief §3). Přepíšou se po fázi 0 v `src/content/`.
 - **`LocalBusiness` nemá `sameAs` ani `AggregateRating`.** V `src/lib/seo.ts` jsou na místě TODO. `sameAs` až po vzniku GBP a Firmy.cz, hodnocení jen s reálnými recenzemi.
 - **Fáze 3 se ostře nespouští** (Search Console, Bing, GBP, Firmy.cz, HSTS preload), dokud web neběží na doméně s finálními slugy. Podklady jsou v `memory/faze-3.md`.
-- **`memory/keywords.md` neexistuje.** Vznikne ve fázi 0 s prvním schváleným slovem (sloupce: Stránka | Hlavní slovo | Vedlejší slova | Hledanost | Obtížnost | Datum schválení).
+- **`memory/keywords.md` má jen Úvod**, a to bez hledanosti a obtížnosti. Zbytek doplní fáze 0.
 
 - **Obraz skládačky na O mně je zatím fotka dílny** (`omne.skladacka`), ne portrét. Po focení se vymění za portrét pana Učíka na výšku (deska 2:3, ořez na střed) a upraví se `sirka`/`vyska`. Pak zvážit, jestli portrét nahoře na stránce nezdvojuje obraz skládačky.
 
 ## Changelog
+
+### 2026-12-26 — Jméno Jiří Učík v H1 a title Úvodu
+- **Co:** H1 „Jiří Učík, umělecké kovářství Litoměřice“, title „Jiří Učík | Umělecké kovářství Litoměřice“. Z podnadpisu hera vypuštěno „Jsem Jiří Učík“, aby se jméno neopakovalo.
+- **Proč:** na pokyn uživatele, web je osobní značka.
+- **Dopad:** přepisuje znění z předchozího záznamu téhož dne. Izolované na Úvod.
+- **Soubory:** `src/content/uvod.ts`, `web-project-brief.md`
+
+### 2026-12-26 — SEO Úvodu na „umělecké kovářství Litoměřice“
+- **Co:** Nové H1, title „Umělecké kovářství Litoměřice | Kovář Jiří Učík“ a description (dílna v Žitenicích, zaměření a návrh zdarma, kování, doprava i montáž, kraje a Praha; telefon se do ní nevešel). Původní H1 je první věta podnadpisu. Text „Kde pracuji“ jmenuje kraje. JSON-LD `LocalBusiness`: nový popis, `areaServed` = 3 kraje + 16 měst, `hasOfferCatalog` (6 skupin výrobků jako `Service`, zaměření a návrh za 0 Kč, doprava a montáž bez ceny). Na Úvodu nově `WebSite`.
+- **Proč:** na pokyn uživatele. Skupiny nejsou `Product`, protože bez ceny a recenzí by je test Googlu hlásil jako chybu.
+- **Dopad:** `LocalBusiness` je na všech stránkách. Ověřeno: typecheck, lint, HTML v dev serveru, snímky hera 1440 a 500 px. Neověřeno: Rich Results Test (web není na doméně), produkční build.
+- **Soubory:** `src/content/uvod.ts`, `src/content/oblast.ts`, `src/lib/seo.ts`, `src/app/page.tsx`, `memory/keywords.md`, `memory/index.md`, `web-project-brief.md`
+
+### 2026-12-26 — Z hera Úvodu odstraněna tři fakta
+- **Co:** pod tlačítky v heru zmizel řádek „Dílna v Žitenicích u Litoměřic / Zaměření a návrh zdarma, kování, doprava i montáž / Ústecký, Liberecký a Středočeský kraj, Praha“ včetně dat a stylů.
+- **Proč:** na pokyn uživatele.
+- **Dopad:** místo dílny a montáž zůstávají v podnadpisu hera, kraje v sekci „Kde pracuji“, zaměření a návrh zdarma v kroku postupu a v hlavičce `/vyrobky`. Brief §2 a §4 srovnány.
+- **Soubory:** `src/content/uvod.ts`, `src/app/page.tsx`, `src/app/uvod.module.css`, `web-project-brief.md`
 
 ### 2026-12-19 — Zjištění: veřejná produkce v druhém Vercel projektu, PR #3 nesloučen
 - **Co:** PR #3 (`redesign` → `main`) otevřen, CI zelené, **nesloučen**. Vedle projektu `kovarstvi-ucik` (ruční `vercel deploy`, jen preview) existuje projekt `sobotkakrystof5-pngs-projects/ucik-kovarstvi-web` (založen 2026-10-13, napojený na GitHub): každý push dělá preview, každé sloučení do `main` **produkční deploy**. Poslední produkce z merge PR #2 (2026-12-19). https://ucik-kovarstvi-web.vercel.app vrací 200 **bez přihlášení a bez `x-robots-tag: noindex`**, robots.txt `Allow: /`, canonical `https://kovarstviucik.cz`. Web ve fázi návrhu (placeholdery, `[DOPLNÍ KLIENT]`) je tedy veřejně dostupný a indexovatelný; tvrzení „produkční deploy žádný“ v paměti neplatilo.

@@ -1,7 +1,7 @@
 /**
  * Texty Úvodu (web-project-brief.md §4). Hlas kováře v první osobě,
  * zákazníka oslovuje „Vy“. Bez roku založení, dokud ho klient nepotvrdí.
- * SEO údaje PRACOVNÍ (fáze 0 před spuštěním).
+ * SEO: hlavní slovo „umělecké kovářství Litoměřice“ zadal uživatel 2026-12-26 (memory/keywords.md).
  */
 import type { Foto } from './typy';
 
@@ -19,19 +19,18 @@ const f = (id: string, popis: string, alt: string, src: string | null = null): F
 
 export const uvod = {
   seo: {
-    title: 'Kovářství Jiří Učík | Umělecký kovář, Žitenice u Litoměřic',
+    title: 'Jiří Učík | Umělecké kovářství Litoměřice',
     description:
-      'Kované brány, ploty, zábradlí, mříže, nábytek a zakázky na přání. Umělecký kovář Jiří Učík, dílna v Žitenicích u Litoměřic. Výroba i montáž. Tel. 603 582 254.',
+      'Kované brány a ploty z dílny v Žitenicích u Litoměřic. Zaměření a návrh zdarma, kování, doprava i montáž. Ústecký, Liberecký, Středočeský kraj a Praha.',
   },
   hero: {
-    // Tónová ukázka z briefu §1, schválená klientem jako hlas webu
-    nadpis: 'Vykovu Vám bránu, která vydrží generace.',
+    // Osobní značka + hlavní klíčové slovo Úvodu (pokyn uživatele 2026-12-26)
+    nadpis: 'Jiří Učík, umělecké kovářství Litoměřice',
     podpis: 'Jiří Učík, umělecký kovář, Žitenice',
     // Podnadpis hera (redesign 2026-12-19): obor a místo na první obrazovce, jen fakta z briefu §1
-    // 2026-12-19: web stojí na člověku, jméno kováře hned na první obrazovce
-    lead: 'Jsem Jiří Učík a v dílně v Žitenicích u Litoměřic kovám na zakázku brány, ploty, zábradlí, mříže i nábytek. Hotový výrobek Vám přivezu a namontuji.',
-    // Tři fakta pod tlačítky (brief §1 a oblast.ts), nic odhadem
-    fakta: ['Dílna v Žitenicích u Litoměřic', 'Zaměření a návrh zdarma, kování, doprava i montáž', 'Ústecký, Liberecký a Středočeský kraj, Praha'],
+    // Jméno kováře je v H1, tady se neopakuje
+    // První věta je původní H1, tónová ukázka z briefu §1 schválená klientem
+    lead: 'Vykovu Vám bránu, která vydrží generace. V dílně v Žitenicích u Litoměřic kovám na zakázku brány, ploty, zábradlí, mříže i nábytek. Hotový výrobek Vám přivezu a namontuji.',
     foto: f(
       'uvod-hero-01',
       'Jiří Učík při práci u výhně nebo kovadliny, tvář dobře vidět, teplé světlo z výhně',
@@ -92,7 +91,7 @@ export const uvod = {
   },
   oblast: {
     nadpis: 'Kde pracuji',
-    text: 'Dílnu mám v Žitenicích u Litoměřic a výrobky vozím a montuji po celém okolí, od Ústí nad Labem a Teplic až po Mělník a Prahu.',
+    text: 'Dílnu mám v Žitenicích u Litoměřic. Výrobky vozím a montuji v Ústeckém, Libereckém a Středočeském kraji i v Praze, třeba v Teplicích, v České Lípě nebo na Mělníku.',
   },
   ozvete: {
     nadpis: 'Ozvěte se',
