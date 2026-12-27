@@ -111,6 +111,13 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 ## Changelog
 
+### 2026-12-27 — Noindex na adresách *.vercel.app, sloučení PR #3 do main
+- **Co:** `next.config.ts` posílá `X-Robots-Tag: noindex` jen pro hosty `*.vercel.app`. Pak sloučení PR #3 (`redesign` → `main`), tedy vydání aktuální verze na https://ucik-kovarstvi-web.vercel.app.
+- **Proč:** rozhodl uživatel (chce všude jednu, nejnovější verzi). Web má placeholdery a `[DOPLNÍ KLIENT]`, proto zatím nemá být ve vyhledávačích.
+- **Dopad:** na kovarstviucik.cz pravidlo neplatí, při spuštění se nic neodstraňuje. Adresa zůstává veřejná pro každého s odkazem. Není to krok 16, doména ani fáze 0 se nemění.
+- **Ověřeno:** typecheck, lint, build, `npm audit` 0; lokálně podle hlavičky Host: `*.vercel.app` noindex, `kovarstviucik.cz` a `www` bez něj.
+- **Soubory:** `next.config.ts`, `.claude/security/DECISIONS.md`
+
 ### 2026-12-27 — Push větve redesign a preview s představením na O mně
 - **Co:** na pokyn uživatele commit f63f9b2 (představení na O mně, intro 3 s), push `redesign` na origin a preview přes dočasný worktree: https://kovarstvi-ucik-64unq8r94-sobotkakrystof5-pngs-projects.vercel.app. PR #3 nesloučen, produkce beze změny.
 - **Ověřeno:** typecheck, lint `src`, build, gitleaks, `npm audit` 0; lokálně snímky O mně (1440 a 500 px) a Úvodu, konzole bez chyb kromě známého `browsing-topics`; preview stránky, robots a sitemap 200, `/neexistuje` a `/.env` 404, bezpečnostní hlavičky, noindex, bez přihlášení 302, `tel:` a `mailto:` v HTML.

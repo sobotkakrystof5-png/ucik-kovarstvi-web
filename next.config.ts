@@ -22,7 +22,16 @@ const nextConfig: NextConfig = {
   },
 
   async headers() {
-    return [{ source: '/:path*', headers: staticSecurityHeaders }];
+    return [
+      { source: '/:path*', headers: staticSecurityHeaders },
+      // Adresy *.vercel.app (i veřejná ucik-kovarstvi-web.vercel.app) nepatří do vyhledávačů.
+      // Na vlastní doméně kovarstviucik.cz pravidlo neplatí, při spuštění se nic nemění.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '.*\\.vercel\\.app' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+    ];
   },
 
   /**
