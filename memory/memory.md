@@ -9,7 +9,7 @@ Co se skutečně stalo, kde projekt je a proč. Pravidla formátu: `memory/pravi
 - **Stack:** Next.js 16.5.3 (App Router, Turbopack) + React 19.3 + TypeScript 5.9, CSS Modules + tokeny v `src/styles/tokens.css`, Vercel (projekt `kovarstvi-ucik`, zatím jen preview). Bez backendu, databáze, API klíčů a formuláře.
 - **Skilly:** 17 lokálních v `.claude/skills/`, přehled v `AGENTS.md` §6.
 - **Copywriting:** od 2026-12-19 podle skillu `copywriting-ucik` (vzor kovarstvi-noha.cz). Plný přepis textů čeká na odpovědi pana Učíka v `podklady/rozhovor-a-foceni.md`.
-- **Redesign:** styl „Výheň na světle“ na větvi `redesign`, commitnutý, poslední preview 2026-12-26 (viz changelog), do `main` nesloučený. Předchozí kobaltová verze je v `git stash` jako „zaloha: kobalt na pisku pred ohnivym redesignem 2026-12-19“. Čeká na posouzení uživatelem.
+- **Redesign:** styl „Výheň na světle“ na větvi `redesign`, commitnutý, poslední preview 2026-12-27 (viz changelog), do `main` nesloučený. Předchozí kobaltová verze je v `git stash` jako „zaloha: kobalt na pisku pred ohnivym redesignem 2026-12-19“. Čeká na posouzení uživatelem.
 - **Další krok:** kroky 14–15 hotové (2026-10-06). Fáze 3 je připravená předem (2026-10-06), checklist je v `memory/faze-3.md`. Ostře se spustí až po fázi 0 (keyword research) a kroku 16 (přesměrování, doména, produkce).
 
 ## Klíčová rozhodnutí
@@ -110,6 +110,12 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Obraz skládačky na O mně je zatím fotka dílny** (`omne.skladacka`), ne portrét. Po focení se vymění za portrét pana Učíka na výšku (deska 2:3, ořez na střed) a upraví se `sirka`/`vyska`. Pak zvážit, jestli portrét nahoře na stránce nezdvojuje obraz skládačky.
 
 ## Changelog
+
+### 2026-12-27 — Push větve redesign a preview s představením na O mně
+- **Co:** na pokyn uživatele commit f63f9b2 (představení na O mně, intro 3 s), push `redesign` na origin a preview přes dočasný worktree: https://kovarstvi-ucik-64unq8r94-sobotkakrystof5-pngs-projects.vercel.app. PR #3 nesloučen, produkce beze změny.
+- **Ověřeno:** typecheck, lint `src`, build, gitleaks, `npm audit` 0; lokálně snímky O mně (1440 a 500 px) a Úvodu, konzole bez chyb kromě známého `browsing-topics`; preview stránky, robots a sitemap 200, `/neexistuje` a `/.env` 404, bezpečnostní hlavičky, noindex, bez přihlášení 302, `tel:` a `mailto:` v HTML.
+- **Neověřeno:** Safari, Firefox, skutečný telefon, vzhled v prohlížeči přímo na preview.
+- **Mimo commit:** kopie tří skillů v `.agents/skills/` (`copywriting-ucik`, `design-taste-frontend`, `emil-design-eng`), v repu už jsou v `.claude/skills/`.
 
 ### 2026-12-26 — Intro prodlouženo z 2 na 3 s
 - **Co:** pomalejší tah znaku (1,5 s) a delší výdrž hotového loga s názvem, vstup hera se posunul (`--intro` 2560 ms, úklid 5500 ms).

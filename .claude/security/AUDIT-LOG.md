@@ -89,3 +89,9 @@ Opraveno: nic, nebylo co. CSP, hlavičky ani závislosti beze změny.
 - Review: gitleaks e5d8a0d..3084ed8 bez nálezu, `npm audit --omit=dev` 0. Změny jen CSS, texty a tvary dílků skládačky, žádné nové vstupy, skripty ani hostname.
 - Result: hlavičky z brief §7 beze změny, CSP s nonce, `x-robots-tag: noindex`, bez přihlášení 302. Stránky 200, /neexistuje a /.env 404.
 - Findings: žádné. Opraveno: nic.
+
+## 2026-12-27 — audit (preview, představení na O mně, intro 3 s)
+- Target: https://kovarstvi-ucik-64unq8r94-sobotkakrystof5-pngs-projects.vercel.app (`vercel inspect` → target preview), commit f63f9b2 z čistého worktree.
+- Review: gitleaks 149382a..f63f9b2 bez nálezu, `npm audit --omit=dev` 0. Změny jen CSS, texty a časování intra, žádné nové vstupy, skripty ani hostname.
+- Result: bezpečnostní hlavičky přítomné, CSP s nonce, `x-robots-tag: noindex`, bez přihlášení 302. Stránky 200, /neexistuje a /.env 404.
+- Findings: žádné. Opraveno: nic.
