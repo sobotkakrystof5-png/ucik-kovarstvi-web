@@ -15,7 +15,7 @@ Detail je vždy v `memory/memory.md` → „Aktuální stav“.
 | `memory/pravidla.md` | Pravidla, jak se vede paměť | Jen na výslovný pokyn uživatele |
 | `memory/memory.md` | Stav, rozhodnutí, otevřené otázky, záměrně nehotové, changelog | Po každé změně projektu, ve stejném kroku |
 | `memory/activity.log` | Surový trail změn souborů (zapisuje hook) | Nikdy ručně. Destiluje se do changelogu |
-| `memory/keywords.md` | Schválená klíčová slova: Stránka \| Hlavní slovo \| Vedlejší slova \| Hledanost \| Obtížnost \| Datum schválení (**vznikne ve fázi 0**) | Po každém schváleném slově ve fázi 0; po spuštění jen na pokyn uživatele (slugy se nemění) |
+| `memory/keywords.md` | Schválená klíčová slova: Stránka \| Hlavní slovo \| Vedlejší slova \| Hledanost \| Obtížnost \| Datum schválení (od 2026-12-26 jen Úvod, zbytek ve fázi 0) | Po každém schváleném slově ve fázi 0; po spuštění jen na pokyn uživatele (slugy se nemění) |
 | `podklady/rozhovor-a-foceni.md` | Otázky pro pana Učíka a jeho odpovědi: jediný zdroj nových faktů pro texty (skill `copywriting-ucik`) a seznam focení | Když klient odpoví; texty se pak přepíšou podle odpovědí |
 | `memory/faze-3.md` | Checklist fáze 3 (kroky 17–19) a stav SEO auditu před spuštěním | Při plnění kroků 17–19, odškrtávat s datem |
 | `CLAUDE.md` | Chování, tón, povinný postup, řešení konfliktů | Zřídka, na výslovné rozhodnutí uživatele |
@@ -54,11 +54,12 @@ UCIK - web /                 (pozor: mezera na konci názvu složky)
 │   ├── index.md             tato mapa
 │   ├── pravidla.md          pravidla paměti
 │   ├── memory.md            živý stav + changelog
-│   ├── keywords.md          klíčová slova (vznikne ve fázi 0)
+│   ├── keywords.md          klíčová slova (zatím jen Úvod)
 │   ├── faze-3.md            checklist po spuštění
 │   └── activity.log         surový log (hook)
 ├── podklady/
-│   └── rozhovor-a-foceni.md otázky pro pana Učíka (fakta pro texty, focení)
+│   ├── rozhovor-a-foceni.md otázky pro pana Učíka (fakta pro texty, focení)
+│   └── logo/                návrh loga: SVG, prezentace index.html, generator/
 ├── src/, public/, next.config.ts, package.json   Next.js projekt (detail: AGENTS.md §3)
 ├── .github/workflows/       security.yml
 └── .claude/

@@ -52,3 +52,11 @@ Důvod: Brief §7 předepisuje CSP s nonce a strict-dynamic. Staticky předgener
 Zvažované alternativy: experimentální SRI v Next.js (hashe, stránky zůstanou statické, ale funkce je experimentální a inline skripty Next.js neřeší spolehlivě); `script-src 'unsafe-inline'` (zakázané).
 Přijaté riziko: o něco pomalejší TTFB a žádné CDN cache HTML, vyšší spotřeba funkcí na Vercelu. U malého webu bez dat zanedbatelné, ověří se v Lighthouse (fáze 2, krok 15).
 Revize: fáze 2, krok 15. Pokud mobilní výkon nevyjde, otevřít s uživatelem SRI.
+
+## 006 — noindex na *.vercel.app, veřejná produkce bez ochrany
+Datum: 2026-12-27
+Rozhodnutí: `next.config.ts` posílá `X-Robots-Tag: noindex` pro hosty `*.vercel.app`. Projekt `ucik-kovarstvi-web` zůstává veřejný a nasazuje se z `main`.
+Důvod: Uživatel chce mít na veřejné adrese nejnovější verzi, obsah ale ještě není hotový.
+Zvažované alternativy: Vercel Authentication na produkci nebo odpojení projektu od GitHubu.
+Přijaté riziko: rozpracovaný web uvidí každý, kdo zná adresu. Žádná tajemství ani osobní údaje návštěvníků v něm nejsou.
+Revize: krok 16 (přepnutí domény), ověřit, že kovarstviucik.cz noindex nemá.

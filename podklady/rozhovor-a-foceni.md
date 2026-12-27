@@ -83,12 +83,11 @@ Web provází zákazníka hlasem pana Učíka. U každé skupiny výrobků a u v
 - Portrét v dílně, dívá se do objektivu (O mně, sekce Kovář).
 - Ruce s kladivem nad rozžhaveným kusem.
 - Dílna zvenku a zevnitř.
-- Pět kroků postupu: rozhovor nad nákresem, kreslení, kování, povrchová úprava, montáž u zákazníka.
 - Ruční nákresy, nejlépe vedle hotového výrobku podle nich.
 
 ### Přesný seznam záběrů podle míst na webu (stav 2026-12-19)
 
-Místa, kde na webu dosud chybí fotka. ID je vidět v šedém rámečku na webu, fotku stačí pojmenovat podle něj. Jedno focení v dílně (půl dne, denní světlo plus světlo výhně) pokryje skoro všechno. Fotky realizací ze stávajícího webu už jsou na webu, tady nejsou.
+Místa, kde na webu dosud chybí fotka (9, skoro ve všech je pan Učík). ID je vidět v šedém rámečku na webu, fotku stačí pojmenovat podle něj. Jedno focení v dílně (půl dne, denní světlo plus světlo výhně) pokryje skoro všechno. Fotky realizací ze stávajícího webu už jsou na webu, tady nejsou.
 
 | ID místa | Co má fotka ukazovat | Kde na webu | Formát |
 |---|---|---|---|
@@ -99,18 +98,7 @@ Místa, kde na webu dosud chybí fotka. ID je vidět v šedém rámečku na webu
 | `omne-portret-01` | portrét v dílně, dívá se do objektivu | O mně, nahoře | na výšku 4:5 |
 | `omne-zacatky-01` | starší fotka z učení nebo z prvních let, pokud existuje | O mně, Jak jsem začínal | na šířku 3:2 |
 | `omne-remeslo-01` | ruce s kladivem nad rozžhaveným kusem | O mně, Jak přemýšlím o práci | na šířku 3:2 |
-| `omne-nakres-01` | ruční nákres vedle hotového výrobku podle něj | O mně, Návrh na papíře | na šířku 3:2 |
-| `omne-zakazka-01` | oblíbená zakázka (otázka 6), hotová na místě | O mně | na šířku 3:2 |
-| `omne-dilna-01` | dílna v Žitenicích zvenku | O mně, Dílna | na šířku 3:2 |
-| `omne-detail-01` | kladivo a kovadlina, detail | O mně, detaily | 4:3 |
-| `omne-detail-02` | rozžhavený kus v kleštích | O mně, detaily | 4:3 |
-| `postup-dilna-01` | rozhovor nad nákresem, nebo fotka místa od zákazníka | Úvod, Jak pracuji, krok 1 | na výšku 4:5 |
-| `postup-dilna-02` | kreslení návrhu na ponku | krok 2 | na výšku 4:5 |
-| `postup-dilna-03` | rozžhavené železo na kovadlině pod kladivem | krok 3 | na výšku 4:5 |
-| `postup-dilna-04` | výrobek během povrchové úpravy | krok 4 | na výšku 4:5 |
-| `postup-nakres-04` | nákres s poznámkou o povrchové úpravě | krok 4 | 4:3 |
-| `postup-dilna-05` | montáž brány nebo zábradlí u zákazníka | krok 5 | na výšku 4:5 |
-| `postup-nakres-05` | montážní nákres nebo osazení na místě | krok 5 | 4:3 |
-| `realizace-z-dilny-01` až `-09` | výheň, práce u kovadliny, rozpracovaný kus, nákres na ponku, rozžhavené železo, nářadí, kování voluty, dílna, hotový kus před povrchovou úpravou | Realizace, část Z dílny | různé |
+| `realizace-z-dilny-11` | pan Učík při práci u kovadliny | Realizace, část Z dílny | různé |
+| `realizace-z-dilny-12` | pan Učík při kování voluty | Realizace, část Z dílny | různé |
 
-U kroků postupu ukazuje web v rámečku ID s předponou `uvod-` (např. `uvod-postup-nakres-04`), jde o stejné místo. Seznam se generuje z dat webu (`src/content/`), po dodání fotek ho stačí vygenerovat znovu.
+Seznam se generuje z dat webu (`src/content/`), po dodání fotek ho stačí vygenerovat znovu.

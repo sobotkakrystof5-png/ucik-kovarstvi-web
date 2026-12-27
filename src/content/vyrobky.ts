@@ -85,10 +85,10 @@ export const skupiny: Skupina[] = [
     nazev: 'Brány a ploty',
     kratce: 'Vrata, brány, branky i ploty, které dlouho vydrží a nevyžadují mnoho údržby.',
     text: [
-      'Kovanou bránu, branku nebo plot Vám vykovu podle Vašeho návrhu nebo podle některého z mých vzorů. Kované železo dlouho vydrží, dobře snáší počasí a nevyžaduje mnoho údržby.',
-      'Mohu udělat vjezdová vrata i branku k nim, a pokud chcete, tak i celý plot kolem pozemku ve stejném stylu. Hotové dílo Vám přivezu a namontuji.',
-      'Na začátek mi stačí fotka vjezdu a jeho přibližná šířka. Podle toho Vám navrhnu, jak by brána mohla vypadat.',
-      'Do výplně můžu vykovat symbol nebo jinou ozdobu podle Vás a bráně dát i dobový vzhled. K vjezdu dělám i drobnější kované prvky, například stylové ukazatele.',
+      'Bránu málokdy řešíte samotnou. Patří k ní branka, často i plot kolem pozemku, a všechno by mělo vypadat jako jeden kus.',
+      'Vykovu Vám vjezdová vrata, branku i plot ve stejném stylu, podle Vašeho návrhu nebo podle některého z mých vzorů. Fort, Villa, Civitas, Luční zvonce a další najdete níž. Do výplně můžu vykovat symbol nebo jinou ozdobu podle Vás a bráně dát dobový vzhled. K vjezdu dělám i drobnější kované prvky, třeba stylové ukazatele.',
+      'Povrch může dostat žárový nebo galvanický zinek a barvu si vyberete podle vzorníku. Kovaná brána pak dlouho vydrží a moc údržby nepotřebuje.',
+      'Na začátek mi stačí fotka vjezdu a jeho přibližná šířka. Podle toho Vám navrhnu, jak by brána mohla vypadat, a hotovou ji přivezu a namontuji.',
     ],
     hero: hero('brany-hero-01', 'kovaná vjezdová vrata u domu, celkový pohled', 'Kovaná vjezdová vrata Špice u rodinného domu', '/foto/realizace/brany-a-ploty/vjezdova-vrata-spice.jpg'),
     kategorie: [],
@@ -99,10 +99,10 @@ export const skupiny: Skupina[] = [
     nazev: 'Mříže, dveře a kování',
     kratce: 'Okenní a vstupní mříže, kované dveře a také kování, jako jsou kliky, klepadla a panty.',
     text: [
-      'Mříže kovám pro novostavby i pro historické domy. Mohu k nim vyrobit také dveře, dvířka a okenní prvky a nakonec i kování, které budete mít každý den v ruce.',
-      'U mříže mi pošlete rozměry okna a fotku celé fasády, ať vidím, k jakému domu se má hodit.',
+      'Mříž má chránit okno, ale zároveň ji každý den vidíte z ulice, takže by k domu měla sedět. Kovám je pro novostavby i pro historické domy.',
       'Mříž udělám na okno, na dveře, k vnitřnímu vchodu i jako ozdobu do interiéru. Železné dveře kovám třeba ke vstupu do sklepa, na hrad, zámek nebo do vily, dvířka zase ke kamnům a kamenným pecím ve starých domech. Vyrobím nebo opravím i okenní rámy a parapety.',
-      'Ke klice můžu vykovat panty nebo zasouvací zámek ve stejném stylu, takže celé dveře budou mít jednotné kování. Dělám také klepadla a madla.',
+      'Kliku, kterou budete mít každý den v ruce, Vám vykovu na míru. Ve stejném stylu k ní udělám panty i zasouvací zámek, takže celé dveře budou mít jednotné kování. Dělám také klepadla a madla.',
+      'U mříže mi pošlete rozměry okna a fotku celé fasády, ať vidím, k jakému domu se má hodit.',
     ],
     kategorie: [
       {
@@ -130,8 +130,8 @@ export const skupiny: Skupina[] = [
     nazev: 'Zábradlí a balkony',
     kratce: 'Zábradlí na schody a také balkony a balkónky.',
     text: [
-      'Zábradlí dělám na míru konkrétnímu schodišti, balkonu nebo balkónku, a to uvnitř domu i venku. Navrhnu ho sám, nebo podle Vašeho nákresu.',
-      'Kovám zábradlí ke schodišti v domě, ke vchodu a vstupním schodům, na balkon i jako hrazení terasy.',
+      'Každé schodiště má jiný sklon a jinak končí. Proto zábradlí dělám vždy na míru tomu Vašemu, uvnitř domu i venku.',
+      'Kovám zábradlí ke schodišti v domě, ke vchodu a vstupním schodům, na balkon i jako hrazení terasy. Navrhnu ho sám, nebo vyjdu z Vašeho nákresu.',
       'Pošlete mi fotku schodiště nebo balkonu a přibližnou délku zábradlí. Hotové zábradlí Vám pak přivezu a na místě namontuji.',
     ],
     hero: hero('zabradli-hero-01', 'kované schodišťové zábradlí v interiéru', 'Kované schodiště se zábradlím v interiéru', '/foto/realizace/zabradli-a-balkony/kovane-schodiste-v-interieru.jpg'),
@@ -142,8 +142,9 @@ export const skupiny: Skupina[] = [
     nazev: 'Krby',
     kratce: 'Vyrábím dýmníky, rošty i krbové nářadí.',
     text: [
-      'Ke krbu vykovu dýmník, rošt i soupravu nářadí. Když je všechno z jedné dílny, jednotlivé kusy k sobě dobře pasují.',
+      'Když si ke krbu pořizujete dýmník, rošt i nářadí, vyplatí se mít všechno z jedné dílny. Jednotlivé kusy pak k sobě pasují tvarem i motivem.',
       'Dělám odtahy kouře a digestoře, kryté krby, pícky a pece, kovaná dvířka i mřížování před rošt. K tomu koš na dřevo a nářadí, tedy lopatku, smetáček a pohrabáč na stojanu nebo na zeď. Na krbovém nářadí vynikne vlastní motiv, třeba drak.',
+      'Pošlete mi fotku krbu a jeho rozměry. Dýmník i rošt pak udělám přesně na něj.',
     ],
     kategorie: [
       {
@@ -165,9 +166,9 @@ export const skupiny: Skupina[] = [
     nazev: 'Nábytek a interiér',
     kratce: 'Kovaný nábytek a doplňky do domu, třeba postele, stoly, židle, police, svícny nebo zrcadla.',
     text: [
-      'Kovaný nábytek a doplňky do interiéru dělám na zakázku. Postel, stůl nebo police tak mají přesně ten rozměr a tvar, který potřebujete.',
+      'Většinou máte v místnosti jedno konkrétní místo a hledáte kus, který se tam vejde a bude k ní ladit. Proto kovaný nábytek dělám na zakázku. Postel, stůl nebo police mají přesně ten rozměr a tvar, který potřebujete.',
       'Začínám motivem, který se do místnosti hodí, a nábytek podle něj navrhnu. Kovám také věšáky, garnýže, svícny s jedním i více rameny na stůl i na zeď, lampičky, plastiky a stojany na víno. Rám zrcadla nebo obrazu udělám i podle Vaší předlohy, třeba podle motivu z filmu.',
-      'Interiér restaurace nebo hotelu navrhnu spolu s architektem.',
+      'Interiér restaurace nebo hotelu navrhnu spolu s architektem. Pro začátek mi pošlete fotku místnosti a rozměry místa, kam má nábytek přijít.',
     ],
     kategorie: [
       {
@@ -207,9 +208,9 @@ export const skupiny: Skupina[] = [
     nazev: 'Zakázky na přání',
     kratce: 'Vývěsní štíty, kostelní kříže, meče i další kusy, které nepatří do ostatních skupin.',
     text: [
-      'Dělám i zakázky, které nepatří k branám ani k nábytku. Jsou to třeba vývěsní štíty, kostelní kříže a jejich renovace, kované meče nebo zahradní stolky a židle. Vyrobím také historické předměty, například číše, poháry, mísy nebo makety.',
+      'Některé věci se nedají koupit, musí se vykovat. Dělám vývěsní štíty, kostelní kříže, kované meče i zahradní stolky a židle. Vyrobím také historické předměty, například číše, poháry, mísy nebo makety.',
       'Na zahradu kovám lavičky, lávky, kryty a kování na studny, držáky na pochodně a louče nebo doplňky k terasám a plotům. K domu pak poštovní schránky, domovní jmenovky a zvonky.',
-      'Opravuji a restauruji staré kované věci, například prvky kostelů, historické meče nebo ručičky veřejných hodin. Hospodu, hrad nebo zámek, ale i obyčejný dům umím vybavit kováním v dobovém stylu.',
+      'Opravuji a restauruji i staré kované věci. Restauroval jsem třeba meč z litoměřické katovny, kříž na kostele v Litoměřicích a ručičky veřejných hodin v Lovosicích. Hospodu, hrad nebo zámek, ale i obyčejný dům umím vybavit kováním v dobovém stylu.',
       'Když máte nápad a nevíte, jestli se dá vykovat, zavolejte mi. Můžeme ho spolu nakreslit a popsat.',
     ],
     kategorie: [

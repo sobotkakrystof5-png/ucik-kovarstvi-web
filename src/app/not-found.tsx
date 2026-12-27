@@ -10,7 +10,6 @@ export const metadata = {
 export default function NotFound() {
   return (
     <section className={`wrap ${styles.wrap}`}>
-      <p className="stitek">Chyba 404</p>
       <h1 className={styles.title}>Tahle stránka tu není.</h1>
       <p className="lead">
         Možná se přesunula, když jsem web předělával. Zkuste výrobky, nebo mi rovnou zavolejte.

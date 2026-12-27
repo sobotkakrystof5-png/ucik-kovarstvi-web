@@ -1,0 +1,174 @@
+diff -ruN --exclude=node_modules --exclude=.next --exclude=tsconfig.tsbuildinfo --exclude=next-env.d.ts A/next.config.ts B/next.config.ts
+--- a/next.config.ts	2026-12-19 17:34:56
++++ b/next.config.ts	2026-12-19 18:00:06
+@@ -1,5 +1,5 @@
+ import type { NextConfig } from 'next';
+-import { staticSecurityHeaders } from './src/lib/security';
++import { buildCsp, staticSecurityHeaders } from './src/lib/security';
+ 
+ const nextConfig: NextConfig = {
+   reactStrictMode: true,
+@@ -10,6 +10,10 @@
+   // V domovské složce leží cizí package-lock.json, kořen projektu je tady.
+   turbopack: { root: __dirname },
+ 
++  experimental: { sri: { algorithm: 'sha256' } },
++  // Pevné build ID: je uvnitř inline skriptů, jejichž hashe jsou v CSP. Náhodné by hashe rozbilo.
++  generateBuildId: async () => process.env.VERCEL_GIT_COMMIT_SHA ?? 'lokalni-build',
++
+   images: {
+     // AVIF je o polovinu menší než WebP, ale kódování trvá 4× déle (2000px fotka ~1,3 s).
+     // V dev serveru se kóduje při každé první návštěvě, proto tam jen WebP.
+@@ -22,7 +26,14 @@
+   },
+ 
+   async headers() {
+-    return [{ source: '/:path*', headers: staticSecurityHeaders }];
++    return [
++      { source: '/:path*', headers: staticSecurityHeaders },
++      // CSP jen na stránky, ne na JS, fotky a optimalizované obrázky (stejný rozsah jako dřív proxy).
++      {
++        source: '/((?!_next/static|_next/image|foto/|og/|favicon.ico).*)',
++        headers: [{ key: 'Content-Security-Policy', value: buildCsp(process.env.NODE_ENV === 'development') }],
++      },
++    ];
+   },
+ 
+   /**
+diff -ruN --exclude=node_modules --exclude=.next --exclude=tsconfig.tsbuildinfo --exclude=next-env.d.ts A/scripts/csp-hashes.mjs B/scripts/csp-hashes.mjs
+--- a/scripts/csp-hashes.mjs	1970-01-01 01:00:00
++++ b/scripts/csp-hashes.mjs	2026-12-19 17:52:01
+@@ -0,0 +1,30 @@
++/**
++ * Spočítá SHA-256 hashe inline skriptů Next.js ve staticky předgenerovaných stránkách
++ * a zapíše je do src/lib/csp-hashes.json. next.config.ts je vloží do script-src.
++ * Spouští se mezi dvěma buildy (npm run build), viz DECISIONS.md.
++ */
++import { createHash } from 'node:crypto';
++import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++
++const ROOT = '.next/server/app';
++const files = [];
++const walk = (d) => readdirSync(d).forEach((f) => {
++  const p = join(d, f);
++  if (statSync(p).isDirectory()) walk(p);
++  else if (p.endsWith('.html')) files.push(p);
++});
++walk(ROOT);
++
++const hashes = new Set();
++const re = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/g;
++for (const f of files) {
++  const html = readFileSync(f, 'utf8');
++  for (const [, attrs = '', body] of html.matchAll(re)) {
++    if (/\ssrc=/.test(attrs) || /type="application\/ld\+json"/.test(attrs) || !body) continue;
++    hashes.add(`'sha256-${createHash('sha256').update(body, 'utf8').digest('base64')}'`);
++  }
++}
++const list = [...hashes].sort();
++writeFileSync('src/lib/csp-hashes.json', JSON.stringify(list, null, 2) + '\n');
++console.log(`csp-hashes: ${list.length} hashů z ${files.length} stránek`);
+diff -ruN --exclude=node_modules --exclude=.next --exclude=tsconfig.tsbuildinfo --exclude=next-env.d.ts A/src/app/layout.tsx B/src/app/layout.tsx
+--- a/src/app/layout.tsx	2026-12-19 16:35:01
++++ b/src/app/layout.tsx	2026-12-19 17:50:14
+@@ -1,5 +1,4 @@
+ import type { Metadata, Viewport } from 'next';
+-import { connection } from 'next/server';
+ import { Footer } from '@/components/layout/Footer';
+ import { Header } from '@/components/layout/Header';
+ import { MobilniLista } from '@/components/layout/MobilniLista';
+@@ -28,9 +27,6 @@
+ };
+ 
+ export default async function RootLayout({ children }: { children: React.ReactNode }) {
+-  // CSP s nonce vyžaduje renderování na request (DECISIONS.md 005).
+-  await connection();
+-
+   return (
+     <html lang="cs" className={albert.variable}>
+       <body>
+diff -ruN --exclude=node_modules --exclude=.next --exclude=tsconfig.tsbuildinfo --exclude=next-env.d.ts A/src/lib/csp-hashes.json B/src/lib/csp-hashes.json
+--- a/src/lib/csp-hashes.json	1970-01-01 01:00:00
++++ b/src/lib/csp-hashes.json	2026-12-19 18:00:10
+@@ -0,0 +1,18 @@
++[
++  "'sha256-/D5axYDXnhknBCBvdX2A++xkmU6WpTcUwEkRzMFr3HU='",
++  "'sha256-CCE4VbkKb2d0QC3KeTN7gMsL8J7vfb2CMDmWrtvaL9A='",
++  "'sha256-E/+zzh647T8Q9iFxGabYRqwRcaqUU0UUJN20ISi6voA='",
++  "'sha256-IYYF2LL4Uohw5pEkqluC4zkAG0tNRfFqYt1gHOYlZ8I='",
++  "'sha256-K49cYKVpgx/MN8wg9ZlzGUovUGZsE+5nkn+oqI423F4='",
++  "'sha256-OBTN3RiyCV4Bq7dFqZ5a2pAXjnCcCYeTJMO2I/LYKeo='",
++  "'sha256-QZzuvDaH30VyTdNp1N/95SMb42ZCdqCiCXbPZwmj8+E='",
++  "'sha256-Up5AmOMAwah8oZACMBvKR3T71JcBuOvzkkK8M7x9pbE='",
++  "'sha256-YRfn/MiZV6Cv33PSutOPEJwYLwJeOyhDmOO9/r3zrlw='",
++  "'sha256-ZBeepIjIoc8TkUBzj8Nw4yBCd2QJtnX+JtDkFLzZNbo='",
++  "'sha256-fCf+RUJIRi7y3e0lmBVRO9eUrPUFKzMgGlgHWLjc/vo='",
++  "'sha256-l8tCAGXwAmuNcw6TStFHmDeZuGCVmAjbV+b+j7BXKWY='",
++  "'sha256-neiTiW1nbdqv7aFYr1AvctOPSlSyBvNL21A1yBHRI4g='",
++  "'sha256-oLQ9qFVG/esaL7Df3Le+zh7NI7Mco3bM1szCNcqCB5I='",
++  "'sha256-vmFA+W+vTPWLlb1yclJiUbzz/P9WhRyFGW4Gy6qo6gQ='",
++  "'sha256-w4duH9kEp86inKD/GQo+cKa0NDLOdC+0JHeBDTE3CrM='"
++]
+diff -ruN --exclude=node_modules --exclude=.next --exclude=tsconfig.tsbuildinfo --exclude=next-env.d.ts A/src/lib/security.ts B/src/lib/security.ts
+--- a/src/lib/security.ts	2026-10-05 21:38:23
++++ b/src/lib/security.ts	2026-12-19 17:52:01
+@@ -8,6 +8,7 @@
+ 
+ // Relativní cesta: soubor importuje i next.config.ts, kde alias @/ neplatí.
+ import { mapa } from '../content/kontakt';
++import cspHashes from './csp-hashes.json';
+ 
+ /**
+  * Mapa na Kontaktu: kód „Vložit mapu do stránek“ z Mapy.com vede na
+@@ -29,10 +30,10 @@
+  * protože ho React vyžaduje pro ladicí výpisy; do produkčního buildu se nedostane
+  * (DECISIONS.md 004).
+  */
+-export function buildCsp(nonce: string, isDev: boolean): string {
++export function buildCsp(isDev: boolean): string {
+   const directives = [
+     "default-src 'self'",
+-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ''}`,
++    `script-src 'self' ${cspHashes.join(' ')}${isDev ? " 'unsafe-eval'" : ''}`,
+     // Next.js vkládá styly inline a komponenty používají style atribut (aspect-ratio).
+     // Vědomý kompromis, DECISIONS.md 001.
+     "style-src 'self' 'unsafe-inline'",
+diff -ruN --exclude=node_modules --exclude=.next --exclude=tsconfig.tsbuildinfo --exclude=next-env.d.ts A/src/proxy.ts B/src/proxy.ts
+--- a/src/proxy.ts	2026-10-05 20:52:57
++++ b/src/proxy.ts	1970-01-01 01:00:00
+@@ -1,34 +0,0 @@
+-/**
+- * Proxy (dříve middleware): pro každý request vygeneruje nonce a nastaví CSP.
+- *
+- * Next.js si nonce přečte z CSP hlavičky requestu a sám ho doplní na své skripty.
+- * Důsledek: stránky se renderují dynamicky (DECISIONS.md 005).
+- */
+-import { NextResponse, type NextRequest } from 'next/server';
+-import { buildCsp } from '@/lib/security';
+-
+-export function proxy(request: NextRequest) {
+-  const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
+-  const csp = buildCsp(nonce, process.env.NODE_ENV === 'development');
+-
+-  const requestHeaders = new Headers(request.headers);
+-  requestHeaders.set('x-nonce', nonce);
+-  requestHeaders.set('Content-Security-Policy', csp);
+-
+-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+-  response.headers.set('Content-Security-Policy', csp);
+-  return response;
+-}
+-
+-export const config = {
+-  matcher: [
+-    {
+-      // Statické soubory CSP nepotřebují, prefetch requesty taky ne.
+-      source: '/((?!_next/static|_next/image|favicon.ico|brand/|\\.well-known/).*)',
+-      missing: [
+-        { type: 'header', key: 'next-router-prefetch' },
+-        { type: 'header', key: 'purpose', value: 'prefetch' },
+-      ],
+-    },
+-  ],
+-};

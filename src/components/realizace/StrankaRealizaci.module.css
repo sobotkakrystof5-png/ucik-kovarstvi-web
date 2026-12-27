@@ -62,8 +62,8 @@
 }
 
 .tag[aria-current='page'] {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--cta);
+  color: var(--cta-ink);
 }
 
 .vyrobky {

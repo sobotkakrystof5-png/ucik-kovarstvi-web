@@ -19,6 +19,9 @@ export const skupinyKraju: SkupinaKraju[] = [
   { id: 'stredocesky', nazev: 'Praha a Středočeský kraj', mapa: 'Středočeský', kraje: ['stredocesky', 'praha'] },
 ];
 
+/** Kraje pro `areaServed` v JSON-LD. Praha je v `oblast` jako město. */
+export const krajePusobnosti = ['Ústecký kraj', 'Liberecký kraj', 'Středočeský kraj'];
+
 export const dilna: Mesto = { nazev: 'Žitenice', lat: 50.555, lon: 14.157, kraj: 'ustecky' };
 
 export const oblast: Mesto[] = [

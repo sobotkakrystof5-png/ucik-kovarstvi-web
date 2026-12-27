@@ -24,7 +24,7 @@ export default function KontaktPage() {
       <HlavickaStranky
         stitek="Kontakt"
         nadpis="Zavolejte, nebo napište"
-        uvod={<p>Pošlete mi fotku místa nebo nákres a domluvíme se. Formulář tu schválně není, protože si radši rovnou zavoláme.</p>}
+        uvod={<p>Napište mi, co potřebujete a kam to má přijít, a přiložte fotku místa s přibližnými rozměry, nebo nákres. Formulář tu schválně není, protože si radši rovnou zavoláme.</p>}
         drobky={[{ nazev: 'Kontakt', href: '/kontakt' }]}
       />
 
@@ -73,9 +73,10 @@ export default function KontaktPage() {
         <div className={styles.photo}>
           <PhotoSlot
             id="kontakt-dilna-01"
-            popis="dílna v Žitenicích zvenku"
-            alt="Kovářská dílna Jiřího Učíka v Žitenicích zvenku"
-            src={null}
+            popis="restaurování kostelního kříže v dílně"
+            alt="Kostelní kříž při restaurování v dílně Jiřího Učíka"
+            // Fotka dílny zvenku na starém webu není (2026-12-19), zatím záběr zevnitř.
+            src="/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize.jpg"
             pomer="3:2"
             sizes="(min-width: 64rem) 40vw, 100vw"
           />
