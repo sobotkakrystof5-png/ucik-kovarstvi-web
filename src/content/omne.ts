@@ -30,6 +30,15 @@ export const omne = {
   /** Malý portrét v závěru „Ozvěte se“ na každé stránce (ZavolejteMi): zákazník vidí, komu volá. */
   portretZaver: f('spolecne-zaver-portret-01', 'portrét', 'Jiří Učík'),
   portret: f('omne-portret-01', 'portrét Jiřího Učíka v dílně, dívá se do objektivu', 'Kovář Jiří Učík v dílně'),
+  /** Text vedle portrétu (2026-12-26). Jen fakta z briefu §1, životopis patří do kapitol níž. */
+  predstaveni: {
+    nadpis: 'Od vrat po svícen',
+    text: [
+      'Kovám velké kusy i drobnosti. Vrata, plot nebo zábradlí, ale taky kliku, stojan na víno nebo poštovní schránku. Na přání dělám vývěsní štíty, kované meče a prvky do kostelů. Pro restaurace a hotely navrhuji kované vybavení společně s architektem.',
+      'Než začnu kovat, projdeme spolu, co si představujete a kam má výrobek přijít. Zaměření i návrh máte zdarma.',
+      'Hotový kus Vám přivezu a namontuji, ať bydlíte v Litoměřicích, na Mělníku nebo v Praze.',
+    ],
+  },
   kapitoly: <Kapitola[]>[
     {
       id: 'zacatky',

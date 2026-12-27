@@ -297,7 +297,7 @@ main:focus {
 @media (prefers-reduced-motion: no-preference) {
   /* Po otevření webu čeká hero na konec intra (src/components/intro/), při navigaci uvnitř webu ne */
   body:has([data-intro='bezi']) {
-    --intro: 1600ms;
+    --intro: 2560ms;
   }
 
   [data-enter] h1 {

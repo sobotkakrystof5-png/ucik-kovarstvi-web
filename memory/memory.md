@@ -111,6 +111,12 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 ## Changelog
 
+### 2026-12-26 — Intro prodlouženo z 2 na 3 s
+- **Co:** pomalejší tah znaku (1,5 s) a delší výdrž hotového loga s názvem, vstup hera se posunul (`--intro` 2560 ms, úklid 5500 ms).
+- **Proč:** na pokyn uživatele. Přepisuje délku 2 s z téhož dne.
+- **Dopad:** izolované. Při další změně délky srovnat časy v `Intro.module.css`, `--intro` v `globals.css` a `UKLID_MS` v `Intro.tsx`.
+- **Soubory:** `src/components/intro/`, `src/app/globals.css`, `web-project-brief.md`
+
 ### 2026-12-26 — Push větve redesign a preview s intro animací
 - **Co:** na pokyn uživatele commit 72a3fcd, push `redesign` na origin (2925c05..72a3fcd, včetně 7 starších commitů) a preview přes dočasný worktree: https://kovarstvi-ucik-ewh7iap04-sobotkakrystof5-pngs-projects.vercel.app. Rozdělané představení na O mně (jiná session) v něm není. PR #3 nesloučen, produkce beze změny.
 - **Ověřeno:** lint, build, gitleaks, `npm audit` 0; preview stránky, robots a sitemap 200, `/neexistuje` a `/.env` 404, bezpečnostní hlavičky, noindex, bez přihlášení 302, intro, `tel:` a `mailto:` v HTML.
@@ -128,6 +134,12 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Co:** na pokyn uživatele commit 3084ed8 a preview z něj přes dočasný worktree: https://kovarstvi-ucik-dv0av6eqo-sobotkakrystof5-pngs-projects.vercel.app. Rozdělané změny jiné session (intro, představení na O mně) v něm nejsou. Větev není pushnutá, PR #3 nesloučen, produkce beze změny.
 - **Ověřeno:** lint, build, gitleaks, `npm audit` 0; preview stránky, robots a sitemap 200, `/neexistuje` a `/.env` 404, bezpečnostní hlavičky, noindex, bez přihlášení 302, `tel:` a `mailto:` v HTML.
 - **Neověřeno:** Safari, Firefox, skutečný telefon.
+
+### 2026-12-26 — O mně: představení vedle portrétu
+- **Co:** portrét zmenšen z 5 na 4 sloupce a přesunut doprava, vlevo nový text „Od vrat po svícen“ (co kove, zaměření a návrh zdarma, doprava a montáž). Na tabletu 7 + 5 sloupců, na mobilu nejdřív fotka, pak text.
+- **Proč:** na pokyn uživatele, vedle portrétu bylo prázdno.
+- **Dopad:** jen O mně. Text stojí na faktech z brief §1, bez životopisu a bez roku 1993. Příběh dál čeká v kapitolách jako `[DOPLNÍ KLIENT]`. Ověřeno: typecheck, lint, snímky 1440, 1100, 820 a 500 px. Neověřeno: build.
+- **Soubory:** `src/content/omne.ts`, `src/app/o-mne/page.tsx`, `src/app/o-mne/o-mne.module.css`
 
 ### 2026-12-26 — O mně: zrušena kapitola „Zakázka, na kterou rád vzpomínám“
 - **Co:** kapitola i její místo pro fotku `omne-zakazka-01` smazány. 3D skládačka má 4 dílky místo 5: pravý dílek (Jak přemýšlím o práci) je nově vysoký přes dva řádky, Dílna zůstává široká dole.

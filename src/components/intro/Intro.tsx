@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Intro při otevření webu (na pokyn uživatele 2026-12-26), celé trvá 2 s: znak se vytáhne jedním
+ * Intro při otevření webu (na pokyn uživatele 2026-12-26), celé trvá 3 s: znak se vytáhne jedním
  * tahem jako prut, vedle něj nastoupí „Umělecké kovářství / Jiří Učík“, pod nimi se rozžhaví linka
  * a plocha se rozplyne do stránky.
  *
@@ -16,8 +16,8 @@ import { useEffect, useState } from 'react';
 import { znakIntro } from '@/content/znak-intro';
 import styles from './Intro.module.css';
 
-/** Intro 2 s + doběh vstupu hera; dřív se --intro nesmí vrátit na 0, hero by poskočilo. */
-const UKLID_MS = 4500;
+/** Intro 3 s + doběh vstupu hera; dřív se --intro nesmí vrátit na 0, hero by poskočilo. */
+const UKLID_MS = 5500;
 
 export function Intro() {
   const cesta = usePathname();

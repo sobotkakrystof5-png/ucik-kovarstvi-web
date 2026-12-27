@@ -9,11 +9,11 @@ import styles from './o-mne.module.css';
 export const metadata = metadataStranky({ ...omne.seo, cesta: '/o-mne' });
 
 /**
- * O mně jako příběh (osobní směr webu, 2026-12-19): portrét, pak kapitoly jako 3D skládačka
+ * O mně jako příběh (osobní směr webu, 2026-12-19): představení s portrétem, pak kapitoly jako 3D skládačka
  * (každá kapitola = dílek, Dílna ji dokončí), nakonec detaily z práce.
  */
 export default function OMnePage() {
-  const { portret, kapitoly, dilna, detaily } = omne;
+  const { portret, predstaveni, kapitoly, dilna, detaily } = omne;
   return (
     <>
       <HlavickaStranky
@@ -23,17 +23,25 @@ export default function OMnePage() {
         drobky={[{ nazev: 'O mně', href: '/o-mne' }]}
       />
 
-      <div className={`wrap ${styles.portret}`}>
-        <PhotoSlot
-          id={portret.id}
-          popis={portret.popis}
-          alt={portret.alt}
-          src={portret.src}
-          pomer="4:5"
-          sizes="(min-width: 64rem) 40vw, 100vw"
-          priority
-        />
-      </div>
+      <section className={`wrap ${styles.portret}`} aria-labelledby="predstaveni">
+        <div className={styles.predstaveni}>
+          <h2 id="predstaveni">{predstaveni.nadpis}</h2>
+          {predstaveni.text.map((odstavec) => (
+            <p key={odstavec}>{odstavec}</p>
+          ))}
+        </div>
+        <div className={styles.foto}>
+          <PhotoSlot
+            id={portret.id}
+            popis={portret.popis}
+            alt={portret.alt}
+            src={portret.src}
+            pomer="4:5"
+            sizes="(min-width: 64rem) 32vw, (min-width: 40rem) 40vw, 100vw"
+            priority
+          />
+        </div>
+      </section>
 
       <SkladackaPribehu
         kroky={[
