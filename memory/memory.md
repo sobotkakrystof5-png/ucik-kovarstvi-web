@@ -9,7 +9,7 @@ Co se skutečně stalo, kde projekt je a proč. Pravidla formátu: `memory/pravi
 - **Stack:** Next.js 16.5.3 (App Router, Turbopack) + React 19.3 + TypeScript 5.9, CSS Modules + tokeny v `src/styles/tokens.css`, Vercel (projekt `kovarstvi-ucik`, zatím jen preview). Bez backendu, databáze, API klíčů a formuláře.
 - **Skilly:** 17 lokálních v `.claude/skills/`, přehled v `AGENTS.md` §6.
 - **Copywriting:** od 2026-12-19 podle skillu `copywriting-ucik` (vzor kovarstvi-noha.cz). Plný přepis textů čeká na odpovědi pana Učíka v `podklady/rozhovor-a-foceni.md`.
-- **Redesign:** styl „Výheň na světle“ na větvi `redesign`, commitnutý, poslední preview 2026-12-27 (viz changelog), do `main` nesloučený. Předchozí kobaltová verze je v `git stash` jako „zaloha: kobalt na pisku pred ohnivym redesignem 2026-12-19“. Čeká na posouzení uživatelem.
+- **Redesign:** styl „Výheň na světle“ na větvi `redesign`, commitnutý, od 2026-12-27 sloučený do `main` (PR #3) a venku na https://ucik-kovarstvi-web.vercel.app s noindex. Předchozí kobaltová verze je v `git stash` jako „zaloha: kobalt na pisku pred ohnivym redesignem 2026-12-19“. Čeká na posouzení uživatelem.
 - **Další krok:** kroky 14–15 hotové (2026-10-06). Fáze 3 je připravená předem (2026-10-06), checklist je v `memory/faze-3.md`. Ostře se spustí až po fázi 0 (keyword research) a kroku 16 (přesměrování, doména, produkce).
 
 ## Klíčová rozhodnutí
@@ -116,6 +116,7 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Proč:** rozhodl uživatel (chce všude jednu, nejnovější verzi). Web má placeholdery a `[DOPLNÍ KLIENT]`, proto zatím nemá být ve vyhledávačích.
 - **Dopad:** na kovarstviucik.cz pravidlo neplatí, při spuštění se nic neodstraňuje. Adresa zůstává veřejná pro každého s odkazem. Není to krok 16, doména ani fáze 0 se nemění.
 - **Ověřeno:** typecheck, lint, build, `npm audit` 0; lokálně podle hlavičky Host: `*.vercel.app` noindex, `kovarstviucik.cz` a `www` bez něj.
+- **Výsledek:** PR #3 sloučen (merge fb7f535), produkce ověřena: 5 stránek, robots a sitemap 200, `/neexistuje` a `/.env` 404, bezpečnostní hlavičky, noindex, `tel:` a `mailto:` v HTML, konzole bez chyb kromě známého `browsing-topics`. Neověřeno: Safari, Firefox, skutečný telefon.
 - **Soubory:** `next.config.ts`, `.claude/security/DECISIONS.md`
 
 ### 2026-12-27 — Push větve redesign a preview s představením na O mně
