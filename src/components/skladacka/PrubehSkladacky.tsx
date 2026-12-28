@@ -9,7 +9,7 @@
  *   data-on     na kapitole [data-krok], jejíž dílek se právě skládá nebo naposledy zapadl.
  *
  * Dílek i letí, zatímco horní hrana kapitoly i jede od spodku okna k „cílové čáře“:
- * na desktopu do 40 % výšky okna, na mobilu těsně pod přilepenou scénu.
+ * do 40 % výšky okna. Pod 1024 px je scéna skrytá (jen počítač, 2026-12-27) a nic se nepočítá.
  * Bez React stavu, jen requestAnimationFrame, stejně jako PrubehPostupu.
  */
 import { useEffect, useRef } from 'react';
@@ -28,18 +28,18 @@ export function PrubehSkladacky({ className, children }: Props) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const kroky = Array.from(el.querySelectorAll<HTMLElement>('[data-krok]'));
-    const scena = el.querySelector<HTMLElement>('[data-scena]');
-    const nadSebou = window.matchMedia('(max-width: 1023px)');
-    if (!kroky.length || !scena) return;
+    const pocitac = window.matchMedia('(min-width: 1024px)');
+    if (!kroky.length) return;
 
     let snimek = 0;
     let posledni = -1;
 
     const spocitej = () => {
       snimek = 0;
+      if (!pocitac.matches) return;
       const vh = window.innerHeight;
       const zacatek = vh * 0.92;
-      const cil = nadSebou.matches ? Math.min(vh * 0.8, scena.getBoundingClientRect().bottom + vh * 0.12) : vh * 0.4;
+      const cil = vh * 0.4;
       const draha = Math.max(1, zacatek - cil);
 
       let p = 0;

@@ -38,6 +38,10 @@
   border-top: 1px solid var(--line);
 }
 
+.text {
+  display: contents;
+}
+
 .odstavec {
   margin-top: var(--s-4);
   max-width: 46ch;
@@ -47,6 +51,13 @@
 
 .foto {
   margin-top: var(--s-6);
+}
+
+/* Na počítači ukazuje fotku Dílny složená skládačka */
+@media (min-width: 1024px) {
+  .bezSceny {
+    display: none;
+  }
 }
 
 /* ---------- Scéna ---------- */
@@ -221,43 +232,49 @@
   height: 0;
 }
 
-/* ---------- Tablet a mobil: scéna přilepená nahoře, kapitoly pod ní ---------- */
+/* ---------- Tablet a mobil: bez skládačky, řádky text + fotka ve sloupcích jako portrét nahoře ---------- */
 
 @media (max-width: 1023px) {
-  .kroky,
   .scena {
-    grid-column: 1 / -1;
-  }
-
-  .scena {
-    grid-row: 1;
-    top: calc(var(--nav) + var(--s-2));
-    z-index: 2;
-    height: 48svh;
-    margin-top: var(--s-6);
+    display: none;
   }
 
   .kroky {
-    grid-row: 2;
+    grid-column: 1 / -1;
   }
 
   .krok {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    align-items: start;
     min-height: 0;
-    padding-block: var(--s-8);
   }
 
-  /* Užší panel: menší deska, aby se dílky na ponku vešly do šířky */
-  .ponk {
-    height: 70%;
+  .text {
+    display: block;
+    grid-column: 1 / span 7;
   }
 
-  .lista {
-    bottom: var(--s-3);
+  .odstavec {
+    margin-top: var(--s-5);
+    max-width: 52ch;
+  }
+
+  .foto {
+    grid-column: 8 / -1;
+    margin-top: 0;
   }
 }
 
 @media (max-width: 639px) {
   .krok {
-    padding-block: var(--s-7);
+    row-gap: var(--s-6);
+    padding-block: var(--s-8);
+  }
+
+  .text,
+  .foto {
+    grid-column: 1 / -1;
   }
 }

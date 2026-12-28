@@ -10,7 +10,7 @@ export const metadata = metadataStranky({ ...omne.seo, cesta: '/o-mne' });
 
 /**
  * O mně jako příběh (osobní směr webu, 2026-12-19): představení s portrétem, pak kapitoly jako 3D skládačka
- * (každá kapitola = dílek, Dílna ji dokončí), nakonec detaily z práce.
+ * (každá kapitola = dílek, Dílna ji dokončí; jen na počítači), nakonec detaily z práce.
  */
 export default function OMnePage() {
   const { portret, predstaveni, kapitoly, dilna, detaily } = omne;
@@ -46,8 +46,8 @@ export default function OMnePage() {
       <SkladackaPribehu
         kroky={[
           ...kapitoly.map(({ id, nadpis, text, doplni, foto }) => ({ id, nadpis, text, doplni, foto })),
-          // Dílna bez vlastní fotky: tu na konci složí skládačka
-          { id: 'dilna', nadpis: dilna.nadpis, text: [dilna.text], doplni: [dilna.doplni] },
+          // Na počítači fotku Dílny nahrazuje složená skládačka, na tabletu a mobilu je u textu
+          { id: 'dilna', nadpis: dilna.nadpis, text: [dilna.text], doplni: [dilna.doplni], foto: dilna.foto, fotoBezSceny: true },
         ]}
         obraz={omne.skladacka}
       />
