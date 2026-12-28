@@ -3,8 +3,8 @@
  * (web-project-brief.md §5).
  *
  * Od 2026-12-19 skutečné fotky ze stávajícího webu klienta (fotky-realizaci.ts).
- * Část „Z dílny“ má nákresy, vzorky a restaurování v dílně a dvě ukázková místa
- * (`ukazka: true`) pro pana Učíka při práci, ta dodá klient. `misto` a `rok` se nikdy nedoplňují odhadem.
+ * Část „Z dílny“ má fotky dílny, nákresy, vzorky a restaurování. Až klient dodá fotky
+ * pana Učíka při práci, přidají se do fotky-realizaci.ts. `misto` a `rok` se nikdy nedoplňují odhadem.
  */
 import { fotkyRealizaci } from './fotky-realizaci';
 import { kontakt } from './kontakt';
@@ -31,8 +31,6 @@ export type Realizace = {
   alt: string;
   src: string | null;
   pomer: Pomer;
-  /** Ukázková položka bez skutečné realizace za sebou. */
-  ukazka: boolean;
   /** Patří do výběru na Úvodu. */
   vybrana?: boolean;
   /** Věta pana Učíka k zakázce (osobní směr webu), ukáže se v lightboxu. Jen skutečná slova. */
@@ -112,7 +110,7 @@ export const casti: CastInfo[] = [
   {
     slug: 'z-dilny',
     nazev: 'Z dílny',
-    obsah: 'Najdete tu ruční nákresy a vzorky výplní, podle kterých výrobky vznikají, a práci rozdělanou v dílně.',
+    obsah: 'Najdete tu výheň a dílnu, ruční nákresy a vzorky výplní, podle kterých výrobky vznikají, a rozdělanou práci.',
     seo: {
       title: 'Z kovářské dílny v Žitenicích',
       description:
@@ -120,12 +118,6 @@ export const casti: CastInfo[] = [
     },
   },
 ];
-
-/** Střídání poměrů u ukázkových položek bez fotky (část „Z dílny“). */
-const POMERY: Pomer[] = ['3:2', '4:5', '1:1', '3:2', '4:5', '3:2', '1:1', '4:5', '3:2'];
-
-// Z dílny: místa pro fotky s panem Učíkem při práci, dodá je klient (focení).
-const zDilny = ['Práce u kovadliny', 'Kování voluty'];
 
 const cislo = (i: number) => String(i + 1).padStart(2, '0');
 
@@ -144,22 +136,10 @@ export const realizace: Realizace[] = [
           alt: `${f.nazev}${f.misto ? `, ${f.misto}` : ''}, Kovářství Jiří Učík`,
           src: f.src,
           pomer: f.pomer,
-          ukazka: false,
           vybrana: f.vybrana,
           slovo: f.slovo,
         })),
     ),
-  ...zDilny.map(
-    (nazev, i): Realizace => ({
-      id: `realizace-z-dilny-${cislo(fotkyRealizaci.filter((f) => f.cast === 'z-dilny').length + i)}`,
-      nazev,
-      cast: 'z-dilny',
-      alt: `${nazev}, Kovářství Jiří Učík`,
-      src: null,
-      pomer: POMERY[i % POMERY.length]!,
-      ukazka: true,
-    }),
-  ),
 ];
 
 export const castHref = (c: CastGalerie) => `/realizace/${c}`;

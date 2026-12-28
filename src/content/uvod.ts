@@ -31,10 +31,12 @@ export const uvod = {
     // Jméno kováře je v H1, tady se neopakuje
     // První věta je původní H1, tónová ukázka z briefu §1 schválená klientem
     lead: 'Vykovu Vám bránu, která vydrží generace. V dílně v Žitenicích u Litoměřic kovám na zakázku brány, ploty, zábradlí, mříže i nábytek. Hotový výrobek Vám přivezu a namontuji.',
+    // Zatím dílna (2026-12-28), po focení se vymění za pana Učíka při práci
     foto: f(
       'uvod-hero-01',
-      'Jiří Učík při práci u výhně nebo kovadliny, tvář dobře vidět, teplé světlo z výhně',
-      'Kovář Jiří Učík při práci ve své dílně v Žitenicích',
+      'výheň a kovadlina v dílně',
+      'Hořící výheň a kovadlina s kladivy v kovářské dílně v Žitenicích',
+      '/foto/dilna/vyhen-a-kovadlina-vyrez.jpg',
     ),
   },
   coVykovam: {
@@ -86,7 +88,8 @@ export const uvod = {
       'Kovám věci, které mají vydržet a které se Vám budou líbit, ať už jde o bránu před domem, nebo o svícen na stole.',
     ],
     podpis: 'Jiří Učík',
-    portret: f('uvod-kovar-01', 'portrét Jiřího Učíka u výhně', 'Kovář Jiří Učík u výhně'),
+    // Portrét dodal uživatel 2026-12-28 (výřez 640 × 800), po focení se vymění za ostřejší z dílny
+    portret: f('uvod-kovar-01', 'portrét Jiřího Učíka', 'Kovář Jiří Učík', '/foto/jiri-ucik/portret.jpg'),
     detail: f('uvod-kovar-02', 'detail rukou s kladivem nad kovadlinou', 'Ruce kováře s kladivem'),
   },
   oblast: {

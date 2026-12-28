@@ -1,13 +1,15 @@
 /**
  * Fotky realizací ze stávajícího webu klienta (fotogalerie na kovarstviucik.cz,
- * staženo 2026-12-19 na pokyn uživatele). Každá fotka je zařazená podle toho,
+ * staženo 2026-12-19 na pokyn uživatele) a z jeho facebookového profilu (17 fotek,
+ * 2026-12-28, jen ty, které ve staré galerii nebyly). Každá fotka je zařazená podle toho,
  * co skutečně ukazuje, ne jen podle staré galerie. Přesné duplikáty vynechány.
  *
  * Názvy vycházejí z popisků a názvů souborů klienta (vzory Fort, Civitas, Keř…).
  * Místo (`misto`) jen tam, kde ho uvedl sám klient. Rok se nedoplňuje.
  * Fotky jsou zmenšené na max. 2000 px a bez metadat (public/foto/realizace/).
  * Pořadí v rámci části = pořadí v galerii, nejlepší kusy jsou první.
- * Část „Z dílny“ znovu používá fotky nákresů, vzorků a restaurování ze Zakázek na přání.
+ * Dalších 12 fotek (dílna, hřbitovní brána, kříž, klika) dodal uživatel 2026-12-28, zdroj 9:16.
+ * Část „Z dílny“ má fotky dílny (public/foto/dilna/) a znovu používá fotky nákresů, vzorků a restaurování ze Zakázek na přání.
  */
 import type { Pomer } from './typy';
 import type { CastGalerie } from './realizace';
@@ -31,11 +33,16 @@ export const fotkyRealizaci: FotkaRealizace[] = [
   { nazev: 'Vjezdová vrata Špice', cast: 'brany-a-ploty', vzor: 'Špice', src: '/foto/realizace/brany-a-ploty/vjezdova-vrata-spice.jpg', pomer: '4:3', vybrana: true },
   { nazev: 'Posuvná kovaná brána', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/posuvna-kovana-brana.jpg', pomer: '4:3' },
   { nazev: 'Kovaná brána a plot Fort', cast: 'brany-a-ploty', vzor: 'Fort', src: '/foto/realizace/brany-a-ploty/kovana-brana-a-plot-fort.jpg', pomer: '4:3' },
+  { nazev: 'Kovaná branka a plot s kruhovým motivem', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/kovana-branka-a-plot-s-kruhovym-motivem.jpg', pomer: '4:3' },
+  { nazev: 'Kovaná branka s kruhovým motivem', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/kovana-branka-s-kruhovym-motivem.jpg', pomer: '3:4' },
+  { nazev: 'Klika a zámek kované branky', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/klika-a-zamek-kovane-branky.jpg', pomer: '3:4' },
   { nazev: 'Kovaná brána Fort', cast: 'brany-a-ploty', vzor: 'Fort', src: '/foto/realizace/brany-a-ploty/kovana-brana-fort.jpg', pomer: '4:3' },
   { nazev: 'Brána, branka a vrata Fort', cast: 'brany-a-ploty', vzor: 'Fort', src: '/foto/realizace/brany-a-ploty/brana-branka-a-vrata-fort.jpg', pomer: '4:3' },
   { nazev: 'Kovaná brána Fort', cast: 'brany-a-ploty', vzor: 'Fort', src: '/foto/realizace/brany-a-ploty/kovana-brana-fort-2.jpg', pomer: '4:3' },
   { nazev: 'Vjezdová vrata Civitas', cast: 'brany-a-ploty', vzor: 'Civitas', src: '/foto/realizace/brany-a-ploty/vjezdova-vrata-civitas.jpg', pomer: '4:3' },
   { nazev: 'Brána a branka Civitas', cast: 'brany-a-ploty', vzor: 'Civitas', src: '/foto/realizace/brany-a-ploty/brana-a-branka-civitas.jpg', pomer: '4:3' },
+  { nazev: 'Kovaná brána s vlnitou výplní', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/kovana-brana-s-vlnitou-vyplni.jpg', pomer: '4:3' },
+  { nazev: 'Plná kovaná brána s volutami', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/plna-kovana-brana-s-volutami.jpg', pomer: '4:3' },
   { nazev: 'Branka Civitas', cast: 'brany-a-ploty', vzor: 'Civitas', src: '/foto/realizace/brany-a-ploty/branka-civitas.jpg', pomer: '4:3' },
   { nazev: 'Kovaný plot Civitas', cast: 'brany-a-ploty', vzor: 'Civitas', src: '/foto/realizace/brany-a-ploty/kovany-plot-civitas.jpg', pomer: '4:3' },
   { nazev: 'Kovaný plot Civitas', cast: 'brany-a-ploty', vzor: 'Civitas', src: '/foto/realizace/brany-a-ploty/kovany-plot-civitas-2.jpg', pomer: '4:3' },
@@ -60,6 +67,14 @@ export const fotkyRealizaci: FotkaRealizace[] = [
   { nazev: 'Branka Renesance', cast: 'brany-a-ploty', vzor: 'Renesance', src: '/foto/realizace/brany-a-ploty/branka-renesance-2.jpg', pomer: '3:4' },
   { nazev: 'Branka a plot Renesance', cast: 'brany-a-ploty', vzor: 'Renesance', src: '/foto/realizace/brany-a-ploty/branka-a-plot-renesance.jpg', pomer: '4:3' },
   { nazev: 'Kovaný plot Renesance', cast: 'brany-a-ploty', vzor: 'Renesance', src: '/foto/realizace/brany-a-ploty/kovany-plot-renesance.jpg', pomer: '4:3' },
+  { nazev: 'Hřbitovní brána s nápisem', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/hrbitovni-brana-s-napisem.jpg', pomer: '9:16' },
+  { nazev: 'Detail nápisu nad hřbitovní bránou', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/detail-napisu-hrbitovni-brany.jpg', pomer: '4:3' },
+  { nazev: 'Hřbitovní brána s nápisem', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/hrbitovni-brana-s-napisem-2.jpg', pomer: '9:16' },
+  { nazev: 'Detail křídel hřbitovní brány', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/detail-kridel-hrbitovni-brany.jpg', pomer: '3:4' },
+  { nazev: 'Klika a zámek brány', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/klika-a-zamek-brany.jpg', pomer: '3:4' },
+  { nazev: 'Zdobený plot na kamenné podezdívce', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/zdobeny-plot-na-kamenne-podezdivce.jpg', pomer: '4:3' },
+  { nazev: 'Zdobený plot na kamenné podezdívce', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/zdobeny-plot-na-kamenne-podezdivce-2.jpg', pomer: '3:4' },
+  { nazev: 'Branka zdobeného plotu', cast: 'brany-a-ploty', src: '/foto/realizace/brany-a-ploty/branka-zdobeneho-plotu.jpg', pomer: '3:4' },
   { nazev: 'Branka Český lev', cast: 'brany-a-ploty', vzor: 'Český lev', src: '/foto/realizace/brany-a-ploty/branka-cesky-lev.jpg', pomer: '4:3' },
   { nazev: 'Detail branky Český lev', cast: 'brany-a-ploty', vzor: 'Český lev', src: '/foto/realizace/brany-a-ploty/detail-branky-cesky-lev.jpg', pomer: '4:3' },
   { nazev: 'Branka Bodce', cast: 'brany-a-ploty', vzor: 'Bodce', src: '/foto/realizace/brany-a-ploty/branka-bodce.jpg', pomer: '3:4' },
@@ -128,6 +143,7 @@ export const fotkyRealizaci: FotkaRealizace[] = [
   { nazev: 'Kruhové klepadlo na dveře', cast: 'mrize-dvere-kovani', kategorie: 'kliky-madla-klepadla-panty', src: '/foto/realizace/mrize-dvere-kovani/kruhove-klepadlo-na-dvere.jpg', pomer: '4:3' },
   { nazev: 'Klepadlo Drak', cast: 'mrize-dvere-kovani', kategorie: 'kliky-madla-klepadla-panty', src: '/foto/realizace/mrize-dvere-kovani/klepadlo-drak.jpg', pomer: '3:4' },
   { nazev: 'Klepadlo Drak', cast: 'mrize-dvere-kovani', kategorie: 'kliky-madla-klepadla-panty', src: '/foto/realizace/mrize-dvere-kovani/klepadlo-drak-2.jpg', pomer: '3:4' },
+  { nazev: 'Klepadlo Kotva', cast: 'mrize-dvere-kovani', kategorie: 'kliky-madla-klepadla-panty', src: '/foto/realizace/mrize-dvere-kovani/klepadlo-kotva.jpg', pomer: '3:4' },
   { nazev: 'Kovaná klika se štítkem', cast: 'mrize-dvere-kovani', kategorie: 'kliky-madla-klepadla-panty', src: '/foto/realizace/mrize-dvere-kovani/kovana-klika-se-stitkem.jpg', pomer: '3:4' },
   { nazev: 'Kovaná klika se štítkem', cast: 'mrize-dvere-kovani', kategorie: 'kliky-madla-klepadla-panty', src: '/foto/realizace/mrize-dvere-kovani/kovana-klika-se-stitkem-2.jpg', pomer: '3:4' },
   { nazev: 'Kovaná klika se štítkem', cast: 'mrize-dvere-kovani', kategorie: 'kliky-madla-klepadla-panty', src: '/foto/realizace/mrize-dvere-kovani/kovana-klika-se-stitkem-3.jpg', pomer: '3:4' },
@@ -143,6 +159,8 @@ export const fotkyRealizaci: FotkaRealizace[] = [
   { nazev: 'Kované schodiště v interiéru', cast: 'zabradli-a-balkony', src: '/foto/realizace/zabradli-a-balkony/kovane-schodiste-v-interieru.jpg', pomer: '4:3' },
   { nazev: 'Kované schodiště v interiéru', cast: 'zabradli-a-balkony', src: '/foto/realizace/zabradli-a-balkony/kovane-schodiste-v-interieru-2.jpg', pomer: '4:3' },
   { nazev: 'Kované schodiště v interiéru, detail', cast: 'zabradli-a-balkony', src: '/foto/realizace/zabradli-a-balkony/kovane-schodiste-v-interieru-detail.jpg', pomer: '4:3' },
+  { nazev: 'Kované madlo s větvičkami u schodiště', cast: 'zabradli-a-balkony', src: '/foto/realizace/zabradli-a-balkony/kovane-madlo-s-vetvickami-u-schodiste.jpg', pomer: '3:4' },
+  { nazev: 'Kované madlo s větvičkami u schodiště', cast: 'zabradli-a-balkony', src: '/foto/realizace/zabradli-a-balkony/kovane-madlo-s-vetvickami-u-schodiste-2.jpg', pomer: '3:4' },
   { nazev: 'Zábradlí terasy s květinovým motivem', cast: 'zabradli-a-balkony', src: '/foto/realizace/zabradli-a-balkony/zabradli-terasy-s-kvetinovym-motivem-2.jpg', pomer: '4:3' },
   { nazev: 'Zábradlí terasy s květinovým motivem', cast: 'zabradli-a-balkony', src: '/foto/realizace/zabradli-a-balkony/zabradli-terasy-s-kvetinovym-motivem-3.jpg', pomer: '4:3' },
   { nazev: 'Zábradlí terasy s květinovým motivem', cast: 'zabradli-a-balkony', src: '/foto/realizace/zabradli-a-balkony/zabradli-terasy-s-kvetinovym-motivem-4.jpg', pomer: '4:3' },
@@ -186,6 +204,7 @@ export const fotkyRealizaci: FotkaRealizace[] = [
   { nazev: 'Kované mřížování před krbem', cast: 'krby', kategorie: 'dymniky-a-rosty', src: '/foto/realizace/krby/kovane-mrizovani-pred-krbem.jpg', pomer: '4:3' },
   { nazev: 'Krbové nářadí na stojanu', cast: 'krby', kategorie: 'krbove-naradi', src: '/foto/realizace/krby/krbove-naradi-na-stojanu.jpg', pomer: '3:4' },
   { nazev: 'Krbové nářadí na stojanu', cast: 'krby', kategorie: 'krbove-naradi', src: '/foto/realizace/krby/krbove-naradi-na-stojanu-2.jpg', pomer: '3:4' },
+  { nazev: 'Krbové nářadí na stojanu', cast: 'krby', kategorie: 'krbove-naradi', src: '/foto/realizace/krby/krbove-naradi-na-stojanu-7.jpg', pomer: '3:4' },
   { nazev: 'Krbové nářadí', cast: 'krby', kategorie: 'krbove-naradi', src: '/foto/realizace/krby/krbove-naradi.jpg', pomer: '4:3' },
   { nazev: 'Krbové nářadí, detail', cast: 'krby', kategorie: 'krbove-naradi', src: '/foto/realizace/krby/krbove-naradi-detail.jpg', pomer: '4:3' },
   { nazev: 'Krbové nářadí, detail', cast: 'krby', kategorie: 'krbove-naradi', src: '/foto/realizace/krby/krbove-naradi-detail-2.jpg', pomer: '4:3' },
@@ -231,6 +250,7 @@ export const fotkyRealizaci: FotkaRealizace[] = [
   { nazev: 'Barová židle a stolek', cast: 'nabytek-a-interier', kategorie: 'zidle-stoly-postele', src: '/foto/realizace/nabytek-a-interier/barova-zidle-a-stolek.jpg', pomer: '4:3' },
   { nazev: 'Kovaný držák police', cast: 'nabytek-a-interier', kategorie: 'regaly-police-drzaky', src: '/foto/realizace/nabytek-a-interier/kovany-drzak-police.jpg', pomer: '4:3' },
   { nazev: 'Regál s obloukem', cast: 'nabytek-a-interier', kategorie: 'regaly-police-drzaky', src: '/foto/realizace/nabytek-a-interier/regal-s-obloukem.jpg', pomer: '3:4' },
+  { nazev: 'Kovaný věšák s háčky', cast: 'nabytek-a-interier', kategorie: 'regaly-police-drzaky', src: '/foto/realizace/nabytek-a-interier/kovany-vesak-s-hacky.jpg', pomer: '4:3' },
   { nazev: 'Věšák na kabáty', cast: 'nabytek-a-interier', kategorie: 'regaly-police-drzaky', src: '/foto/realizace/nabytek-a-interier/vesak-na-kabaty.jpg', pomer: '3:4' },
   { nazev: 'Věšák na kabáty', cast: 'nabytek-a-interier', kategorie: 'regaly-police-drzaky', src: '/foto/realizace/nabytek-a-interier/vesak-na-kabaty-2.jpg', pomer: '3:4' },
   { nazev: 'Věšák na utěrky', cast: 'nabytek-a-interier', kategorie: 'regaly-police-drzaky', src: '/foto/realizace/nabytek-a-interier/vesak-na-uterky.jpg', pomer: '4:3' },
@@ -264,6 +284,8 @@ export const fotkyRealizaci: FotkaRealizace[] = [
   { nazev: 'Zrcadlo v kovaném rámu', cast: 'nabytek-a-interier', kategorie: 'zrcadla-a-ramy', src: '/foto/realizace/nabytek-a-interier/zrcadlo-v-kovanem-ramu.jpg', pomer: '3:4' },
   { nazev: 'Kovaný rám zrcadla', cast: 'nabytek-a-interier', kategorie: 'zrcadla-a-ramy', src: '/foto/realizace/nabytek-a-interier/kovany-ram-zrcadla.jpg', pomer: '4:3' },
   { nazev: 'Plastika stromu', cast: 'nabytek-a-interier', kategorie: 'lampicky-plastiky-stojany-na-vino', src: '/foto/realizace/nabytek-a-interier/plastika-stromu.jpg', pomer: '3:4' },
+  { nazev: 'Plastika volavek', cast: 'nabytek-a-interier', kategorie: 'lampicky-plastiky-stojany-na-vino', src: '/foto/realizace/nabytek-a-interier/plastika-volavek.jpg', pomer: '3:4' },
+  { nazev: 'Kovaná plastika s houslemi a notami', cast: 'nabytek-a-interier', kategorie: 'lampicky-plastiky-stojany-na-vino', src: '/foto/realizace/nabytek-a-interier/kovana-plastika-s-houslemi-a-notami.jpg', pomer: '3:4' },
   { nazev: 'Plastika stromu', cast: 'nabytek-a-interier', kategorie: 'lampicky-plastiky-stojany-na-vino', src: '/foto/realizace/nabytek-a-interier/plastika-stromu-2.jpg', pomer: '3:4' },
   { nazev: 'Plastika vrby', cast: 'nabytek-a-interier', kategorie: 'lampicky-plastiky-stojany-na-vino', src: '/foto/realizace/nabytek-a-interier/plastika-vrby.jpg', pomer: '4:3' },
   { nazev: 'Stojan na víno', cast: 'nabytek-a-interier', kategorie: 'lampicky-plastiky-stojany-na-vino', src: '/foto/realizace/nabytek-a-interier/stojan-na-vino.jpg', pomer: '3:4' },
@@ -288,13 +310,19 @@ export const fotkyRealizaci: FotkaRealizace[] = [
   { nazev: 'Plastika býka', cast: 'nabytek-a-interier', kategorie: 'lampicky-plastiky-stojany-na-vino', src: '/foto/realizace/nabytek-a-interier/plastika-byka.jpg', pomer: '4:3' },
   // zakazky-na-prani
   { nazev: 'Vývěsní štít vinařství', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/vyvesni-stit-vinarstvi.jpg', pomer: '4:3', vybrana: true },
+  { nazev: 'Vývěsní štít s kladivem a kleštěmi', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/vyvesni-stit-s-kladivem-a-klestemi.jpg', pomer: '4:3' },
   { nazev: 'Vývěsní štít pálenice', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/vyvesni-stit-palenice.jpg', pomer: '4:3' },
   { nazev: 'Vývěsní štít pálenice', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/vyvesni-stit-palenice-2.jpg', pomer: '4:3' },
   { nazev: 'Vývěsní štít masážního salonu', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/vyvesni-stit-masazniho-salonu.jpg', pomer: '4:3' },
   { nazev: 'Vývěsní znak lékárny', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/vyvesni-znak-lekarny.jpg', pomer: '4:3' },
   { nazev: 'Restaurování kostelního kříže', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize.jpg', pomer: '3:4' },
   { nazev: 'Restaurování kostelního kříže', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize-2.jpg', pomer: '4:3' },
+  { nazev: 'Restaurování kostelního kříže', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize-3.jpg', pomer: '4:3' },
   { nazev: 'Kříž na kostele', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', vzor: 'Litoměřice', src: '/foto/realizace/zakazky-na-prani/kriz-na-kostele.jpg', pomer: '4:3' },
+  { nazev: 'Kovaný kříž se dvěma rameny', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/kovany-kriz-se-dvema-rameny.jpg', pomer: '9:16' },
+  { nazev: 'Detail ramen kovaného kříže', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/detail-ramen-kovaneho-krize.jpg', pomer: '4:3' },
+  { nazev: 'Detail volut kovaného kříže', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/detail-volut-kovaneho-krize.jpg', pomer: '9:16' },
+  { nazev: 'Detail volut kovaného kříže', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/detail-volut-kovaneho-krize-2.jpg', pomer: '9:16' },
   { nazev: 'Kostelní kříž', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/kostelni-kriz.jpg', pomer: '3:4' },
   { nazev: 'Kostelní kříž', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/kostelni-kriz-2.jpg', pomer: '3:4' },
   { nazev: 'Štít se zkříženými meči', cast: 'zakazky-na-prani', kategorie: 'vyvesni-stity-krize-mece', src: '/foto/realizace/zakazky-na-prani/stit-se-zkrizenymi-meci.jpg', pomer: '4:3' },
@@ -364,8 +392,12 @@ export const fotkyRealizaci: FotkaRealizace[] = [
   { nazev: 'Vzorek kované výplně, detail', cast: 'zakazky-na-prani', kategorie: 'nakresy-a-vzorky', src: '/foto/realizace/zakazky-na-prani/vzorek-kovane-vyplne-detail-5.jpg', pomer: '4:3' },
   { nazev: 'Vzorek kované výplně', cast: 'zakazky-na-prani', kategorie: 'nakresy-a-vzorky', src: '/foto/realizace/zakazky-na-prani/vzorek-kovane-vyplne-14.jpg', pomer: '4:3' },
   // z-dilny: stejné soubory jako u Zakázek na přání (nákresy, vzorky, restaurování v dílně), od 2026-12-19
+  { nazev: 'Výheň a kovadlina', cast: 'z-dilny', src: '/foto/dilna/vyhen-a-kovadlina.jpg', pomer: '9:16' },
+  { nazev: 'Kované voluty na pracovním stole', cast: 'z-dilny', src: '/foto/dilna/kovane-voluty-na-pracovnim-stole.jpg', pomer: '9:16' },
+  { nazev: 'Kovářská dílna', cast: 'z-dilny', src: '/foto/dilna/kovarska-dilna.jpg', pomer: '9:16' },
   { nazev: 'Restaurování kostelního kříže v dílně', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize.jpg', pomer: '3:4' },
   { nazev: 'Restaurování kostelního kříže v dílně', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize-2.jpg', pomer: '4:3' },
+  { nazev: 'Restaurování kostelního kříže v dílně', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/restaurovani-kostelniho-krize-3.jpg', pomer: '4:3' },
   { nazev: 'Ruční nákres mříže se zámkem', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/rucni-nakres-mrize-se-zamkem.jpg', pomer: '4:3' },
   { nazev: 'Ruční kresba kovářského nářadí', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/rucni-kresba-kovarskeho-naradi.jpg', pomer: '4:3' },
   { nazev: 'Vzorek kované výplně', cast: 'z-dilny', src: '/foto/realizace/zakazky-na-prani/vzorek-kovane-vyplne.jpg', pomer: '4:3' },

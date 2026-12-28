@@ -28,7 +28,7 @@ export type GalerieFoto = {
   slovo?: string;
 };
 
-const POMER_CISLO: Record<Pomer, number> = { '3:2': 1.5, '4:3': 4 / 3, '3:4': 3 / 4, '4:5': 0.8, '1:1': 1, '16:9': 16 / 9, '21:9': 21 / 9 };
+const POMER_CISLO: Record<Pomer, number> = { '3:2': 1.5, '4:3': 4 / 3, '3:4': 3 / 4, '4:5': 0.8, '9:16': 9 / 16, '1:1': 1, '16:9': 16 / 9, '21:9': 21 / 9 };
 
 /** Stav lightboxu: ref na dialog, aktuální fotka a otevření od konkrétního prvku. */
 export function useLightbox() {
