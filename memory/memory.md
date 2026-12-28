@@ -52,7 +52,7 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 - **2026-12-19** — **Delší texty výrobků v sekcích na `/vyrobky`**, ne v lightboxu a zatím ne na vlastních stránkách. Po fázi 0 se rozhodne, zda 2–3 nejhledanější skupiny dostanou zpět vlastní stránku. Texty vzniknou až z odpovědí klienta, do té doby se sekce nenafukují placeholdery. Rozhodl uživatel (souhlas s doporučením).
 - **2026-12-19** — **Copywriting podle kovarstvi-noha.cz** (klient označil za příkladný). Přebírá se metoda (řemeslný detail, odpovědi na otázky zákazníků, faktory ceny, postup, výzva s instrukcí, důvěra z faktů), ne věty ani reklamní povrch reference. Zakotveno ve skillu `copywriting-ucik`, brief §1 a DoD v `AGENTS.md`. Rozhodl uživatel.
 
-- **2026-12-19** — **3D skládačka příběhu na O mně** (CSS 3D, skládá se scrollováním). Vědomá výjimka z pravidla „pohyb jen ve třech prvcích“ (brief §2) a z `design-taste-frontend` (3D scény jen na tech webech). Bez nové knihovny kvůli rychlosti na mobilu, Three.js uživatel odmítl. Rozhodl uživatel.
+- **2026-12-19** — **3D skládačka příběhu na O mně** (CSS 3D, skládá se scrollováním). Vědomá výjimka z pravidla „pohyb jen ve třech prvcích“ (brief §2) a z `design-taste-frontend` (3D scény jen na tech webech). Bez nové knihovny kvůli rychlosti na mobilu, Three.js uživatel odmítl. Rozhodl uživatel. (Od 2026-12-27 jen na počítači, viz níže.)
 
 - **2026-12-26** — **Hlavní klíčové slovo Úvodu je „umělecké kovářství Litoměřice“** (`memory/keywords.md`), v H1 i title před ním stojí jméno Jiří Učík (osobní značka). Vědomě přepisuje H1 „Vykovu Vám bránu, která vydrží generace.“ (tón schválený klientem), věta je teď první v podnadpisu hera. Hledanost v Collabimu neověřena. Rozhodl uživatel.
 
@@ -61,6 +61,8 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 
 - **2026-12-26** — **Intro animace při otevření webu**, 2 s, logo a „Umělecké kovářství / Jiří Učík“. Vědomá výjimka z pravidla „pohyb jen ve vyjmenovaných prvcích“ (doplněno do brief §2). Rozhodl uživatel.
 
+- **2026-12-27** — **3D skládačka na O mně jen na počítači** (od 1024 px). Na tabletu a mobilu jsou kapitoly obyčejné řádky text + fotka, skládačku tam nevracet. Upřesňuje rozhodnutí z 2026-12-19. Rozhodl uživatel.
+
 ## Otevřené otázky
 
 - **Ověřit v Collabimu „umělecké kovářství Litoměřice“** (hledanost, obtížnost) a porovnat s „kovářství Litoměřice“ a „umělecký kovář Litoměřice“. Do té doby je volba slova bez čísel.
@@ -68,13 +70,17 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 - **Veřejná produkce `ucik-kovarstvi-web.vercel.app`** (zjištěno 2026-12-19): druhý Vercel projekt napojený na GitHub nasazuje `main` do produkce bez ochrany a bez noindex. Zapnout Vercel Authentication / odpojit Git / smazat projekt? Do rozhodnutí nesloučit PR #3.
 Čeká na uživatele nebo klienta. Po zodpovězení smazat a odpověď přesunout do Rozhodnutí/changelogu.
 
+- **Hřbitovní brána s německým nápisem, dvojramenný kříž a klika brány** (fotky od uživatele, 2026-12-28): vyrobil je pan Učík, nebo je opravoval či kopíroval podle originálu? Kde jsou a smíme místo uvést? Názvy ve `fotky-realizaci.ts` zatím popisují jen to, co je vidět.
+- **Zdobený plot na kamenné podezdívce** (3 fotky z Facebooku, 2026-12-28): vyrobil ho pan Učík celý, nebo ho opravoval? A smíme uvést místo? Podle odpovědi upravit název ve `fotky-realizaci.ts`.
+
 - **Rozhovor s panem Učíkem** podle `podklady/rozhovor-a-foceni.md` (34 otázek + focení). Bez odpovědí nejde texty webu dotáhnout na úroveň vzoru kovarstvi-noha.cz, ta stojí na faktech z dílny.
 
 - **Reference zákazníků:** pan Učík dodá 3–5 skutečných referencí (slova zákazníka se souhlasem, jméno nebo iniciály, obec, zakázka). Bez nich sekce na Úvodu nemůže jít ven, ukazuje `[DOPLNÍ KLIENT]`.
 - **Schválí uživatel vzhled „Výheň na světle“** (větev `redesign`, 2026-12-19)? Před commitem a nasazením na preview. Kobaltová verze leží v `git stash`, po schválení ji jde zahodit.
 - **Výkon vs. nonce (DECISIONS 005), změřeno 2026-12-19:** A = nonce + dynamické renderování (dnes), B = statické stránky + hashe inline skriptů (patch `.claude/security/varianta-b-hashe.patch`), C = A + region funkcí `fra1` místo výchozího `iad1`. Lokálně A a B stejně rychlé (LCP mobil/slow 4G 0,6–1,7 s), na Vercelu stojí dynamické HTML ~130 ms navíc (první požadavek až ~300 ms), protože funkce běží ve Washingtonu. Doporučeno C. Rozhoduje uživatel, ověřit na preview.
 - Rok začátku podnikání (1993?) a příběh pana Učíka pro stránku O mně. **Od 2026-12-19 hlavní podklad celého webu** (osobní směr): potřeba rozhovor s panem Učíkem a focení (on při práci, portrét, ruce, dílna, kroky postupu).
-- Fotky ve vysoké kvalitě a ruční nákresy. Od 2026-12-19 jsou na webu fotky ze staré galerie, 73 z nich má pod 800 px. Má klient originály ve vyšším rozlišení? Výměna = nahradit soubor se stejným jménem v `public/foto/realizace/`.
+- Souhlasí pan Učík se zveřejněním svého portrétu (2026-12-28)? A má originál fotky ve větším rozlišení?
+- Fotky ve vysoké kvalitě a ruční nákresy. Od 2026-12-28 jsou na webu fotky ze staré galerie a z Facebooku, 67 z nich má pod 800 px. Má klient originály ve vyšším rozlišení? Výměna = nahradit soubor se stejným jménem v `public/foto/realizace/`.
 - **Rok 1993:** stávající web klienta (stránka „O kovářství Učík“) uvádí „na trhu kovařiny již od roku 1993“. Stačí to jako potvrzení, nebo počkat na pana Učíka?
 - Úplný seznam starých URL pro přesměrování (zbylé kategorie fotogalerie, stránka „Naše služby“).
 - Kdo spravuje doménu a DNS, posílá se z domény nějaký e-mail?
@@ -90,7 +96,7 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 
 Aby to budoucí session „neopravila“ jako chybu.
 
-- **Fotky jsou zčásti placeholdery.** Od 2026-12-19 mají fotky klienta všechna místa kromě těch s panem Učíkem (hero Úvodu, portréty, O mně: začátky a ruce, dvě místa v části Z dílny). Ta doplní klient focením, nenahrazovat fotkami výrobků.
+- **Místa určená panu Učíkovi** (rozhodl uživatel 2026-12-28, prázdné rámečky na webu už nejsou): portrét od uživatele mají `uvod-kovar-01`, `omne-portret-01` a `spolecne-zaver-portret-01` (výřezy jedné fotky v `public/foto/jiri-ucik/`, jen 640 px na šířku). Dočasně fotku dílny mají `uvod-hero-01`, `omne-zacatky-01`, `omne-remeslo-01`. Po focení se vymění za fotky pana Učíka (`podklady/rozhovor-a-foceni.md` §9). Fotkami výrobků je dál nenahrazovat. `omne-zacatky-01` ukazuje dnešní dílnu, ne začátky, alt text to nesmí tvrdit.
 - **Reference na Úvodu jsou `[DOPLNÍ KLIENT]`** (`src/content/reference.ts`), protože klient žádné nedodal. Nevymýšlet.
 - **Texty O mně, „slovo kováře“ na Výrobkách a věty k realizacím jsou `[DOPLNÍ KLIENT]` / prázdné**, protože chybí rozhovor s panem Učíkem (`podklady/rozhovor-a-foceni.md`). Nevymýšlet.
 - **Rok 1993 se na webu nepoužívá**, dokud ho klient nepotvrdí.
@@ -110,6 +116,33 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Obraz skládačky na O mně je zatím fotka dílny** (`omne.skladacka`), ne portrét. Po focení se vymění za portrét pana Učíka na výšku (deska 2:3, ořez na střed) a upraví se `sirka`/`vyska`. Pak zvážit, jestli portrét nahoře na stránce nezdvojuje obraz skládačky.
 
 ## Changelog
+
+### 2026-12-28 — Portrét pana Učíka na webu
+- **Co:** portrét od uživatele nahradil dočasné fotky dílny na Úvodu (sekce Kovář), nahoře na O mně a v závěru „Ozvěte se“ na každé stránce. Dva výřezy bez sochy, která je na původní fotce, jinak beze změn obrazu. Nepoužité výřezy `dilna/kovarska-dilna-vyrez.jpg` a `dilna/ohen-ve-vyhni.jpg` smazány.
+- **Proč:** pokyn uživatele.
+- **Dopad:** první skutečný portrét na webu. Výřez má jen 640 × 800 px, na ostrých displejích je měkčí, chce to originál nebo focení. Na první obrazovce Úvodu zůstává výheň. CSP, hlavičky ani závislosti beze změny.
+- **Ověřeno:** typecheck, lint, build; Chrome 1440, 820 a 390 px bez chyb. Neověřeno: Safari, Firefox, skutečný telefon. Necommitnuto, nenasazeno.
+- **Soubory:** `public/foto/jiri-ucik/*`, `src/content/{uvod,omne}.ts`, `podklady/rozhovor-a-foceni.md`
+
+### 2026-12-28 — Fotky dílny do prázdných míst, brána a kříž do galerie
+- **Co:** 12 fotek od uživatele. Výheň, dílna a voluty (8 souborů včetně výřezů v nové složce `public/foto/dilna/`) vyplnily 6 prázdných míst na Úvodu, O mně a v závěru každé stránky. V části Z dílny nahradily 2 ukázková místa 3 fotky (`ukazka` z typu `Realizace` zrušeno). Do galerie přibylo 5 fotek v Branách a plotech (hřbitovní brána, klika) a 4 v Zakázkách na přání (kříž). `PhotoSlot` a lightbox umí poměr 9:16, aby se fotky na výšku neořízly.
+- **Proč:** pokyn uživatele (dát fotky do prázdných míst i do projektu). Přepisuje pravidlo, že tato místa zůstanou do focení prázdná.
+- **Dopad:** na webu není žádný prázdný rámeček na fotku. Ze čtyř skoro stejných snímků brány jsou dva celé a dva jako detaily. Klika je oříznutá, aby nebyla vidět SPZ přívěsu. Bez metadat, CSP a `remotePatterns` beze změny.
+- **Ověřeno:** typecheck, lint `src`, build; Chrome 1440, 820 a 390 px (Úvod, O mně, 3 části Realizací, Výrobky, Kontakt): 0 rozbitých obrázků, bez přetoku, konzole čistá, lightbox a „Chci podobné“ fungují. Neověřeno: Safari (lokálně nejde kvůli `upgrade-insecure-requests`), Firefox, skutečný telefon. Necommitnuto, nenasazeno.
+- **Soubory:** `public/foto/dilna/*`, `public/foto/realizace/{brany-a-ploty,zakazky-na-prani}/*`, `src/content/{uvod,omne,realizace,fotky-realizaci}.ts`, `src/components/photo-slot/PhotoSlot.tsx`, `src/components/galerie/Lightbox.tsx`, `podklady/rozhovor-a-foceni.md`
+
+### 2026-12-28 — Fotky z facebookového profilu klienta
+- **Co:** Z profilu Kovářství Jiří Učík na Facebooku prošlo porovnáním všech 61 veřejných fotek: 43 už na webu bylo, 1 je na Facebooku dvakrát, 17 bylo nových. Nové jsou v galerii (8 Brány a ploty, 2 Zábradlí, 3 Nábytek a interiér, 2 Zakázky na přání, 1 Krby, 1 Kování), kříž navíc i v části Z dílny. U 19 stávajících fotek je soubor nahrazen větší verzí z Facebooku se stejným jménem. Názvy popisují jen to, co je vidět, vzor ani místo se nedoplňovaly (na Facebooku u fotek není text).
+- **Proč:** pokyn uživatele (přidat z Facebooku fotky, které v projektu chybí).
+- **Dopad:** 347 souborů, 71 MB. Placeholdery v části Z dílny mají nově ID `-12` a `-13`. Na Facebooku není žádná fotka pana Učíka, rukou při práci ani dílny zvenku, všech 9 míst proto dál čeká na focení (fotkami výrobků se nevyplňují). CSP a `remotePatterns` beze změny, fotky jsou uložené lokálně bez metadat.
+- **Soubory:** `public/foto/realizace/**`, `src/content/fotky-realizaci.ts`, `podklady/rozhovor-a-foceni.md`
+
+### 2026-12-27 — O mně: 3D skládačka jen na počítači
+- **Co:** pod 1024 px je scéna skládačky skrytá a kapitoly jsou řádky ve stejných sloupcích jako představení s portrétem (tablet text vlevo a fotka vpravo, mobil pod sebou). Dílna tam má vlastní fotku (`omne-dilna-01`), na počítači ji dál zastupuje složený obraz. Vzhled na počítači beze změny.
+- **Proč:** na pokyn uživatele.
+- **Dopad:** jen O mně. Na mobilu se fotky dílků nestahují a scroll skládačky se nepočítá. CSP, hlavičky ani závislosti beze změny.
+- **Ověřeno:** typecheck, lint `src`, build; Chrome 1440, 1024, 1023, 820 a 390 px (bez přetoku, v konzoli jen známé `browsing-topics`), i přechod okna z 390 na 1440 px. Neověřeno: Safari, Firefox, skutečný telefon. Necommitnuto, nenasazeno.
+- **Soubory:** `src/components/skladacka/{SkladackaPribehu.tsx,SkladackaPribehu.module.css,PrubehSkladacky.tsx}`, `src/app/o-mne/page.tsx`, `web-project-brief.md`, `AGENTS.md`
 
 ### 2026-12-27 — Noindex na adresách *.vercel.app, sloučení PR #3 do main
 - **Co:** `next.config.ts` posílá `X-Robots-Tag: noindex` jen pro hosty `*.vercel.app`. Pak sloučení PR #3 (`redesign` → `main`), tedy vydání aktuální verze na https://ucik-kovarstvi-web.vercel.app.

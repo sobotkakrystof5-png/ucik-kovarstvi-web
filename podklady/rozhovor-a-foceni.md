@@ -85,9 +85,9 @@ Web provází zákazníka hlasem pana Učíka. U každé skupiny výrobků a u v
 - Dílna zvenku a zevnitř.
 - Ruční nákresy, nejlépe vedle hotového výrobku podle nich.
 
-### Přesný seznam záběrů podle míst na webu (stav 2026-12-19)
+### Přesný seznam záběrů podle míst na webu (stav 2026-12-28)
 
-Místa, kde na webu dosud chybí fotka (9, skoro ve všech je pan Učík). ID je vidět v šedém rámečku na webu, fotku stačí pojmenovat podle něj. Jedno focení v dílně (půl dne, denní světlo plus světlo výhně) pokryje skoro všechno. Fotky realizací ze stávajícího webu už jsou na webu, tady nejsou.
+Místa, kam patří fotka pana Učíka (7). Od 2026-12-28 mají tři portrétní místa (`uvod-kovar-01`, `omne-portret-01`, `spolecne-zaver-portret-01`) výřez z civilní fotky v malém rozlišení a další tři dočasně fotku dílny, na webu proto není žádný prázdný rámeček. `uvod-kovar-02` je rezerva a na webu se nezobrazuje. Fotku stačí pojmenovat podle ID. Jedno focení v dílně (půl dne, denní světlo plus světlo výhně) pokryje skoro všechno.
 
 | ID místa | Co má fotka ukazovat | Kde na webu | Formát |
 |---|---|---|---|
@@ -98,7 +98,5 @@ Místa, kde na webu dosud chybí fotka (9, skoro ve všech je pan Učík). ID je
 | `omne-portret-01` | portrét v dílně, dívá se do objektivu | O mně, nahoře | na výšku 4:5 |
 | `omne-zacatky-01` | starší fotka z učení nebo z prvních let, pokud existuje | O mně, Jak jsem začínal | na šířku 3:2 |
 | `omne-remeslo-01` | ruce s kladivem nad rozžhaveným kusem | O mně, Jak přemýšlím o práci | na šířku 3:2 |
-| `realizace-z-dilny-11` | pan Učík při práci u kovadliny | Realizace, část Z dílny | různé |
-| `realizace-z-dilny-12` | pan Učík při kování voluty | Realizace, část Z dílny | různé |
 
-Seznam se generuje z dat webu (`src/content/`), po dodání fotek ho stačí vygenerovat znovu.
+Navíc se hodí pan Učík při práci u kovadliny a při kování voluty do Realizací, části Z dílny.
