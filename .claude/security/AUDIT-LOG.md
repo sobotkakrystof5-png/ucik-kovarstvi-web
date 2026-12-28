@@ -101,3 +101,9 @@ Opraveno: nic, nebylo co. CSP, hlavičky ani závislosti beze změny.
 - Review: gitleaks a `npm audit --omit=dev` bez nálezu, CI zelené. Jediná změna hlaviček: `X-Robots-Tag: noindex` pro `*.vercel.app`.
 - Result: 9/9 bezpečnostních hlaviček, CSP s nonce bez `unsafe-eval`, noindex 20/20 opakování. Stránky 200, /neexistuje a /.env 404.
 - Findings: žádné. Plný `security-check.sh` (TLS, DNS) nespuštěn, patří ke kroku 16 na vlastní doméně.
+
+## 2026-12-28 — kontrola (veřejná verze po sloučení PR #4)
+- Target: https://ucik-kovarstvi-web.vercel.app, merge 571c2de.
+- Review: `npm audit --omit=dev` 0, CI (dependencies, secrets) zelené, diff bez tajemství. Fotky bez metadat, CSP, hlavičky ani závislosti beze změny.
+- Result: CSP s nonce, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy a noindex přítomné.
+- Findings: žádné bezpečnostní. Provozní: občasné zaseknutí spojení HTTP/2, viz `memory/memory.md` Otevřené otázky. Plný `security-check.sh` nespuštěn.

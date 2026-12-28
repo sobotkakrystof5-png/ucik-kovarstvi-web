@@ -9,7 +9,7 @@
 
 - Web: https://kovarstviucik.cz (zatím nenasazeno, doména nepřepnuta)
 - Hosting: Vercel, projekt `sobotkakrystof5-pngs-projects/kovarstvi-ucik`, jen preview deploye (Vercel Authentication `all_except_custom_domains`, noindex). Produkční deploy žádný. Poslední preview: https://kovarstvi-ucik-64unq8r94-sobotkakrystof5-pngs-projects.vercel.app (2026-12-27, commit f63f9b2). Funkce v regionu `iad1` (výchozí, bez `vercel.json`)
-- **Veřejná verze:** druhý projekt `ucik-kovarstvi-web` (Git integrace) nasazuje každé sloučení do `main` na https://ucik-kovarstvi-web.vercel.app. Bez přihlášení, od 2026-12-27 s noindex pro `*.vercel.app` (DECISIONS 006). Poslední: merge fb7f535 (PR #3).
+- **Veřejná verze:** druhý projekt `ucik-kovarstvi-web` (Git integrace) nasazuje každé sloučení do `main` na https://ucik-kovarstvi-web.vercel.app. Bez přihlášení, od 2026-12-27 s noindex pro `*.vercel.app` (DECISIONS 006). Poslední: merge 571c2de (PR #4, 2026-12-28).
 - Audit preview: přes automation bypass token (`vercel curl` ho vygeneroval), token se nikam neukládá do repa
 - Framework: Next.js 16.5.3 App Router (v `main` i `redesign` od 2026-12-19), TypeScript, React 19.3
 - Repo: lokální `git init` ve složce projektu, remote zatím není

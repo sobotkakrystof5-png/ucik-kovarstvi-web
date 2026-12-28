@@ -65,6 +65,8 @@ Bez výslovného pokynu uživatele se znovu neotevírají. Zdroj: `web-project-b
 
 ## Otevřené otázky
 
+- **Občasné zaseknutí načítání na https://ucik-kovarstvi-web.vercel.app (zjištěno 2026-12-28, nevyřešeno).** V Chromu z počítače uživatele se část načtení zasekne: HTML dorazí, pak spojení HTTP/2 do cca 0,5 s přestane odpovídat a obrázky, písma a skripty visí. Naměřeno 2/30, 4/27 a 3/12 (Z dílny a Úvod), Kontakt 1/30. Cizí weby včetně jiného na `*.vercel.app` 0/30. Vercel nehlásí výpadek ani chyby běhu. Zda to dělala i verze z PR #3, nevíme (je za přihlášením). Další krok: vyzkoušet z jiné sítě a zařízení, pak případně podpora Vercelu. Vyřešit před krokem 16.
+
 - **Ověřit v Collabimu „umělecké kovářství Litoměřice“** (hledanost, obtížnost) a porovnat s „kovářství Litoměřice“ a „umělecký kovář Litoměřice“. Do té doby je volba slova bez čísel.
 
 - **Veřejná produkce `ucik-kovarstvi-web.vercel.app`** (zjištěno 2026-12-19): druhý Vercel projekt napojený na GitHub nasazuje `main` do produkce bez ochrany a bez noindex. Zapnout Vercel Authentication / odpojit Git / smazat projekt? Do rozhodnutí nesloučit PR #3.
@@ -117,18 +119,24 @@ Aby to budoucí session „neopravila“ jako chybu.
 
 ## Changelog
 
+### 2026-12-28 — Vydání PR #4 (fotky, portrét, skládačka)
+- **Co:** `redesign` sloučen do `main` (merge 571c2de), veřejná verze https://ucik-kovarstvi-web.vercel.app je aktuální.
+- **Proč:** pokyn uživatele.
+- **Ověřeno:** CI zelené, `npm audit` 0, hlavičky a noindex přítomné. Živě Chrome a WebKit (jádro Safari): stránky 200, fotky, lightbox, `tel:` a `mailto:` v pořádku, když se načtení nezasekne (viz Otevřené otázky). Neověřeno: Firefox, skutečný telefon.
+- **Soubory:** `memory/memory.md`, `.claude/security/*`
+
 ### 2026-12-28 — Portrét pana Učíka na webu
 - **Co:** portrét od uživatele nahradil dočasné fotky dílny na Úvodu (sekce Kovář), nahoře na O mně a v závěru „Ozvěte se“ na každé stránce. Dva výřezy bez sochy, která je na původní fotce, jinak beze změn obrazu. Nepoužité výřezy `dilna/kovarska-dilna-vyrez.jpg` a `dilna/ohen-ve-vyhni.jpg` smazány.
 - **Proč:** pokyn uživatele.
 - **Dopad:** první skutečný portrét na webu. Výřez má jen 640 × 800 px, na ostrých displejích je měkčí, chce to originál nebo focení. Na první obrazovce Úvodu zůstává výheň. CSP, hlavičky ani závislosti beze změny.
-- **Ověřeno:** typecheck, lint, build; Chrome 1440, 820 a 390 px bez chyb. Neověřeno: Safari, Firefox, skutečný telefon. Necommitnuto, nenasazeno.
+- **Ověřeno:** typecheck, lint, build; Chrome 1440, 820 a 390 px bez chyb. Neověřeno: Safari, Firefox, skutečný telefon. Nasazeno 2026-12-28 (PR #4).
 - **Soubory:** `public/foto/jiri-ucik/*`, `src/content/{uvod,omne}.ts`, `podklady/rozhovor-a-foceni.md`
 
 ### 2026-12-28 — Fotky dílny do prázdných míst, brána a kříž do galerie
 - **Co:** 12 fotek od uživatele. Výheň, dílna a voluty (8 souborů včetně výřezů v nové složce `public/foto/dilna/`) vyplnily 6 prázdných míst na Úvodu, O mně a v závěru každé stránky. V části Z dílny nahradily 2 ukázková místa 3 fotky (`ukazka` z typu `Realizace` zrušeno). Do galerie přibylo 5 fotek v Branách a plotech (hřbitovní brána, klika) a 4 v Zakázkách na přání (kříž). `PhotoSlot` a lightbox umí poměr 9:16, aby se fotky na výšku neořízly.
 - **Proč:** pokyn uživatele (dát fotky do prázdných míst i do projektu). Přepisuje pravidlo, že tato místa zůstanou do focení prázdná.
 - **Dopad:** na webu není žádný prázdný rámeček na fotku. Ze čtyř skoro stejných snímků brány jsou dva celé a dva jako detaily. Klika je oříznutá, aby nebyla vidět SPZ přívěsu. Bez metadat, CSP a `remotePatterns` beze změny.
-- **Ověřeno:** typecheck, lint `src`, build; Chrome 1440, 820 a 390 px (Úvod, O mně, 3 části Realizací, Výrobky, Kontakt): 0 rozbitých obrázků, bez přetoku, konzole čistá, lightbox a „Chci podobné“ fungují. Neověřeno: Safari (lokálně nejde kvůli `upgrade-insecure-requests`), Firefox, skutečný telefon. Necommitnuto, nenasazeno.
+- **Ověřeno:** typecheck, lint `src`, build; Chrome 1440, 820 a 390 px (Úvod, O mně, 3 části Realizací, Výrobky, Kontakt): 0 rozbitých obrázků, bez přetoku, konzole čistá, lightbox a „Chci podobné“ fungují. Neověřeno: Safari (lokálně nejde kvůli `upgrade-insecure-requests`), Firefox, skutečný telefon. Nasazeno 2026-12-28 (PR #4).
 - **Soubory:** `public/foto/dilna/*`, `public/foto/realizace/{brany-a-ploty,zakazky-na-prani}/*`, `src/content/{uvod,omne,realizace,fotky-realizaci}.ts`, `src/components/photo-slot/PhotoSlot.tsx`, `src/components/galerie/Lightbox.tsx`, `podklady/rozhovor-a-foceni.md`
 
 ### 2026-12-28 — Fotky z facebookového profilu klienta
@@ -141,7 +149,7 @@ Aby to budoucí session „neopravila“ jako chybu.
 - **Co:** pod 1024 px je scéna skládačky skrytá a kapitoly jsou řádky ve stejných sloupcích jako představení s portrétem (tablet text vlevo a fotka vpravo, mobil pod sebou). Dílna tam má vlastní fotku (`omne-dilna-01`), na počítači ji dál zastupuje složený obraz. Vzhled na počítači beze změny.
 - **Proč:** na pokyn uživatele.
 - **Dopad:** jen O mně. Na mobilu se fotky dílků nestahují a scroll skládačky se nepočítá. CSP, hlavičky ani závislosti beze změny.
-- **Ověřeno:** typecheck, lint `src`, build; Chrome 1440, 1024, 1023, 820 a 390 px (bez přetoku, v konzoli jen známé `browsing-topics`), i přechod okna z 390 na 1440 px. Neověřeno: Safari, Firefox, skutečný telefon. Necommitnuto, nenasazeno.
+- **Ověřeno:** typecheck, lint `src`, build; Chrome 1440, 1024, 1023, 820 a 390 px (bez přetoku, v konzoli jen známé `browsing-topics`), i přechod okna z 390 na 1440 px. Neověřeno: Safari, Firefox, skutečný telefon. Nasazeno 2026-12-28 (PR #4).
 - **Soubory:** `src/components/skladacka/{SkladackaPribehu.tsx,SkladackaPribehu.module.css,PrubehSkladacky.tsx}`, `src/app/o-mne/page.tsx`, `web-project-brief.md`, `AGENTS.md`
 
 ### 2026-12-27 — Noindex na adresách *.vercel.app, sloučení PR #3 do main
