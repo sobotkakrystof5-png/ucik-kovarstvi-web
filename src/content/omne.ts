@@ -6,7 +6,7 @@
  */
 import type { Foto } from './typy';
 
-const f = (id: string, popis: string, alt: string): Foto => ({ id, popis, alt, src: null });
+const f = (id: string, popis: string, alt: string, src: string | null = null): Foto => ({ id, popis, alt, src });
 
 export type Kapitola = {
   /** Kotva a klíč. */
@@ -28,8 +28,9 @@ export const omne = {
   nadpis: 'Jiří Učík, kovář ze Žitenic',
   uvod: 'Kovám na zakázku v dílně v Žitenicích u Litoměřic. Tady je pár slov o tom, kdo Vám bránu nebo zábradlí vykove.',
   /** Malý portrét v závěru „Ozvěte se“ na každé stránce (ZavolejteMi): zákazník vidí, komu volá. */
-  portretZaver: f('spolecne-zaver-portret-01', 'portrét', 'Jiří Učík'),
-  portret: f('omne-portret-01', 'portrét Jiřího Učíka v dílně, dívá se do objektivu', 'Kovář Jiří Učík v dílně'),
+  // Portrét dodal uživatel 2026-12-28 (výřezy jedné fotky), po focení se vymění za ostřejší z dílny
+  portretZaver: f('spolecne-zaver-portret-01', 'portrét', 'Jiří Učík', '/foto/jiri-ucik/portret-tvar.jpg'),
+  portret: f('omne-portret-01', 'portrét Jiřího Učíka', 'Kovář Jiří Učík', '/foto/jiri-ucik/portret.jpg'),
   /** Text vedle portrétu (2026-12-26). Jen fakta z briefu §1, životopis patří do kapitol níž. */
   predstaveni: {
     nadpis: 'Od vrat po svícen',
@@ -48,7 +49,8 @@ export const omne = {
         'jak se dostal ke kovářství, od koho se učil a od kdy kove samostatně',
         'proč zůstal u řemesla',
       ],
-      foto: f('omne-zacatky-01', 'starší fotka z dílny nebo z učení, pokud nějaká je', 'Jiří Učík v začátcích u kovadliny'),
+      // Dnešní dílna, ne historická fotka: alt nesmí tvrdit opak. Vymění se za starou fotku, pokud nějaká je
+      foto: f('omne-zacatky-01', 'stěna dílny s nářadím', 'Stěna dílny s kovářským nářadím, starými dechovými nástroji a plakátem Hefaistonu 1995', '/foto/dilna/stena-s-naradim.jpg'),
     },
     {
       id: 'remeslo',
@@ -58,7 +60,7 @@ export const omne = {
         'Ke kovařině patří i opravy starých kusů. Restauroval jsem meč z litoměřické katovny a kříž na kostele v Litoměřicích. V Lovosicích prošly mou dílnou ručičky veřejných hodin.',
       ],
       doplni: ['co ho na řemesle baví, čím se v práci řídí a čemu se dnes věnuje nejvíc'],
-      foto: f('omne-remeslo-01', 'ruce s kladivem nad rozžhaveným kusem', 'Ruce kováře s kladivem nad rozžhaveným železem'),
+      foto: f('omne-remeslo-01', 'kované voluty na pracovním stole', 'Vykované voluty položené na pracovním stole s kresbou', '/foto/dilna/kovane-voluty-vyrez.jpg'),
     },
     {
       id: 'nakresy',

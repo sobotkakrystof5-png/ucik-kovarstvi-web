@@ -111,7 +111,7 @@ Web je jednoduchý, lidský a klidný jako dobře udělaná dílna. Oheň se obj
 | `--accent` | #E8662A | Oranžový žár: jen drobné detaily (focus, podtržení, mapa), nikdy plocha tlačítka |
 | `--accent-text` | #B8411A | Žár jako barva textu na světlé ploše |
 
-**Tmavé sekce** (třída `.tma`, o stupeň tmavší `.surface-inv`): saze #1E1814, okuj #2A221C (patička, menu a lightbox #19130F / #251D18), text kost #EFE4CF, doplňky #A99F91. Použití: „Jak pracuji“ na Úvodu, závěr „Ozvěte se“ na každé stránce, patička, mobilní menu, lightbox a panel 3D skládačky na O mně (od 2026-12-19, se září výhně zespodu, jen v pravé polovině obsahu).
+**Tmavé sekce** (třída `.tma`, o stupeň tmavší `.surface-inv`): saze #1E1814, okuj #2A221C (patička, menu a lightbox #19130F / #251D18), text kost #EFE4CF, doplňky #A99F91. Použití: „Jak pracuji“ na Úvodu, závěr „Ozvěte se“ na každé stránce, patička, mobilní menu, lightbox a panel 3D skládačky na O mně (od 2026-12-19, se září výhně zespodu, jen v pravé polovině obsahu; od 2026-12-27 jen na počítači od 1024 px).
 
 **Škála žáru oceli** (`--zar-*`, gradient `--zar`): temně červená #5C1A0E → třešňová #A3251A → oranžová #E05A1F → žlutá #F5A43A → bílý žár #FFE2B0. Kovář podle barvy žhavení odhaduje teplotu, proto je to jediný gradient webu.
 
